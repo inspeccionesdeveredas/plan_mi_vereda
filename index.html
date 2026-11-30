@@ -1989,7 +1989,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 27/11 12:00</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 30/11 10:07</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2173,6 +2173,10 @@ const ESTADOS = [
   {k:'Casa abandonada', c:'var(--s-aband)'},
   {k:'Pendiente de entrega', c:'var(--s-pend)'}
 ];
+// estados que en el mapa se dibujan solo con el contorno del lote (sin relleno)
+const EST_CONTORNO = ['Entregada, sin pago','Pendiente de entrega'];
+const EST_CONT_COL = {'Entregada, sin pago':'#5b9ee8','Pendiente de entrega':'#d62828'};   // color del contorno en el mapa
+const EST_MAPA_COL = {'Pagada, sin ejecutar':'#0b3a82'};   // en el mapa la pagada va en azul oscuro
 const EST_ORDEN = ['Pendiente de entrega','Casa abandonada','No se encuentra, volver','Entregada, sin pago','Pagada, sin ejecutar','En ejecución','Ejecutada'];
 const FP_COLORS = ['var(--c1)','var(--c2)','var(--c3)'];
 const M2T = ['Contrapiso','Provisión','Nivelación'];
@@ -2349,7 +2353,7 @@ function render(){
   [...$('fp').children].forEach((el,i)=>{ el.onclick=()=>setF('fp',fpc[i].k);
     bindTip(el,()=>{const sub=rows.filter(d=>d.fp===fpc[i].k);return `<b>${esc(fpc[i].k)}</b>${trow(fpc[i].c,'Registros',fpc[i].v)}${trow('var(--s-eje)','Ejecutadas',sub.filter(d=>d.eje).length)}${trow('var(--s-pag)','Pagadas sin ejecutar',sub.filter(d=>d.pag&&!d.eje).length)}`}); });
 
-  $('mapLeg').innerHTML=ESTADOS.map(e=>`<span style="display:inline-flex;align-items:center;gap:6px"><span class="sw" style="background:${e.c}"></span>${e.k}</span>`).join('')+'<span style="display:inline-flex;align-items:center;gap:6px"><span class="sw" style="border:2px dashed var(--ink2);background:transparent"></span>Ubicación aproximada</span>';
+  $('mapLeg').innerHTML=ESTADOS.map(e=>`<span style="display:inline-flex;align-items:center;gap:6px"><span class="sw" style="${EST_CONTORNO.includes(e.k)?`border:2px solid ${EST_CONT_COL[e.k]};background:transparent;box-sizing:border-box`:`background:${EST_MAPA_COL[e.k]||e.c}`}"></span>${e.k}</span>`).join('')+'<span style="display:inline-flex;align-items:center;gap:6px"><span class="sw" style="border:2px dashed var(--ink2);background:transparent"></span>Ubicación aproximada</span>';
   // avance por pliego (en %), ignorando el filtro de pliego
   { const fp0=F.pliego; F.pliego=''; const rp=filtered(); F.pliego=fp0;
     const orden=[...ESTADOS].reverse(); // sin pago → pagada → ejecutada
@@ -5107,7 +5111,7 @@ function drawMap(){
   if(!MAP.map) return;
   catIndexDATA=new Map(); DATA.forEach(d=>catNums(d).forEach(n=>{ const a=catIndexDATA.get(n); a?a.push(d):catIndexDATA.set(n,[d]); }));
   const rows=filtered(), visible=rows.filter(d=>!hidden.has(d.estado));
-  const col={}; ESTADOS.forEach(e=>col[e.k]=cssVar(e.c.slice(4,-1)));
+  const col={}; ESTADOS.forEach(e=>col[e.k]=EST_MAPA_COL[e.k]||cssVar(e.c.slice(4,-1)));
   const ring=cssVar('--surface');
   MAP.layer.clearLayers();
   let nParc=0,nApprox=0; const sinUbicar=[];
@@ -5115,7 +5119,7 @@ function drawMap(){
     const loc=locate(d);
     if(loc.parc.length){
       nParc++;
-      const seenG=new Set(); loc.parc.filter(p=>{ const k=p.rings[0][0].join(); if(seenG.has(k)) return false; seenG.add(k); return true; }).forEach(p=>L.polygon(p.rings,{color:ring,weight:1.5,fillColor:col[d.estado],fillOpacity:.85})
+      const seenG=new Set(); loc.parc.filter(p=>{ const k=p.rings[0][0].join(); if(seenG.has(k)) return false; seenG.add(k); return true; }).forEach(p=>L.polygon(p.rings,EST_CONTORNO.includes(d.estado)?{color:EST_CONT_COL[d.estado],weight:3,fill:true,fillColor:EST_CONT_COL[d.estado],fillOpacity:0}:{color:ring,weight:1.5,fillColor:col[d.estado],fillOpacity:.85})
         .bindTooltip(esc(d.dom),{sticky:true}).bindPopup(()=>popupHtml(d,false)).addTo(MAP.layer));
     } else if(loc.approx){
       nApprox++;
@@ -5181,9 +5185,9 @@ function mapaInforme(rows,o){ o=o||{};
     const ids=[]; for(let x=Math.floor(lonW/CELL);x<=Math.floor(lonE/CELL);x++) for(let y=Math.floor(latS/CELL);y<=Math.floor(latN/CELL);y++){ const c=PIDX.grid.get(x+'_'+y); if(c) ids.push(...c); }
     if(ids.length<40000){ g.globalAlpha=1; ids.forEach(i=>{ const p=parcel(i); poly(p.rings,'#ffffff','#b9c2cf',0.8); }); }
   }
-  const COL={'Pendiente de entrega':'#e3b341','No se encuentra, volver':'#d9534f','Casa abandonada':'#8a8f98','Ejecutada':'#1d8a52','En ejecución':'#e8890c','Pagada, sin ejecutar':'#2a78d6','Entregada, sin pago':'#86b6ef'};
+  const COL={'Pendiente de entrega':'#e3b341','No se encuentra, volver':'#d9534f','Casa abandonada':'#8a8f98','Ejecutada':'#1d8a52','En ejecución':'#e8890c','Pagada, sin ejecutar':'#0b3a82','Entregada, sin pago':'#86b6ef'};
   items.forEach(o=>{ const c=COL[o.d.estado];
-    if(o.loc.parc.length) o.loc.parc.forEach(p=>poly(p.rings,c,'#ffffff',1.5));
+    if(o.loc.parc.length) o.loc.parc.forEach(p=>EST_CONTORNO.includes(o.d.estado)?poly(p.rings,null,EST_CONT_COL[o.d.estado],3):poly(p.rings,c,'#ffffff',1.5));
     else { const [x,y]=P(o.loc.approx); g.beginPath(); g.arc(x,y,9,0,7); g.fillStyle=c; g.fill(); g.setLineDash([4,3]); g.strokeStyle='#333'; g.lineWidth=1.5; g.stroke(); g.setLineDash([]); } });
   // números de domicilio sobre cada vereda (mapas por zona)
   if(o.labels){ g.font='700 '+(o.fs||17)+'px system-ui,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round';
