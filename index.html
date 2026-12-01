@@ -947,6 +947,27 @@ dialog.full .tabs{border-bottom:0;padding-top:4px}
 }
 @media print{.filters,.btn,.banner{display:none}.card,.kpi{break-inside:avoid}}
 .ta-env{font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff3d6;border-radius:999px;padding:2px 9px;margin-right:6px}
+
+/* ---- Navidad (se activa sola del 1/12 al 6/1) ---- */
+body.navidad .brand::after,body.navidad .brand-foot::before{display:none!important}   /* sin las líneas a rayas: quedan las luces */
+.nav-luces{display:none}
+body.navidad .nav-luces{display:block;height:26px;margin:-6px 0 6px;background:
+  radial-gradient(circle at 12px 15px,#e53935 5px,transparent 6px) 0 0/96px 26px,
+  radial-gradient(circle at 36px 17px,#fbc02d 5px,transparent 6px) 0 0/96px 26px,
+  radial-gradient(circle at 60px 15px,#43a047 5px,transparent 6px) 0 0/96px 26px,
+  radial-gradient(circle at 84px 17px,#1e88e5 5px,transparent 6px) 0 0/96px 26px;
+  -webkit-mask:linear-gradient(#000,#000);position:relative}
+body.navidad .nav-luces::before{content:"";position:absolute;left:0;right:0;top:4px;height:10px;border-bottom:2px solid #2e7d32;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.55;background:none;-webkit-mask:none}
+body.navidad .nav-luces{animation:navTitila 2.4s steps(2) infinite}
+@keyframes navTitila{50%{filter:brightness(1.35) saturate(1.2)}}
+body.navidad .home{position:relative}
+body.navidad #hola::after{content:"  🎄 ¡Felices fiestas!";color:#c62828;font-weight:700;margin-left:6px}
+.nav-nieve{display:none}
+body.navidad .nav-nieve{display:block;position:absolute;left:0;right:0;top:0;height:230px;pointer-events:none;overflow:hidden;z-index:0}
+.nav-nieve i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#9cc3ee;opacity:.55;animation:navCae linear infinite}
+@keyframes navCae{to{transform:translateY(250px)}}
+@media (prefers-reduced-motion:reduce){body.navidad .nav-luces,.nav-nieve i{animation:none}.nav-nieve{display:none!important}}
+body.navidad .home>*:not(.nav-nieve){position:relative;z-index:1}
 </style>
 <style>/* required styles */
 
@@ -1708,6 +1729,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
       <div class="gear-menu" id="gearMenu" hidden>
         <button type="button" id="gmImp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 15v4h14v-4"/></svg>Importar Excel</button>
         <button type="button" id="gmAzul"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span id="gmAzulTxt">Logo con fondo azul</span></button>
+        <button type="button" id="gmNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z"/><path d="M12 20v2"/></svg><span id="gmNavTxt">Activar diseño navideño</span></button>
         <button type="button" id="gmAcc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Ver pantalla de inicio</button>
         <button type="button" id="gmPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>Planilla de datos</button>
         <button type="button" id="gmDesc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 15v4h14v-4"/></svg>Descargar Excel</button>
@@ -1990,7 +2012,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 01/12 08:40</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 01/12 12:58</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2175,7 +2197,7 @@ const ESTADOS = [
   {k:'Pendiente de entrega', c:'var(--s-pend)'}
 ];
 // estados que en el mapa se dibujan solo con el contorno del lote (sin relleno)
-const EST_CONTORNO = ['Entregada, sin pago','Pendiente de entrega'];
+const EST_CONTORNO = ['Pendiente de entrega'];
 const EST_CONT_COL = {'Entregada, sin pago':'#5b9ee8','Pendiente de entrega':'#d62828'};   // color del contorno en el mapa
 const EST_MAPA_COL = {'Pagada, sin ejecutar':'#0b3a82'};   // en el mapa la pagada va en azul oscuro
 const EST_ORDEN = ['Pendiente de entrega','Casa abandonada','No se encuentra, volver','Entregada, sin pago','Pagada, sin ejecutar','En ejecución','Ejecutada'];
@@ -2489,7 +2511,7 @@ function navidad(on){
   if($('gmNavTxt')) $('gmNavTxt').textContent=on?'Quitar diseño navideño':'Diseño navideño';
 }
 navidad(false);   // diseño navideño desactivado
-if($('gmNav')) $('gmNav').onclick=()=>{ $('gearMenu').hidden=true; const on=!document.body.classList.contains('navidad'); try{ localStorage.setItem('pmv-navidad',on?'si':'no'); }catch(e){} navidad(on); };
+
 $('gmPlan').onclick=()=>{ $('gearMenu').hidden=true; if(!PW.links||!PW.links.planilla||PW.links.planilla==='#'){ toast('Esta vista previa no está conectada a tu planilla. En la app real abre tu planilla de Google.'); return; } window.open(PW.links.planilla,'_blank'); };
 $('gmAcc').onclick=()=>{ $('gearMenu').hidden=true; mostrarAcceso(true,'vista'); $('accUsu').value=''; setTimeout(()=>$('accUsu').focus(),80); };
 $('gmDesc').onclick=()=>{ $('gearMenu').hidden=true; const all=window.DATA_ALL||DATA; const d=new Date(), st=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -4053,13 +4075,13 @@ form.pag.onchange=()=>{ if(form.pag.checked&&!form.anio.value) form.anio.value=n
 // ---- lista de lo cargado en esta sesión ----
 const SESS_KEY='pmv-sesion-carga';
 let SESS=[]; try{ SESS=JSON.parse(sessionStorage.getItem(SESS_KEY)||'[]'); }catch(e){}
-function sessAdd(id,accion){ const prev=SESS.find(s=>s.id===id); if(prev&&prev.accion==='nuevo') accion='nuevo'; SESS=SESS.filter(s=>s.id!==id); SESS.unshift({id,accion,t:Date.now()}); sessSave(); }
+function sessAdd(id,accion,dom){ const prev=SESS.find(s=>s.id===id); if(prev&&prev.accion==='nuevo') accion='nuevo'; SESS=SESS.filter(s=>s.id!==id); const d=DATA.find(x=>x.id===id); SESS.unshift({id,accion,t:Date.now(),dom:dom||(d&&d.dom)||'',cat:d?String(d.cat||''):''}); sessSave(); }
 function sessSave(){ try{ sessionStorage.setItem(SESS_KEY,JSON.stringify(SESS)); }catch(e){} renderSess(); }
 function renderSess(){
   $('sessWrap').style.display=SESS.length?'':'none';
   const col={}; ESTADOS.forEach(e=>col[e.k]=e.c);
   $('sessTitle').textContent=`Cargados en esta sesión (${SESS.length})`;
-  $('sessList').innerHTML=SESS.map(s=>{ const d=DATA.find(x=>x.id===s.id); const hora=new Date(s.t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+  $('sessList').innerHTML=SESS.map(s=>{ const d=DATA.find(x=>x.id===s.id)||(s.dom?DATA.find(x=>x.dom===s.dom&&(!s.cat||String(x.cat||'')===s.cat)):null); const hora=new Date(s.t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
     if(!d) return `<li class="gone"><span>${esc(s.dom||'Registro')}</span><span class="tag">eliminado</span><div class="meta">${hora}</div></li>`;
     return `<li data-sid="${d.id}" class="${editId===d.id?'cur':''}"><span>${esc(d.dom)}</span><span class="tag">${s.accion}</span>
       <div class="meta"><span class="sw" style="background:${col[d.estado]}"></span><span>${d.estado} · Pliego ${esc(d.pliego)} · ${esc(d.calle)}${d.cat?` · Cat. ${esc(d.cat)}`:''} · ${hora}</span></div></li>`; }).join('');
@@ -4086,7 +4108,9 @@ form.onsubmit=e=>{
   lastPliego=r.pliego;
   if(editId!==null&&!canEdit(DATA.find(x=>x.id===editId))){ $('regErr').textContent='Este registro no se puede modificar en la versión solo carga.'; return; }
   if(editId!==null){ const i=DATA.findIndex(x=>x.id===editId); const de=enrich({...strip(DATA[i]),...r,id:editId}); DATA[i]=de; persist('Registro actualizado'); rfSubir(de); sessAdd(editId,'editado'); fillForm(null); panel.close(); }
-  else { const d=enrich(r); DATA.push(d); persist('Registro agregado'); rfSubir(d); sessAdd(d.id,'nuevo'); fillForm(null); form.dom.focus(); }
+  else { const antes=new Set(DATA.map(x=>x.id)); const d=enrich(r); DATA.push(d); persist('Registro agregado'); rfSubir(d);
+    // en la app, al guardar se rearma la lista y el registro nuevo cambia de número interno: se busca el que apareció (antes figuraba como “eliminado”)
+    const nv=DATA.find(x=>!antes.has(x.id)&&x.dom===d.dom&&String(x.cat||'')===String(d.cat||''))||DATA.find(x=>!antes.has(x.id))||d; sessAdd(nv.id,'nuevo',d.dom); fillForm(null); form.dom.focus(); }
 };
 // fotos en Registrar nuevo (inspectores de obra): se guardan junto con el registro
 let rfSel={antes:[],despues:[]}, rfTipo='antes';
@@ -4607,7 +4631,7 @@ async function pwSync(){
     const res=await fetch(PW.api+(PW.api.includes('?')?'&':'?')+'action=list'+(PW.u?'&u='+encodeURIComponent(PW.u):'')+(PW.t?'&t='+encodeURIComponent(PW.t):'')+'&_='+Date.now());
     const j=await res.json(); if(!j||!j.ok) throw new Error('no se pudo leer la planilla');
     PW.regs=(j.registros||[]).filter(r=>r.key); PW.altas=(j.altas||[]).filter(a=>a.k);
-    if(!!j.prueba!==!!PW.prueba){ PW.prueba=!!j.prueba; lsSet('pmv-app-prueba',PW.prueba); pwModoPrueba(); } PW.fotos=(j.fotos||[]).filter(f=>f.archivo); PW.obraLog=(j.obra||[]).filter(o=>o.registro); PW.prios=(j.prioridades||[]).filter(x=>x.registro); lsSet('pmv-app-prios',PW.prios);
+    if(!!j.prueba!==!!PW.prueba){ PW.prueba=!!j.prueba; lsSet('pmv-app-prueba',PW.prueba); pwModoPrueba(); } PW.fotos=(j.fotos||[]).filter(f=>f.archivo); if('navidad' in j&&typeof navDeco==='function') navDeco(j.navidad); PW.obraLog=(j.obra||[]).filter(o=>o.registro); PW.prios=(j.prioridades||[]).filter(x=>x.registro); lsSet('pmv-app-prios',PW.prios);
     if(j.cert_items||j.certificados){ PW.certItems=j.cert_items||[]; PW.certs=j.certificados||[]; PW.obras=j.obras||[]; PW.adic=j.adicionales||[]; try{ localStorage.setItem('pmv-app-cert',JSON.stringify({items:PW.certItems,certs:PW.certs,obras:PW.obras,adic:PW.adic})); }catch(e){} if(typeof renderCertRes==='function'&&!$('vistaCert').hidden){ try{ renderCertAdm(); renderCertRes(); }catch(e){} } }
     if(PW.u&&!PW.ver&&!j.yo&&!window.PMV_DEMO){ cerrarSesion(PW.t?'Tu sesión venció o te cambiaron la contraseña. Volvé a ingresar.':'Volvé a ingresar con tu usuario y contraseña (tu sesión de este dispositivo era de antes).'); PW.syncing=false; return; }   // sin sesión válida la planilla no manda los pliegos reservados
     if(PW.u&&PW.t&&!PW.ver&&j.rol){ const want=String(j.rol)==='admin'?'admin':'contrib'; if(PW.role!==want){ PW.role=want; setRole(); tilesKey=''; } }
@@ -5467,5 +5491,24 @@ document.body.classList.add('listo');   // recién ahora se muestra el inicio, y
 
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ render(); mapThemeChanged(); });
 </script>
-</body>
+<script>
+// ---- Navidad: luces y nieve en la pantalla de inicio. Lo prende/apaga un administrador (ruedita) y se guarda en la planilla: lo ven todos ----
+function navDeco(on){ on=!!on; try{ localStorage.setItem('pmv-nav-global',on?'si':'no'); }catch(e){}
+  document.body.classList.toggle('navidad',on); const home=document.querySelector('.home');
+  document.querySelectorAll('.nav-luces,.nav-nieve').forEach(x=>x.remove());
+  if(on&&home){ const luces=document.createElement('div'); luces.className='nav-luces'; luces.setAttribute('aria-hidden','true'); home.prepend(luces);
+    const nieve=document.createElement('div'); nieve.className='nav-nieve'; nieve.setAttribute('aria-hidden','true');
+    for(let i=0;i<22;i++){ const f=document.createElement('i'); const z=3+Math.random()*5; f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s;opacity:${.3+Math.random()*.4}`; nieve.appendChild(f); }
+    home.prepend(nieve); }
+  if($('gmNavTxt')) $('gmNavTxt').textContent=on?'Quitar diseño navideño':'Activar diseño navideño'; }
+{ let v=''; try{ v=localStorage.getItem('pmv-nav-global')||''; }catch(e){} navDeco(v==='si'); }
+if($('gmNav')) $('gmNav').onclick=async()=>{ $('gearMenu').hidden=true; const on=!document.body.classList.contains('navidad');
+  if(window.PMV_DEMO||!PW.api){ navDeco(on); toast(on?'Diseño navideño activado (vista de ejemplo)':'Diseño navideño quitado'); return; }
+  if(!navigator.onLine){ toast('Para cambiar el diseño navideño hace falta conexión'); return; }
+  toast(on?'Activando el diseño navideño…':'Quitando el diseño navideño…',6000);
+  try{ const r=await pwPost({action:'navidad_set',adminKey:PW.admin||undefined,u:PW.u||undefined,on});
+    if(!r||!r.ok) throw new Error(r&&r.error==='forbidden'?'Solo la administradora habilitada puede cambiar el diseño navideño':r&&r.error==='accion'?'Falta actualizar el Code.gs en Apps Script':'No se pudo guardar');
+    navDeco(r.navidad); toast(r.navidad?'Diseño navideño activado: lo ven todos los usuarios':'Diseño navideño quitado para todos'); }
+  catch(e){ toast(e.message||'No se pudo guardar'); } };
+</script></body>
 </html>
