@@ -968,6 +968,7 @@ body.navidad .nav-nieve{display:block;position:absolute;left:0;right:0;top:0;hei
 @keyframes navCae{to{transform:translateY(250px)}}
 @media (prefers-reduced-motion:reduce){body.navidad .nav-luces,.nav-nieve i{animation:none}.nav-nieve{display:none!important}}
 body.navidad .home>*:not(.nav-nieve){position:relative;z-index:1}
+.ta-reg{background:#0b5cbf!important;color:#fff!important;border-color:#0b5cbf!important}.ta-reg svg{stroke:#fff}
 </style>
 <style>/* required styles */
 
@@ -2012,7 +2013,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 01/12 12:58</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 01/12 13:20</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2385,11 +2386,11 @@ function render(){
       return {p,n:sub.length,parts:[...ESTADOS].map(e=>({...e,v:sub.filter(d=>d.estado===e.k).length}))}; });
     $('legPliego').innerHTML=ESTADOS.map(e=>`<span style="display:inline-flex;align-items:center;gap:6px"><span class="sw" style="background:${e.c}"></span>${e.k}</span>`).join('');
     $('pliegos').innerHTML=pl.length?pl.map(o=>{ const ej=o.parts.find(x=>x.k==='Ejecutada').v, pg=o.parts.find(x=>x.k==='Pagada, sin ejecutar').v+ej;
-      return `<div class="row click ${F.pliego===o.p?'sel':''}"><div class="lab">Pliego ${esc(o.p)}</div><div class="track">${o.parts.filter(x=>x.v).map(x=>{ const w=x.v*100/o.n;
+      return `<div class="row click ${F.pliego===o.p?'sel':''}"><div class="lab">${esc(plNom(o.p))}</div><div class="track">${o.parts.filter(x=>x.v).map(x=>{ const w=x.v*100/o.n;
         return `<div class="seg" style="width:${w}%;background:${x.c};color:${ink[x.k]}">${w>=9?Math.round(w)+'%':''}</div>`; }).join('')}</div>
         <div class="val">${o.n} veredas · ${pct(ej,o.n)} ejecutado</div></div>`; }).join(''):'<div class="empty">Sin registros para estos filtros.</div>';
     [...$('pliegos').querySelectorAll('.row')].forEach((el,i)=>{ const o=pl[i]; el.onclick=()=>{ F.pliego=F.pliego===o.p?'':o.p; syncControls(); render(); };
-      bindTip(el,()=>`<b>Pliego ${esc(o.p)}</b>${o.parts.map(x=>trow(x.c,x.k,`${x.v} · ${pct(x.v,o.n)}`)).join('')}${trow('transparent','Total',o.n)}${trow('transparent','Pagadas (incluye ejecutadas)',`${o.parts.filter(x=>x.k!=='Entregada, sin pago').reduce((a,x)=>a+x.v,0)} · ${pct(o.parts.filter(x=>x.k!=='Entregada, sin pago').reduce((a,x)=>a+x.v,0),o.n)}`)}`); });
+      bindTip(el,()=>`<b>${esc(plNom(o.p))}</b>${o.parts.map(x=>trow(x.c,x.k,`${x.v} · ${pct(x.v,o.n)}`)).join('')}${trow('transparent','Total',o.n)}${trow('transparent','Pagadas (incluye ejecutadas)',`${o.parts.filter(x=>x.k!=='Entregada, sin pago').reduce((a,x)=>a+x.v,0)} · ${pct(o.parts.filter(x=>x.k!=='Entregada, sin pago').reduce((a,x)=>a+x.v,0),o.n)}`)}`); });
   }
   $('legEstado').innerHTML=ESTADOS.map(e=>`<button aria-pressed="${!hidden.has(e.k)}" data-k="${esc(e.k)}"><span class="sw" style="background:${e.c}"></span>${e.k}</button>`).join('');
   [...$('legEstado').children].forEach(b=>b.onclick=()=>{const k=b.dataset.k; hidden.has(k)?hidden.delete(k):hidden.add(k); render();});
@@ -2413,7 +2414,7 @@ function render(){
   // la tabla tiene su propio selector de pliego: no la achica el pliego elegido en el tablero o en el mapa (antes quedaba uno solo)
   const rowsD=F.pliego?(()=>{ const f0=F.pliego; F.pliego=''; try{ return filtered(); } finally{ F.pliego=f0; } })():rows;
   { const ps=[...new Set(rowsD.map(d=>d.pliego))].sort(pliegoSort); if(tPl&&!ps.includes(tPl)) tPl='';
-    $('tPlSel').innerHTML=`<option value="">Todos los pliegos (${rowsD.length})</option>`+ps.map(p=>`<option value="${esc(p)}">Pliego ${esc(p)} (${rowsD.filter(d=>d.pliego===p).length})</option>`).join(''); $('tPlSel').value=tPl; }
+    $('tPlSel').innerHTML=`<option value="">Todos los pliegos (${rowsD.length})</option>`+ps.map(p=>`<option value="${esc(p)}">${esc(plNom(p))} (${rowsD.filter(d=>d.pliego===p).length})</option>`).join(''); $('tPlSel').value=tPl; }
   const rowsP=tPl?rowsD.filter(d=>d.pliego===tPl):rowsD;
   { const cs=[...new Set(rowsP.flatMap(callesDe))].sort((a,b)=>a.localeCompare(b,'es')); if(tCalle&&!cs.includes(tCalle)) tCalle='';
     const plMulti=new Set(rowsD.map(d=>d.pliego)).size>1; $('tCalleSel').disabled=plMulti&&!tPl; if(plMulti&&!tPl) tCalle='';
@@ -2610,9 +2611,9 @@ function renderTareas(){ if(typeof PW==='undefined') return;
       <div class="tah">${x._env?'<span class="ta-env">Guardando…</span>':''}${x.registro?'<span class="pflag">⚑ Prioridad</span>':''}${adm||PW.ver?`<span class="who">${esc(x.inspector)}</span>${rolDe(x.inspector)==='obra'?'<span class="rol">Inspector de obra</span>':''}`:''}<span class="st">${x.hecha?'Hecha':'Pendiente'}</span></div>
       ${x.domicilio||x.catastro?`<div class="lug">${esc(x.domicilio||'')}${x.catastro?` <span>· Catastro ${esc(x.catastro)}</span>`:''}</div>`:''}
       <div class="tx">${esc(x.tarea)}</div>
-      ${x.registro?(()=>{ const pr=prDe(x), d=(window.DATA_ALL||DATA).find(r=>regId(r)===x.registro); return `<div class="pr-info">⚑ Prioridad del ${esc((pr&&pr.por)||'Subsecretario')}${pr&&pr.marcada?' · marcada el '+fechaCorta(pr.marcada):''}${d?` · Cédula ${esc(d.ced??'s/n')} · Pliego ${esc(d.pliego)} · ${esc(d.estado)}`:''}</div>`; })():''}
+      ${x.registro?(()=>{ const pr=prDe(x), d=(window.DATA_ALL||DATA).find(r=>regId(r)===x.registro); return `<div class="pr-info">⚑ Prioridad del ${esc((pr&&pr.por)||'Subsecretario')}${pr&&pr.marcada?' · marcada el '+fechaCorta(pr.marcada):''}${d?` · Cédula ${esc(d.ced??'s/n')} · ${esc(plNom(d.pliego))} · ${esc(d.estado)}`:''}</div>`; })():''}
       <div class="meta">Asignada el ${fechaCorta(x.creada)}${x.hecha&&x.hecha_el?` · hecha el ${fechaCorta(x.hecha_el)}`:''}</div>
-      <div class="acc">${x.domicilio||x.catastro?`<button type="button" data-a="mapa">${pin}Ir al mapa</button>`:''}${(x.ubic=x.ubicacion||((x.domicilio||x.catastro)?mapsDe(x.domicilio,x.catastro):''))?`<a class="gm" href="${esc(x.ubic)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Google Maps</a>`:''}${adm?`<button type="button" class="wa" data-a="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2 2 3.8 4 4.4l1-1 2 .8c-.2 1.2-1.2 1.8-2.3 1.6C11 14.8 9 12.8 8.6 10.3 8.5 9.2 9.1 8.2 10.3 8l.8 2z"/></svg>${taCompartir===x.id?'Avisar por WhatsApp':'WhatsApp'}</button>`:''}${x.hecha?`<button type="button" data-a="pend">Volver a pendiente</button>`:`<button type="button" class="ok" data-a="hecha">${chk}Marcar como hecha</button>`}${adm?`<button type="button" data-a="edit">Editar</button><button type="button" class="del" data-a="del">Borrar</button>`:''}</div>
+      <div class="acc">${x.domicilio||x.catastro?`<button type="button" data-a="mapa">${pin}Ir al mapa</button>`:''}${(x.ubic=x.ubicacion||((x.domicilio||x.catastro)?mapsDe(x.domicilio,x.catastro):''))?`<a class="gm" href="${esc(x.ubic)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Google Maps</a>`:''}${adm?`<button type="button" class="wa" data-a="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2 2 3.8 4 4.4l1-1 2 .8c-.2 1.2-1.2 1.8-2.3 1.6C11 14.8 9 12.8 8.6 10.3 8.5 9.2 9.1 8.2 10.3 8l.8 2z"/></svg>${taCompartir===x.id?'Avisar por WhatsApp':'WhatsApp'}</button>`:''}${!adm?`<button type="button" class="ta-reg" data-a="reg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>`:''}${x.hecha?`<button type="button" data-a="pend">Volver a pendiente</button>`:`<button type="button" class="ok" data-a="hecha">${chk}Marcar como hecha</button>`}${adm?`<button type="button" data-a="edit">Editar</button><button type="button" class="del" data-a="del">Borrar</button>`:''}</div>
     </div>`).join(''):`<div class="ta-vac">${taFiltro==='pend'?(adm?'No hay tareas pendientes.':'No tenés tareas pendientes. ¡Todo al día!'):'No hay tareas para mostrar.'}</div>`);
 }
 $('taFil').addEventListener('click',e=>{ const b=e.target.closest('[data-f]'); if(!b) return; taFiltro=b.dataset.f; renderTareas(); });
@@ -2637,6 +2638,12 @@ $('tareaForm').onsubmit=async e=>{ e.preventDefault(); const insp=$('taInsp').va
   else { PW.tareas=antes; $('taInsp').value=form.insp; $('taDom').value=form.dom; $('taCat').value=form.cat; $('taUbic').value=form.ubic; $('taTxt').value=form.txt; taEdit=form.edit; taReg=form.reg; renderTareas(); } };
 $('tareasList').addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const it=b.closest('[data-id]'); const x=(PW.tareas||[]).find(t=>t.id===it.dataset.id); if(!x) return;
   const a=b.dataset.a;
+  if(a==='reg'){ cerrarTareas(); $('btnNuevo').onclick(); setTimeout(()=>{ const fm=$('regForm'); if(!fm||!panel.open) return;   // registro desde una tarea: va a la carpeta “Otros”
+      if(![...fm.pliego.options].some(o=>o.value==='Otros')) fm.pliego.insertAdjacentHTML('beforeend','<option value="Otros">Otros</option>');
+      fm.pliego.value='Otros'; fm.pliego.dispatchEvent(new Event('change',{bubbles:true}));
+      if(x.catastro){ fm.cat.value=String(x.catastro).replace(/\D/g,''); fm.cat.dispatchEvent(new Event('input',{bubbles:true})); }
+      if(x.domicilio) fm.dom.value=x.domicilio; if(fm.obs&&!fm.obs.value) fm.obs.value='Tarea: '+x.tarea;
+      toast('Se guarda en la carpeta “Otros”. Completá el estado y tocá Agregar registro',6000); },150); return; }
   if(a==='mapa'){ cerrarTareas(); mapaFull(true); setTimeout(()=>{ $('mbCat').value=x.catastro?String(x.catastro).replace(/\D/g,''):''; $('mbDom').value=x.catastro?'':x.domicilio; $('mapBusca').onsubmit({preventDefault(){}}); },400); return; }
   if(a==='wa'){ window.open('https://wa.me/?text='+encodeURIComponent(waTexto(x)),'_blank'); return; }
   if(a==='hecha'||a==='pend'){ pwTareas({action:'tarea_hecha',id:x.id,hecha:a==='hecha'}); if(a==='hecha') toast('¡Tarea hecha!'); return; }
@@ -2658,7 +2665,7 @@ function renderObraAdm(){
   log.forEach(o=>{ (ultimo[o.registro]=ultimo[o.registro]||[]).push(o); });
   const conFoto=new Set([...(PW.fotos||[])].map(f=>f.registro));
   const pls=[...new Set(DATA.map(d=>d.pliego))].sort(pliegoSort); if(oaPl&&!pls.includes(oaPl)) oaPl='';
-  $('oaPl').innerHTML=pls.length?`<span class="oa-ct">Pliego</span><button type="button" data-p="" aria-pressed="${!oaPl}">Todos</button>`+pls.map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${oaPl===p}">Pliego ${esc(p)}</button>`).join(''):'';
+  $('oaPl').innerHTML=pls.length?`<span class="oa-ct">Pliego</span><button type="button" data-p="" aria-pressed="${!oaPl}">Todos</button>`+pls.map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${oaPl===p}">${esc(plNom(p))}</button>`).join(''):'';
   $('oaPl').querySelectorAll('button').forEach(b=>b.onclick=()=>{ oaPl=b.dataset.p; oaCalle=''; renderObraAdm(); });
   const DP=DATA.filter(d=>!oaPl||d.pliego===oaPl);
   const base=DP.filter(d=>d.enej||d.eje||ultimo[regId(d)]||conFoto.has(regId(d)));
@@ -2723,11 +2730,11 @@ let obPl='', obTab='enej';
 function ubicLink(d){ let ll=null; try{ const loc=locate(d); if(loc.parc.length){ const pts=loc.parc.flatMap(p=>p.rings[0]); ll=[pts.reduce((a,q)=>a+q[0],0)/pts.length, pts.reduce((a,q)=>a+q[1],0)/pts.length]; } else if(loc.approx) ll=loc.approx; }catch(e){}
   const u=ll?`https://www.google.com/maps/search/?api=1&query=${ll[0].toFixed(6)},${ll[1].toFixed(6)}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.dom+', Salta, Argentina')}`;
   return `<a class="ubic" href="${u}" target="_blank" rel="noopener">📍 Ver ubicación</a>`; }
-function obraItem(d){ return `<div class="obra-it st-${d.eje?'eje':d.enej?'enej':d.pag?'pag':'ent'}"><div class="d">${esc(d.dom)}</div><div class="m"><span class="pill">${esc(d.estado)}</span>Cédula ${d.ced??'s/d'} · Catastro ${esc(d.cat||'s/d')} · Pliego ${esc(d.pliego)}</div>${d.pag||d.enej||d.eje?ubicLink(d):''}<button type="button" class="a-mapa a-mapa-t" data-mapa="${d.id}">Ver en el mapa</button>${obraBtns(d)}${fotosHtml(d)}</div>`; }
+function obraItem(d){ return `<div class="obra-it st-${d.eje?'eje':d.enej?'enej':d.pag?'pag':'ent'}"><div class="d">${esc(d.dom)}</div><div class="m"><span class="pill">${esc(d.estado)}</span>Cédula ${d.ced??'s/d'} · Catastro ${esc(d.cat||'s/d')} · ${esc(plNom(d.pliego))}</div>${d.pag||d.enej||d.eje?ubicLink(d):''}<button type="button" class="a-mapa a-mapa-t" data-mapa="${d.id}">Ver en el mapa</button>${obraBtns(d)}${fotosHtml(d)}</div>`; }
 function obraBuscar(){
   $('btnObra').hidden=!esObra(); if(!esObra()){ cerrarObra(); return; } if($('obraBox').hidden) return;
   const pls=[...new Set(DATA.map(d=>d.pliego))].sort(pliegoSort); if(obPl&&!pls.includes(obPl)) obPl='';
-  $('obraPl').innerHTML=`<button type="button" data-p="" aria-pressed="${!obPl}">Todos los pliegos</button>`+pls.map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${obPl===p}">Pliego ${esc(p)}</button>`).join('');
+  $('obraPl').innerHTML=`<button type="button" data-p="" aria-pressed="${!obPl}">Todos los pliegos</button>`+pls.map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${obPl===p}">${esc(plNom(p))}</button>`).join('');
   $('obraTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===obTab));
   const base=DATA.filter(d=>!obPl||d.pliego===obPl);
   const q=$('obraQ').value.trim().toLowerCase(), dig=q.replace(/\D/g,''), res=$('obraRes');
@@ -2897,7 +2904,7 @@ function abrirCert(modo){ const adm=modo==='adm'; CE_ADM=adm; $('vistaCert').cla
   $('vistaCert').querySelector('.obra-top h2').textContent='Certificaciones';
   $('vistaCert').hidden=false; document.body.style.overflow='hidden';
   const pls=[...new Set((window.DATA_ALL||DATA).map(d=>d.pliego))].sort(pliegoSort); if(!CE.pliego&&pls.length) CE.pliego=pls[pls.length-1];
-  $('cePl').innerHTML=pls.map(p=>`<option value="${esc(p)}">Pliego ${esc(p)}</option>`).join(''); $('cePl').value=CE.pliego;
+  $('cePl').innerHTML=pls.map(p=>`<option value="${esc(p)}">${esc(plNom(p))}</option>`).join(''); $('cePl').value=CE.pliego;
   $('ceEdit').classList.remove('ad-on'); $('vistaCert').classList.remove('ad-on'); cePrecargar(); ceCabecera(); renderCert(); ceaPl=CE.pliego||ceaPl||''; ceModo('home'); }
 // certificado nuevo: N°, período y datos de la nota a partir del último guardado del pliego
 function cePrecargar(){ if(CE.rows.length||String(CE.num||'').trim()) return; const l=ceCertsPl(CE.pliego), u=l[l.length-1]; if(!u) return;
@@ -3210,7 +3217,7 @@ function ceFotosHtml(C){ const n0=ceNIni(C), num=String(C.num||'').trim()||'—'
   const bloques=C.rows.map((r,i)=>{ const {d,l}=ceFotosDe(r);
     return `<div class="cf-v"><div class="cf-vh"><span><b>N° ${n0+i} · ${esc(r.calle||'')} ${esc(r.nro||'')}</b>${d&&d.dom&&!String(d.dom).toLowerCase().includes(String(r.calle||'').toLowerCase())?` · ${esc(d.dom)}`:''}</span><span>${d&&d.cat?'Catastro '+esc(d.cat):''}${d&&d.ced!=null?` · Cédula ${esc(d.ced)}`:''}</span></div>
       <div class="cf-g">${T.map(([k,t])=>{ const fs=l.filter(f=>f.tipo===k).slice(0,2); return `<div class="cf-c"><h5>${t}</h5>${fs.length?fs.map(f=>`<img src="${esc(f.img)}" alt="${t}">${fch(f)?`<div class="cf-f">${fch(f)}</div>`:''}`).join(''):'<div class="cf-sin">Sin foto</div>'}</div>`; }).join('')}</div></div>`; }).join('');
-  return ciHoja(`<h2 class="cf-tit">REGISTRO FOTOGRÁFICO · CERTIFICADO PARCIAL N°${esc(num)}</h2><p class="cf-sub">Pliego ${esc(C.pliego||'')}${C.desde||C.hasta?` · Período ${esc(ceFechaTxt(C.desde))} al ${esc(ceFechaTxt(C.hasta))}`:''} · ${C.rows.length} vereda${C.rows.length===1?'':'s'}</p>${bloques}`,true); }
+  return ciHoja(`<h2 class="cf-tit">REGISTRO FOTOGRÁFICO · CERTIFICADO PARCIAL N°${esc(num)}</h2><p class="cf-sub">${esc(plNom(C.pliego||''))}${C.desde||C.hasta?` · Período ${esc(ceFechaTxt(C.desde))} al ${esc(ceFechaTxt(C.hasta))}`:''} · ${C.rows.length} vereda${C.rows.length===1?'':'s'}</p>${bloques}`,true); }
 async function ceFotosPdf(C){ if(!C.rows.length){ toast('Agregá al menos una vereda al certificado'); return; }
   // solo las fotos que van al archivo (hasta 2 por etapa y vereda), de a 6 a la vez, con el avance en pantalla
   const urls=[...new Set(C.rows.flatMap(r=>{ const l=ceFotosDe(r).l; return ['antes','durante','despues'].flatMap(k=>l.filter(f=>f.tipo===k).slice(0,2).map(f=>f.img)); }))];
@@ -3427,7 +3434,7 @@ function ceaDatos(){ return ceaLista().map((d,i)=>Object.assign(Object.create(d)
 // para descargar: el inspector de obra baja solo las veredas seleccionadas o cargadas en un certificado; el administrador, todas
 function ceaDatosDesc(){ const carga=$('vistaCert').classList.contains('m-ed')&&!CE_ADM; /* el administrador descarga todas las ejecutadas */ let l=ceaLista(); if(carga) l=l.filter(d=>ceaMarca(d)); return l.map((d,i)=>Object.assign(Object.create(d),{_i:i+1,_e:ceaEje(d)})); }
 function renderCertAdm(){ if($('ceaAdic')) $('ceaAdic').hidden=true; const all=window.DATA_ALL||DATA, pls=[...new Set(all.filter(d=>d.eje).map(d=>d.pliego))].sort(pliegoSort); if(ceaPl&&!pls.includes(ceaPl)) ceaPl='';
-  $('ceaPl').innerHTML=`<button type="button" data-p="" aria-pressed="${!ceaPl}">Todos los pliegos</button>`+pls.map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${ceaPl===p}">Pliego ${esc(p)}</button>`).join('');
+  $('ceaPl').innerHTML=`<button type="button" data-p="" aria-pressed="${!ceaPl}">Todos los pliegos</button>`+pls.map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${ceaPl===p}">${esc(plNom(p))}</button>`).join('');
   $('ceaPl').querySelectorAll('button').forEach(b=>b.onclick=()=>ceElegirPl(b.dataset.p));
   const L=ceaDatos(); const fmt=(v,k)=>v==null||v===''?'':k==='$'?'$ '+Math.round(v).toLocaleString('es-AR'):k==='q'?String(v).replace('.',','):esc(v);
   const tot=CEA_COLS.map(([h,f,k])=>k==='q'||k==='$'?L.reduce((s,d)=>s+(+f(d)||0),0):null);
@@ -3578,7 +3585,7 @@ function renderAdicRO(){ const box=$('adBox'), A=adPl(), it=adItems(), f=t=>t?ne
       <button type="button" class="btn" id="adVolver">← Volver a Certificaciones</button></div>
     ${A.de.length?`<p class="ce-nota">${A.de.map(x=>`<b>${esc(x.por||'—')}</b> · ${(adDatosDe(x).rows||[]).length} vereda${(adDatosDe(x).rows||[]).length===1?'':'s'} · guardado el ${esc(f(x.actualizado))}`).join('<br>')}</p>`:''}
     ${A.rows.length?'<div class="ce-acc"><button type="button" class="btn ce-xls" id="adXls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Excel de adicionales</button></div>':''}</div>
-    ${A.rows.length?adTotHtml()+'<h3 class="ce-sec">Veredas con adicionales</h3>'+A.rows.map((r,i)=>`<div class="ce-row ad-row" data-ar="${r.id}"><div class="ad-ro-h"><span class="ce-n">${i+1}</span><div><b>${esc(r.calle||'')} ${esc(r.nro||'')}</b><small>Pliego ${esc(r.pl||CE.pliego||'')} · cargado por ${esc(r.por||'—')}</small></div></div><div class="ce-sum" data-asum>${adSum(r)}</div></div>`).join('')
+    ${A.rows.length?adTotHtml()+'<h3 class="ce-sec">Veredas con adicionales</h3>'+A.rows.map((r,i)=>`<div class="ce-row ad-row" data-ar="${r.id}"><div class="ad-ro-h"><span class="ce-n">${i+1}</span><div><b>${esc(r.calle||'')} ${esc(r.nro||'')}</b><small>${esc(plNom(r.pl||CE.pliego||''))} · cargado por ${esc(r.por||'—')}</small></div></div><div class="ce-sum" data-asum>${adSum(r)}</div></div>`).join('')
       :`<div class="ce-vacio">Todavía no hay adicionales guardados del pliego ${esc(CE.pliego||'')}.<br>Los carga el inspector de obra y aparecen acá cuando toca “Guardar en la planilla”.</div>`}`;
   $('adVolver').onclick=()=>adAbrir(false); if($('adXls')) $('adXls').onclick=adExcel; }
 function adAbrir(si){ adCargar(); $('certCerrar').setAttribute('aria-label',si?'Volver a Certificaciones':'Cerrar'); if(!si){ ceModo('home'); return; } if(ceaPl&&CE.pliego!==ceaPl&&!CE.rows.length){ CE.pliego=ceaPl; ceGuardar(); } if(!CE_ADM){ const A=adPl(), m=adMio(); if(m&&!A.rows.length){ A.rows=adDatosDe(m).rows||[]; A.guardadoEn=+new Date(m.actualizado)||Date.now(); adGuardar(true); } } $('vistaCert').classList.add('m-ed','ad-on'); $('ceEdit').classList.add('ad-on'); $('vistaCert').querySelector('.obra-top h2').textContent='Adicionales'; renderAdic(); $('vistaCert').scrollTop=0; }
@@ -3658,7 +3665,7 @@ function cePlKpi(p){ const all=window.DATA_ALL||DATA, eje=all.filter(d=>d.eje&&d
 const ceKpHtml=k=>`<div class="ceh-kp"><div><b>${k.eje}</b><span>ejecutadas</span></div><div><b>${k.sin}</b><span>sin certificar</span></div><div><b>${k.certs.length}</b><span>certificado${k.certs.length===1?'':'s'}</span></div></div>`;
 function renderCeHome(){ const box=$('ceHome'); if(!box) return; const v=$('vistaCert'); if(v.classList.contains('m-ed')) return;
   const all=window.DATA_ALL||DATA, pls=[...new Set(all.map(d=>d.pliego).filter(Boolean))].sort(pliegoSort), p=ceaPl;
-  if(!p){ box.innerHTML=pls.map(x=>{ const k=cePlKpi(x), u=k.certs[k.certs.length-1]; return `<button type="button" class="ceh-pl" data-hp="${esc(x)}"><h4>Pliego ${esc(x)}<span>Entrar ›</span></h4>${ceKpHtml(k)}<small>${u?`Último: Certificado N° ${esc(u.numero)}${u.hasta?' · hasta '+esc(ceFechaTxt(u.hasta)):''} · ${(+u.porcentaje*100).toFixed(2)} %`:'Todavía sin certificados'}</small></button>`; }).join(''); return; }
+  if(!p){ box.innerHTML=pls.map(x=>{ const k=cePlKpi(x), u=k.certs[k.certs.length-1]; return `<button type="button" class="ceh-pl" data-hp="${esc(x)}"><h4>${esc(plNom(x))}<span>Entrar ›</span></h4>${ceKpHtml(k)}<small>${u?`Último: Certificado N° ${esc(u.numero)}${u.hasta?' · hasta '+esc(ceFechaTxt(u.hasta)):''} · ${(+u.porcentaje*100).toFixed(2)} %`:'Todavía sin certificados'}</small></button>`; }).join(''); return; }
   const k=cePlKpi(p), obra=!CE_ADM, ls=v.classList.contains('ls-on');
   let h=ceKpHtml(k);
   if(obra){ const u=k.certs[k.certs.length-1], n=u&&ceNumOrd(u.numero)!=null?ceNumOrd(u.numero)+1:1; let desde=''; { const f=u&&ceFechaIso(u.hasta); if(f){ const d=new Date(f+'T12:00:00'); d.setDate(d.getDate()+1); desde=ceFechaTxt(d.toISOString().slice(0,10)); } }
@@ -3862,7 +3869,7 @@ function mapaFull(on){
   if(on){ mbLlenar(); $('mbRes').innerHTML=''; ['mbCat','mbCed','mbDom'].forEach(i=>{ if($(i)) $(i).value=''; }); }
   if(MAP.map) setTimeout(()=>{ MAP.map.invalidateSize(); if(on) fitMap(); },60);
 }
-function mbLlenar(){ const PL=pliegosList().filter(p=>DATA.some(d=>d.pliego===p)); const h='<option value="">Todos los pliegos</option>'+PL.map(p=>`<option value="${esc(p)}">Pliego ${esc(p)}</option>`).join(''); if($('mbPliego').innerHTML!==h) $('mbPliego').innerHTML=h; $('mbPliego').value=F.pliego||''; }
+function mbLlenar(){ const PL=pliegosList().filter(p=>DATA.some(d=>d.pliego===p)); const h='<option value="">Todos los pliegos</option>'+PL.map(p=>`<option value="${esc(p)}">${esc(plNom(p))}</option>`).join(''); if($('mbPliego').innerHTML!==h) $('mbPliego').innerHTML=h; $('mbPliego').value=F.pliego||''; }
 // Los formularios se envían por código: así funcionan también dentro de visores que bloquean el envío de formularios
 document.addEventListener('click',e=>{ const b=e.target.closest('button[type=submit],form button:not([type])'); if(!b||!b.form) return;
   e.preventDefault(); b.form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); },true);
@@ -3879,7 +3886,7 @@ function insBuscar(){ const nn=s=>String(s||'').normalize('NFD').replace(/[\u030
   const l=DATA.filter(d=>dig?(catNums(d).map(String).includes(String(+dig))||String(d.cat??'').replace(/\D/g,'')===dig||String(d.cat??'').split(/[^0-9]+/).includes(dig)):nn(d.dom).includes(q)).sort((a,b)=>a.dom.localeCompare(b.dom,'es',{numeric:true}));
   const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
   res.innerHTML=`<div class="ir-n">${l.length?`${l.length} resultado${l.length===1?'':'s'}${l.length>20?' · se muestran los primeros 20':''}`:(dig?'No hay veredas registradas con ese catastro.':'No hay veredas registradas con ese domicilio.')}</div>`+
-    l.slice(0,20).map(d=>`<div class="ins-it" style="--c:${col[d.estado]}"><div class="d"><b>${esc(d.dom)}</b><small><span class="pill">${esc(d.estado)}</span>Pliego ${esc(d.pliego)} · Cédula ${d.ced??'s/d'} · Catastro ${esc(d.cat||'s/d')}</small></div><button type="button" data-mapa="${d.id}">${pin}Ir al mapa</button></div>`).join(''); }
+    l.slice(0,20).map(d=>`<div class="ins-it" style="--c:${col[d.estado]}"><div class="d"><b>${esc(d.dom)}</b><small><span class="pill">${esc(d.estado)}</span>${esc(plNom(d.pliego))} · Cédula ${d.ced??'s/d'} · Catastro ${esc(d.cat||'s/d')}</small></div><button type="button" data-mapa="${d.id}">${pin}Ir al mapa</button></div>`).join(''); }
 $('insBusca').onsubmit=e=>{ e.preventDefault(); insBuscar(); };
 $('insQ').addEventListener('input',()=>{ if(!$('insQ').value.trim()) $('insRes').innerHTML=''; });
 $('insRes').addEventListener('click',e=>{ const b=e.target.closest('[data-mapa]'); if(!b) return; const d=DATA.find(x=>x.id===+b.dataset.mapa); if(!d) return;
@@ -3901,7 +3908,7 @@ $('mapBusca').onsubmit=e=>{ e.preventDefault(); $('mbRes').innerHTML='';
     toast('No encontré ese catastro en el parcelario'); return; }
   if(ced){ const l=DATA.filter(d=>String(d.ced??'')===ced&&(!F.pliego||d.pliego===F.pliego)); if(!l.length){ toast('No hay veredas con la cédula '+ced); return; }
     if(l.length===1){ mbIrA(l[0]); return; }
-    $('mbRes').innerHTML=`<span>${l.length} veredas con la cédula ${esc(ced)}:</span>`+l.slice(0,12).map(d=>`<button type="button" data-id="${d.id}">${esc(d.dom)} · Pliego ${esc(d.pliego)}</button>`).join(''); return; }
+    $('mbRes').innerHTML=`<span>${l.length} veredas con la cédula ${esc(ced)}:</span>`+l.slice(0,12).map(d=>`<button type="button" data-id="${d.id}">${esc(d.dom)} · ${esc(plNom(d.pliego))}</button>`).join(''); return; }
   if(dom){ const nn=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); const q=nn(dom);
     const l=DATA.filter(d=>nn(d.dom).includes(q)&&(!F.pliego||d.pliego===F.pliego));
     if(!l.length){ toast('No hay veredas registradas con ese domicilio'); return; }
@@ -3916,7 +3923,7 @@ let infModo='';
 function abrirInforme(){
   if(!PIDX.ready){ toast('Esperá un segundo: se está cargando el parcelario'); return; }
   const PL=pliegosList().filter(p=>DATA.some(d=>d.pliego===p));
-  $('infPliego').innerHTML='<option value="">Todos los pliegos</option>'+PL.map(p=>`<option value="${esc(p)}">Pliego ${esc(p)}</option>`).join('');
+  $('infPliego').innerHTML='<option value="">Todos los pliegos</option>'+PL.map(p=>`<option value="${esc(p)}">${esc(plNom(p))}</option>`).join('');
   $('infPliego').value=PL.includes(F.pliego)?F.pliego:'';
   $('vistaInforme').hidden=false; document.body.classList.add('con-informe'); window.scrollTo(0,0);
   pintarInforme();
@@ -3975,6 +3982,8 @@ $('bannerSave').onclick=()=>saveHtml();
 $('pnlClose').onclick=()=>panel.close();
 panel.addEventListener('click',e=>{ if(e.target===panel) panel.close(); });
 
+// ---- nombre que se muestra de cada pliego: la carpeta “Otros” (registros que salen de tareas) no se llama “Pliego Otros” ----
+function plNom(p){ return /^otros$/i.test(String(p||'').trim())?'Otros':'Pliego '+p; }
 // ---- formulario de registro ----
 let editId=null, lastPliego='';
 const form=$('regForm');
@@ -3982,7 +3991,7 @@ function fillForm(id){
   editId=id; $('regErr').textContent='';
   const d=id!==null?DATA.find(x=>x.id===id):null;
   { const PL=pliegosList(); const def=d?.pliego??(F.pliego||lastPliego||(PL.length===1?PL[0]:''));
-    form.pliego.innerHTML=(def?'':'<option value="">Elegí un pliego…</option>')+PL.map(v=>`<option value="${esc(v)}">Pliego ${esc(v)}</option>`).join('')+(CARGA?'':'<option value="__otro">Otro (nuevo)…</option>');
+    form.pliego.innerHTML=(def?'':'<option value="">Elegí un pliego…</option>')+PL.map(v=>`<option value="${esc(v)}">${esc(plNom(v))}</option>`).join('')+(CARGA?'':'<option value="__otro">Otro (nuevo)…</option>');
     form.pliego.value=PL.includes(def)?def:''; form.pliegoOtro.value=''; $('pliegoOtroWrap').hidden=true; }
   if(CARGA){ let n=''; try{ n=localStorage.getItem('pmv-carga-nombre')||''; }catch(e){} form.por.value=d?.por||n; porSync(); }
   form.ced.value=d?.ced??''; form.cat.value=d?.cat??''; form.dom.value=d?.dom??''; form.calle.value=d?.calle??'';
@@ -4084,7 +4093,7 @@ function renderSess(){
   $('sessList').innerHTML=SESS.map(s=>{ const d=DATA.find(x=>x.id===s.id)||(s.dom?DATA.find(x=>x.dom===s.dom&&(!s.cat||String(x.cat||'')===s.cat)):null); const hora=new Date(s.t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
     if(!d) return `<li class="gone"><span>${esc(s.dom||'Registro')}</span><span class="tag">eliminado</span><div class="meta">${hora}</div></li>`;
     return `<li data-sid="${d.id}" class="${editId===d.id?'cur':''}"><span>${esc(d.dom)}</span><span class="tag">${s.accion}</span>
-      <div class="meta"><span class="sw" style="background:${col[d.estado]}"></span><span>${d.estado} · Pliego ${esc(d.pliego)} · ${esc(d.calle)}${d.cat?` · Cat. ${esc(d.cat)}`:''} · ${hora}</span></div></li>`; }).join('');
+      <div class="meta"><span class="sw" style="background:${col[d.estado]}"></span><span>${d.estado} · ${esc(plNom(d.pliego))} · ${esc(d.calle)}${d.cat?` · Cat. ${esc(d.cat)}`:''} · ${hora}</span></div></li>`; }).join('');
 }
 $('sessList').addEventListener('click',e=>{ const li=e.target.closest('li[data-sid]'); if(li){ fillForm(+li.dataset.sid); renderSess(); form.dom.focus(); } });
 $('sessClear').onclick=()=>{ SESS=[]; sessSave(); };
@@ -4362,7 +4371,7 @@ $('envXlsx').onclick=()=>{ const mios=DATA.filter(d=>d.mine); if(!mios.length) r
 function renderEnv(){ if(!CARGA||ONLINE||PWA) return; const mios=DATA.filter(d=>d.mine);
   $('envCount').textContent=mios.length?`Cargaste ${mios.length} registro${mios.length>1?'s':''} nuevo${mios.length>1?'s':''}.`:'Todavía no cargaste registros.';
   $('envXlsx').disabled=!mios.length;
-  $('envList').innerHTML=mios.map(d=>`<li style="background:var(--page);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;font-size:13px">${esc(d.dom)} <span class="help">· Pliego ${esc(d.pliego)} · ${d.estado}</span></li>`).join(''); }
+  $('envList').innerHTML=mios.map(d=>`<li style="background:var(--page);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;font-size:13px">${esc(d.dom)} <span class="help">· ${esc(plNom(d.pliego))} · ${d.estado}</span></li>`).join(''); }
 $('savRestore').onclick=e=>{
   const b=e.currentTarget;
   if(b.dataset.confirm!=='1'){ b.dataset.confirm='1'; b.textContent='¿Seguro? Clic de nuevo para confirmar'; setTimeout(()=>{b.dataset.confirm='';b.textContent='Volver a los datos originales'},3000); return; }
@@ -5134,7 +5143,7 @@ function popupHtml(d,approx){
   const loc=locate(d);
   return `<div class="pop"><b>${esc(d.dom)}</b>
     <div><span class="sw" style="background:${col[d.estado]}"></span> ${d.estado}</div>
-    <div>Pliego ${esc(d.pliego)} · Cédula ${d.ced??'s/d'} · Catastro ${esc(d.cat)}</div>
+    <div>${esc(plNom(d.pliego))} · Cédula ${d.ced??'s/d'} · Catastro ${esc(d.cat)}</div>
     <div>Forma de pago: ${esc(d.fp)}${d.anio?` (${d.anio})`:''}</div>
     ${loc.parc.length?`<div class="muted">${[...new Set(loc.parc.map(p=>p.ph?'Propiedad horizontal: se muestra el lote del edificio':nomen(p)))].map(esc).join('<br>')}</div>`:''}
     ${approx?'<div class="muted">Ubicación aproximada por domicilio</div>':''}
@@ -5287,7 +5296,7 @@ function informeHtml(pl,embebido,conMonto){
   // por pliego
   const pls=[...new Set(rows.map(d=>d.pliego))].sort(pliegoSort);
   const fPl=pls.map(p=>{ const r=rows.filter(d=>d.pliego===p); const e=cnt(r,E),a=cnt(r,P),s=cnt(r,S);
-    return [`Pliego ${esc(p)}`,r.length,e,a,s,fmtPct(e+a,r.length),fmtPct(e,r.length)+barra(e,a,s,r.length)]; });
+    return [`${esc(plNom(p))}`,r.length,e,a,s,fmtPct(e+a,r.length),fmtPct(e,r.length)+barra(e,a,s,r.length)]; });
   // por calle
   const calles=[...new Set(rows.flatMap(callesDe))].map(c=>{ const r=rows.filter(d=>callesDe(d).includes(c)); return {c,r,e:cnt(r,E),x:cnt(r,X),a:cnt(r,P),s:cnt(r,S),pg:pgDe(r)}; })
     .sort((x,y)=>y.r.length-x.r.length||x.c.localeCompare(y.c,'es'));
@@ -5318,7 +5327,7 @@ function informeHtml(pl,embebido,conMonto){
       <div class="dist">${v.filter(x=>x[0]).map(([n0,c,l,f])=>`<div style="width:${n0/nn*100}%;background:${c};color:${f}">${n0/nn>=.08?fmtPct(n0,nn):''}</div>`).join('')}</div>
       <table class="dist-t"><tbody>${v.map(([n0,c,l])=>`<tr><td><i class="sq" style="background:${c}"></i>${l}</td><td class="n">${n0}</td><td class="n"><b>${fmtPct(n0,nn)}</b></td><td class="pbar"><span style="width:${nn?n0/nn*100:0}%;background:${c}"></span></td></tr>`).join('')}</tbody></table></div>`; };
     const comp=plsS.length>1?`<h2>Comparación entre pliegos</h2><div class="cmp">${plsS.map(p0=>{ const r=rows.filter(d=>d.pliego===p0), nn=r.length, e0=cnt(r,E), x0=cnt(r,X);
-      return `<div class="cmp-r"><span class="cmp-l">Pliego ${esc(p0)}</span><span class="cmp-b"><i style="width:${nn?e0/nn*100:0}%;background:#1d8a52"></i><i style="width:${nn?x0/nn*100:0}%;background:#e8890c"></i></span><span class="cmp-v">${fmtPct(e0,nn)} ejec. · ${fmtPct(x0,nn)} en curso</span></div>`; }).join('')}</div>`:'';
+      return `<div class="cmp-r"><span class="cmp-l">${esc(plNom(p0))}</span><span class="cmp-b"><i style="width:${nn?e0/nn*100:0}%;background:#1d8a52"></i><i style="width:${nn?x0/nn*100:0}%;background:#e8890c"></i></span><span class="cmp-v">${fmtPct(e0,nn)} ejec. · ${fmtPct(x0,nn)} en curso</span></div>`; }).join('')}</div>`:'';
     const todos=(window.DATA_ALL||DATA).filter(d=>!pl||d.pliego===pl);
     const nEnt=todos.filter(d=>d.ent||d.pag||d.eje||d.enej).length, nPag=todos.filter(d=>d.pag||d.eje).length;
     const conM=todos.filter(d=>(d.pag||d.eje)&&d.monto>0), monto=conM.reduce((s0,d)=>s0+(+d.monto||0),0);
@@ -5383,7 +5392,7 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);color:v
 </style></head><body>
 ${embebido?'':'<div class="tool"><button onclick="window.print()" class="p">Imprimir / Guardar PDF</button></div>'}
 <div class="hoja">
-<header>${logo?`<span class="lg">${logo}</span><span class="sep"></span>`:''}<div><h1>Plan Mi Vereda · ${esc(titulo)}</h1><p>${pl?`Pliego ${esc(pl)}`:`Todos los pliegos: ${pls.map(p=>esc(p)).join(', ')}`} · Generado el ${fecha}</p></div></header>
+<header>${logo?`<span class="lg">${logo}</span><span class="sep"></span>`:''}<div><h1>Plan Mi Vereda · ${esc(titulo)}</h1><p>${pl?`${esc(plNom(pl))}`:`Todos los pliegos: ${pls.map(p=>esc(p)).join(', ')}`} · Generado el ${fecha}</p></div></header>
 
 ${SEC?secCuerpo:`<h2>Resumen</h2>
 <div class="kpis">
@@ -5396,7 +5405,7 @@ ${SEC?'':`<div class="k"><b>${sin}</b><span>Sin pago · ${fmtPct(sin,n)}</span><
 </div>
 <h2>Totales por pliego</h2>
 <div class="tw"><table><thead><tr><th>Pliego</th><th class="n">Veredas pagadas</th><th class="n">En ejecución</th><th class="n">Ejecutadas</th>${conMonto?'<th class="n">Monto total pagado</th>':''}</tr></thead><tbody>
-${pls.map(p=>{ const r=rows.filter(d=>d.pliego===p); return `<tr><td>Pliego ${esc(p)}</td><td class="n">${pgDe(r)}</td><td class="n">${cnt(r,X)}</td><td class="n">${cnt(r,E)}</td>${conMonto?`<td class="n"><b>$ ${Math.round(montoDe(r)).toLocaleString('es-AR')}</b></td>`:''}</tr>`; }).join('')}
+${pls.map(p=>{ const r=rows.filter(d=>d.pliego===p); return `<tr><td>${esc(plNom(p))}</td><td class="n">${pgDe(r)}</td><td class="n">${cnt(r,X)}</td><td class="n">${cnt(r,E)}</td>${conMonto?`<td class="n"><b>$ ${Math.round(montoDe(r)).toLocaleString('es-AR')}</b></td>`:''}</tr>`; }).join('')}
 </tbody></table></div>
 
 <h2>Avance por pliego</h2>
@@ -5437,7 +5446,7 @@ function informeObraHtml(pl){
   const fmtF=ms=>{ try{ return new Date(+ms).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit'}); }catch(err){ return ''; } };
   const fotos=(d,t)=>{ let fs=[]; try{ fs=fotosDe(d).filter(f=>f.tipo===t); }catch(err){} return fs.slice(-2).map(f=>`<img src="${esc(f.src)}" alt="${t}">`).join('')||'<span class="sf">Sin foto</span>'; };
   const item=d=>{ const u=ult(d); return `<div class="ob-i ${d.eje?'e':'x'}"><div class="ob-t"><b>${esc(d.dom)}</b><span class="ob-e" style="background:${d.eje?'#1d8a52':'#e8890c'}">${d.eje?'Ejecutada':'En ejecución'}</span></div>
-    <div class="ob-m">Cédula ${d.ced??'s/d'} · Catastro ${esc(d.cat||'s/d')} · Pliego ${esc(d.pliego)}${u?` · ${esc(u.estado||'')} por ${esc(u.por||'')} el ${fmtF(u.fecha)}`:''}</div>
+    <div class="ob-m">Cédula ${d.ced??'s/d'} · Catastro ${esc(d.cat||'s/d')} · ${esc(plNom(d.pliego))}${u?` · ${esc(u.estado||'')} por ${esc(u.por||'')} el ${fmtF(u.fecha)}`:''}</div>
     <div class="ob-f"><div><small>Antes</small>${fotos(d,'antes')}</div><div><small>Después</small>${fotos(d,'despues')}</div></div></div>`; };
   const orden=(p,q)=>p.calle.localeCompare(q.calle,'es')||p.dom.localeCompare(q.dom,'es',{numeric:true});
   const enx=rows.filter(d=>d.enej).sort(orden), ejec=rows.filter(d=>d.eje).sort(orden);
