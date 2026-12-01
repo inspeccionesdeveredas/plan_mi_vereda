@@ -946,6 +946,7 @@ dialog.full .tabs{border-bottom:0;padding-top:4px}
   input.short{width:100%}
 }
 @media print{.filters,.btn,.banner{display:none}.card,.kpi{break-inside:avoid}}
+.ta-env{font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff3d6;border-radius:999px;padding:2px 9px;margin-right:6px}
 </style>
 <style>/* required styles */
 
@@ -1989,7 +1990,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 30/11 10:07</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 01/12 08:40</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2057,7 +2058,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
           <h3 class="fsec full">Datos de la vereda</h3>
           <label class="full solo-carga solo-offline">Tu nombre *<input type="text" name="por" placeholder="Para que se sepa quién cargó cada registro" autocomplete="name"><a href="#" id="porSalir" class="por" hidden>¿No sos vos? Cambiar de usuario</a></label>
           <label>Pliego *<select name="pliego"></select></label>
-          <label id="pliegoOtroWrap" hidden>Nombre del pliego nuevo<input type="text" name="pliegoOtro" placeholder="Ej: 5"></label>
+          <label id="pliegoOtroWrap" hidden>Nombre del pliego nuevo<input type="text" name="pliegoOtro" placeholder="Ej: 5 o Relevamiento"></label>
           <datalist id="pliegosList"></datalist>
           <label>Número de cédula<input type="text" name="ced" inputmode="numeric"></label>
           <label class="full">Catastro<input type="text" name="cat" inputmode="numeric" placeholder="Escribilo y se ve el lote en el mapa"></label>
@@ -2387,11 +2388,13 @@ function render(){
 
   const col={}; ESTADOS.forEach(e=>col[e.k]=e.c);
   // botones de calle del detalle (solo afectan a esta tabla)
-  { const ps=[...new Set(rows.map(d=>d.pliego))].sort(pliegoSort); if(tPl&&!ps.includes(tPl)) tPl='';
-    $('tPlSel').innerHTML=`<option value="">Todos los pliegos (${rows.length})</option>`+ps.map(p=>`<option value="${esc(p)}">Pliego ${esc(p)} (${rows.filter(d=>d.pliego===p).length})</option>`).join(''); $('tPlSel').value=tPl; }
-  const rowsP=tPl?rows.filter(d=>d.pliego===tPl):rows;
+  // la tabla tiene su propio selector de pliego: no la achica el pliego elegido en el tablero o en el mapa (antes quedaba uno solo)
+  const rowsD=F.pliego?(()=>{ const f0=F.pliego; F.pliego=''; try{ return filtered(); } finally{ F.pliego=f0; } })():rows;
+  { const ps=[...new Set(rowsD.map(d=>d.pliego))].sort(pliegoSort); if(tPl&&!ps.includes(tPl)) tPl='';
+    $('tPlSel').innerHTML=`<option value="">Todos los pliegos (${rowsD.length})</option>`+ps.map(p=>`<option value="${esc(p)}">Pliego ${esc(p)} (${rowsD.filter(d=>d.pliego===p).length})</option>`).join(''); $('tPlSel').value=tPl; }
+  const rowsP=tPl?rowsD.filter(d=>d.pliego===tPl):rowsD;
   { const cs=[...new Set(rowsP.flatMap(callesDe))].sort((a,b)=>a.localeCompare(b,'es')); if(tCalle&&!cs.includes(tCalle)) tCalle='';
-    const plMulti=new Set(rows.map(d=>d.pliego)).size>1; $('tCalleSel').disabled=plMulti&&!tPl; if(plMulti&&!tPl) tCalle='';
+    const plMulti=new Set(rowsD.map(d=>d.pliego)).size>1; $('tCalleSel').disabled=plMulti&&!tPl; if(plMulti&&!tPl) tCalle='';
     $('tCalleSel').innerHTML=(plMulti&&!tPl)?'<option value="">Elegí primero el pliego</option>':`<option value="">Todas las calles (${rowsP.length})</option>`+cs.map(c=>`<option value="${esc(c)}"${tCalle===c?' selected':''}>${esc(c)} (${rowsP.filter(d=>callesDe(d).includes(c)).length})</option>`).join('');
     $('tCalleSel').value=tCalle; }
   const qCat=($('tCatQ').value||'').replace(/\D/g,''), qCed=($('tCedQ').value||'').replace(/\D/g,''); const rowsC=(tCalle?rowsP.filter(d=>callesDe(d).includes(tCalle)):rowsP).filter(d=>!qCed||String(d.ced??'').startsWith(qCed)).filter(d=>!qCat||catNums(d).some(n=>String(n).startsWith(qCat))||String(d.cat??'').replace(/\D/g,'').startsWith(qCat));
@@ -2582,7 +2585,7 @@ function renderTareas(){ if(typeof PW==='undefined') return;
   const chk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const prDe=x=>x.registro?(PW.prios||[]).find(p=>p.registro===x.registro):null;
   $('tareasList').innerHTML=(!adm&&PW.ver?'<div class="ta-nota">Vista de prueba: se muestran las tareas de todos los inspectores.</div>':'')+(l.length?l.map(x=>`<div class="ta-it${x.hecha?' hecha':''}${x.registro?' es-prio':''}" data-id="${esc(x.id)}">
-      <div class="tah">${x.registro?'<span class="pflag">⚑ Prioridad</span>':''}${adm||PW.ver?`<span class="who">${esc(x.inspector)}</span>${rolDe(x.inspector)==='obra'?'<span class="rol">Inspector de obra</span>':''}`:''}<span class="st">${x.hecha?'Hecha':'Pendiente'}</span></div>
+      <div class="tah">${x._env?'<span class="ta-env">Guardando…</span>':''}${x.registro?'<span class="pflag">⚑ Prioridad</span>':''}${adm||PW.ver?`<span class="who">${esc(x.inspector)}</span>${rolDe(x.inspector)==='obra'?'<span class="rol">Inspector de obra</span>':''}`:''}<span class="st">${x.hecha?'Hecha':'Pendiente'}</span></div>
       ${x.domicilio||x.catastro?`<div class="lug">${esc(x.domicilio||'')}${x.catastro?` <span>· Catastro ${esc(x.catastro)}</span>`:''}</div>`:''}
       <div class="tx">${esc(x.tarea)}</div>
       ${x.registro?(()=>{ const pr=prDe(x), d=(window.DATA_ALL||DATA).find(r=>regId(r)===x.registro); return `<div class="pr-info">⚑ Prioridad del ${esc((pr&&pr.por)||'Subsecretario')}${pr&&pr.marcada?' · marcada el '+fechaCorta(pr.marcada):''}${d?` · Cédula ${esc(d.ced??'s/n')} · Pliego ${esc(d.pliego)} · ${esc(d.estado)}`:''}</div>`; })():''}
@@ -2601,7 +2604,15 @@ $('tareaForm').onsubmit=async e=>{ e.preventDefault(); const insp=$('taInsp').va
   if(!insp){ toast('Elegí a qué inspector se le asigna la tarea'); $('taInsp').focus(); return; }
   if(!txt){ toast('Escribí la tarea a realizar'); $('taTxt').focus(); return; }
   const op={action:'tarea_set',id:taEdit||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),inspector:insp,domicilio:$('taDom').value.trim(),catastro:$('taCat').value.trim(),tarea:txt,registro:taReg,ubicacion:(()=>{ let u=$('taUbic').value.trim(); if(u&&!/^https:\/\//.test(u)) u=''; if(!u&&($('taCat').value.trim()||$('taDom').value.trim())) u=mapsDe($('taDom').value.trim(),$('taCat').value.trim()); return u; })()};
-  const nuevo=!taEdit; taLimpiar(); taFiltro='pend'; const ok=await pwTareas(op); if(ok){ toast(nuevo?`Tarea asignada a ${insp}`:'Tarea actualizada'); if(nuevo) taCompartir=op.id; renderTareas(); } };
+  const nuevo=!taEdit, antes=(PW.tareas||[]).slice(), form={insp,dom:$('taDom').value,cat:$('taCat').value,ubic:$('taUbic').value,txt:$('taTxt').value,edit:taEdit,reg:taReg};
+  // se muestra enseguida en la lista (con “Guardando…”) mientras la planilla responde, que puede tardar unos segundos
+  { const x={id:op.id,inspector:insp,domicilio:op.domicilio,catastro:op.catastro,tarea:txt,registro:op.registro||'',ubicacion:op.ubicacion||'',_env:true}; const i=antes.findIndex(t=>t.id===op.id);
+    PW.tareas=i>=0?antes.map(t=>t.id===op.id?Object.assign({},t,x):t):antes.concat([Object.assign(x,{hecha:false,creada:Date.now(),por:PW.yo||'Administración'})]); }
+  taLimpiar(); taFiltro='pend'; taInspF=''; renderTareas(); toast(nuevo?`Asignando la tarea a ${insp}…`:'Guardando los cambios…',8000);
+  const btn=$('tareaForm').querySelector('button[type="submit"],button:not([type])'); if(btn) btn.disabled=true;
+  const ok=await pwTareas(op); if(btn) btn.disabled=false;
+  if(ok){ (PW.tareas||[]).forEach(t=>{ delete t._env; }); toast(nuevo?`Tarea asignada a ${insp}`:'Tarea actualizada'); if(nuevo) taCompartir=op.id; renderTareas(); }
+  else { PW.tareas=antes; $('taInsp').value=form.insp; $('taDom').value=form.dom; $('taCat').value=form.cat; $('taUbic').value=form.ubic; $('taTxt').value=form.txt; taEdit=form.edit; taReg=form.reg; renderTareas(); } };
 $('tareasList').addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const it=b.closest('[data-id]'); const x=(PW.tareas||[]).find(t=>t.id===it.dataset.id); if(!x) return;
   const a=b.dataset.a;
   if(a==='mapa'){ cerrarTareas(); mapaFull(true); setTimeout(()=>{ $('mbCat').value=x.catastro?String(x.catastro).replace(/\D/g,''):''; $('mbDom').value=x.catastro?'':x.domicilio; $('mapBusca').onsubmit({preventDefault(){}}); },400); return; }
@@ -2619,7 +2630,7 @@ function renderObraAdm(){
   $('nuevoTit').textContent=esAdmApp()?'Registrar nueva cédula':'Registrar nuevo';
   $('nuevoSub').textContent=esAdmApp()?'Cargá una cédula antes de entregarla: datos de la vereda, pagos y trabajos.':'Cargá una cédula: datos de la vereda, resultado de la visita y observación.';
   $('btnObraAdm').hidden=!verDatosObra(); $('btnInfMini').hidden=!verDatosObra(); $('btnRegMini').hidden=!esAdmApp(); $('miniGear').hidden=!esAdmApp();
-  if(PWA&&!window.__fLimpio&&(F.pliego||F.calle||F.estado||F.fp||F.dom||F.ced||F.cat)){ window.__fLimpio=1; setTimeout(()=>$('reset').click(),0); }
+  if(PWA&&!window.__fLimpio){ window.__fLimpio=1; if(F.pliego||F.calle||F.estado||F.fp||F.dom||F.ced||F.cat) setTimeout(()=>$('reset').click(),0); }   // solo al abrir la app: antes borraba el primer filtro que elegía el usuario (ej. el pliego en el mapa)
   $('btnNuevo').hidden=esSec(); document.body.classList.toggle('rol-sec',esSec()); document.body.classList.toggle('rol-obra',esObra()); if(!verDatosObra()||$('obraAdm').hidden) return;
   const log=PW.obraLog||[], ultimo={};
   log.forEach(o=>{ (ultimo[o.registro]=ultimo[o.registro]||[]).push(o); });
@@ -5039,7 +5050,7 @@ function bgPopup(p){
   }
   const regs=(catIndexDATA.get(p.cat)||[]);
   return `<div class="pop"><b>Catastro ${p.cat}</b><div class="muted">${esc(nomen(p))}</div>
-    ${regs.length?regs.map(d=>`<div>${esc(d.dom)} · pliego ${esc(d.pliego)}</div>${canEdit(d)?`<button class="btn" data-edit="${d.id}">Ver registro</button>`:''}`).join(''):'<div class="muted">Sin registro en el Plan Mi Vereda</div>'}</div>`;
+    ${regs.length?regs.map(d=>`<div>${esc(d.dom)} · pliego ${esc(d.pliego)}</div>${canEdit(d)?`<button class="btn" data-edit="${d.id}">Ver registro</button>`:''}`).join(''):'<div class="muted">Sin registro en el Plan Mi Vereda</div>'+(esSec()?'':`<button class="btn" data-regcat="${esc(p.cat)}">＋ Registrar este catastro</button>`)}</div>`;
 }
 
 function initMap(){
@@ -5142,6 +5153,12 @@ function drawMap(){
   $('mapMissing').innerHTML=sinUbicar.length?`<summary>Ver los ${sinUbicar.length} registros sin ubicar (catastro no encontrado en el parcelario)</summary><ul>${sinUbicar.map(d=>`<li><a href="#" data-edit="${d.id}">${esc(d.dom)}</a> · catastro ${esc(d.cat)||'s/d'}</li>`).join('')}</ul>`:'';
   $('mapMissing').style.display=sinUbicar.length?'':'none';
 }
+// desde el mapa: registrar un catastro que no tiene registro (se abre el formulario con el catastro y el pliego ya puestos;
+// en Pliego se puede elegir uno existente o “Otro…” para armar una carpeta nueva, ej. Relevamiento)
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-regcat]'); if(!b) return; e.preventDefault(); const cat=b.dataset.regcat; MAP.map&&MAP.map.closePopup();
+  $('btnNuevo').onclick(); setTimeout(()=>{ const fm=$('regForm'); if(!fm||!panel.open) return; fm.cat.value=cat; fm.cat.dispatchEvent(new Event('input',{bubbles:true})); fm.cat.dispatchEvent(new Event('change',{bubbles:true}));
+    if(F.pliego&&[...fm.pliego.options].some(o=>o.value===F.pliego)){ fm.pliego.value=F.pliego; fm.pliego.dispatchEvent(new Event('change',{bubbles:true})); }
+    fm.dom.focus(); toast('Completá el domicilio, el pliego (o “Otro…” para una carpeta nueva) y el estado',6000); },120); });
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-edit]'); if(b){ e.preventDefault(); MAP.map&&MAP.map.closePopup(); openPanel('reg',+b.dataset.edit); } });
 function mapThemeChanged(){ if(MAP.map){ setBase(); drawMap(); drawBackground(); } }
 
