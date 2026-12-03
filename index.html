@@ -967,7 +967,7 @@ body.navidad .nav-nieve{display:block;position:absolute;left:0;right:0;top:0;hei
 .nav-nieve i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#9cc3ee;opacity:.55;animation:navCae linear infinite}
 @keyframes navCae{to{transform:translateY(250px)}}
 @media (prefers-reduced-motion:reduce){body.navidad .nav-luces,.nav-nieve i{animation:none}.nav-nieve{display:none!important}}
-body.navidad .home>*:not(.nav-nieve){position:relative}   /* sin z-index: así el menú de la ruedita queda por encima de las tarjetas */
+body.navidad .nav-nieve{z-index:-1}   /* la nieve va detrás; no se toca la posición de lo demás (las pantallas Registro, Asignar tarea… son ventanas fijas) */
 .ta-reg{background:#0b5cbf!important;color:#fff!important;border-color:#0b5cbf!important}.ta-reg svg{stroke:#fff}
 .tab-top{display:none}body.ver-tablero .tab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 4px}body.ver-tablero .tab-top h2{margin:0;font-size:28px;color:var(--brand,#0b5cbf)}
 body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como pantalla aparte */
@@ -2016,7 +2016,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 03/12 11:15</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 03/12 11:20</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
