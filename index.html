@@ -961,7 +961,10 @@ body.navidad .nav-luces::before{content:"";position:absolute;left:0;right:0;top:
 body.navidad .nav-luces{animation:navTitila 2.4s steps(2) infinite}
 @keyframes navTitila{50%{filter:brightness(1.35) saturate(1.2)}}
 body.navidad .home{position:relative}
-body.navidad #hola::after{content:"  🎄 ¡Felices fiestas!";color:#c62828;font-weight:700;margin-left:6px}
+body.navidad .nav-luces{background-repeat:repeat-x!important}
+body.navidad .nav-luces::after{content:"";position:absolute;inset:0;pointer-events:none}
+.nav-fel{text-align:center;font-size:24px;font-weight:800;color:var(--brand,#0b5cbf);letter-spacing:.3px;margin:4px 0 2px;position:relative}
+@media (max-width:520px){.nav-fel{font-size:20px}}
 .nav-nieve{display:none}
 body.navidad .nav-nieve{display:block;position:absolute;left:0;right:0;top:0;height:230px;pointer-events:none;overflow:hidden;z-index:0}
 .nav-nieve i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#9cc3ee;opacity:.55;animation:navCae linear infinite}
@@ -2016,7 +2019,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 03/12 11:20</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 03/12 12:45</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -3864,7 +3867,7 @@ let tilesKey='';
 function renderTiles(){
   const defs=tilesDef(), key=(document.body.classList.contains('ver-tablero')?'T':'')+defs.map(d=>d.k).join()+'|'+(F.mine?1:0)+'|'+CARGA+'|'+defs.map(d=>d.s).join();
   let nombre=''; if(PWA) nombre=PW.yo||''; else try{ nombre=localStorage.getItem('pmv-carga-nombre')||''; }catch(e){}
-  $('hola').textContent=nombre&&CARGA?`¡Hola, ${nombre.split(' ')[0]}!`:'¡Hola!';
+  { const n1=String(nombre||'').trim().split(/\s+/)[0]||''; $('hola').textContent=n1?`¡Hola, ${n1.charAt(0).toUpperCase()+n1.slice(1)}!`:'¡Hola!'; }   // también para administración
   if(key===tilesKey) return; tilesKey=key;
   $('tiles').classList.toggle('compact',defs.length<=3); $('tiles').classList.toggle('dos',defs.length===2);
   $('tiles').innerHTML=defs.map(d=>`<button title="${d.s}" class="tile${d.azul?' tile-azul':''}${(d.k==='mios'&&F.mine)||(d.k==='tablero'&&document.body.classList.contains('ver-tablero'))?' on':''}" type="button" data-t="${d.k}" style="--c:var(${d.c})"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[d.i]}</svg></span><span class="tx"><b>${d.t}</b><small>${d.k==='mios'&&F.mine?'Mostrando solo tus registros · tocá para ver todos':d.s}</small></span>${CHEV}</button>`).join('');
@@ -5512,8 +5515,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ rende
 // ---- Navidad: luces y nieve en la pantalla de inicio. Lo prende/apaga un administrador (ruedita) y se guarda en la planilla: lo ven todos ----
 function navDeco(on){ on=!!on; try{ localStorage.setItem('pmv-nav-global',on?'si':'no'); }catch(e){}
   document.body.classList.toggle('navidad',on); const home=document.querySelector('.home');
-  document.querySelectorAll('.nav-luces,.nav-nieve').forEach(x=>x.remove());
-  if(on&&home){ const luces=document.createElement('div'); luces.className='nav-luces'; luces.setAttribute('aria-hidden','true'); home.prepend(luces);
+  document.querySelectorAll('.nav-luces,.nav-nieve,.nav-fel').forEach(x=>x.remove());
+  if(on&&home){ const luces=document.createElement('div'); luces.className='nav-luces'; luces.setAttribute('aria-hidden','true'); home.prepend(luces); const fel=document.createElement('div'); fel.className='nav-fel'; fel.textContent='¡Felices fiestas!'; home.prepend(fel);
     const nieve=document.createElement('div'); nieve.className='nav-nieve'; nieve.setAttribute('aria-hidden','true');
     for(let i=0;i<22;i++){ const f=document.createElement('i'); const z=3+Math.random()*5; f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s;opacity:${.3+Math.random()*.4}`; nieve.appendChild(f); }
     home.prepend(nieve); }
