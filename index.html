@@ -996,7 +996,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .ed-box.ed-full,#edDlg .ed-box{width:100%;height:100%;max-height:100vh;max-width:none;border-radius:0;padding:8px max(12px,calc((100% - 1000px)/2)) 0;box-shadow:none;background:var(--page,#f2f6fb)}#edDlg[open]{padding:0}#edDlg .ed-h h3{font-size:24px}#edDlg .ed-l{background:#fff;border-radius:14px;padding:0 14px;margin:0 18px 8px}#edDlg .ed-f{background:var(--page,#f2f6fb)}
 .ed-sel{margin:0 18px 10px;background:#fff;border:1.5px solid #0b5cbf;border-radius:14px;padding:10px 14px;max-height:32vh;overflow:auto}.ed-sel.vacio{border-style:dashed;border-color:#b9cbe3}.ed-sel-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.ed-sel-h b{color:#0b5cbf;font-size:15px}.ed-sel-h .btn{height:30px;padding:0 10px;font-size:12.5px}.ed-sel ol{margin:6px 0 0;padding-left:22px}.ed-sel li{padding:4px 0;border-bottom:1px solid #eef2f7;font-size:13.5px}.ed-sel li>span{display:inline}.ed-sel li small{color:#5b6b80}.ed-sel li em{color:#a15c00;font-style:normal}.ed-x{float:right;border:0;background:none;color:#b3261e;font-size:15px;cursor:pointer;padding:0 4px}
 .ed-in{grid-column:2/4;display:flex;flex-direction:column;gap:4px}.ed-in [data-prop]{height:40px;border:1px solid #cfd9e6;border-radius:10px;padding:0 12px;font:inherit;font-size:14px}.ed-r.ed-off .ed-in [data-prop]{opacity:1}.ed-ant{align-self:flex-start;border:1px dashed #0b5cbf;background:#f2f7ff;color:#0b5cbf;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer}
-.ed-r .ed-chk{width:22px;height:22px;border-radius:6px;border:1.5px solid #cfd9e6;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}.ed-r:not(.ed-off) .ed-chk{background:#1f7a45;border-color:#1f7a45}.ed-guardar{background:#1f7a45!important;color:#fff!important;border-color:#1f7a45!important;font-weight:700}
+.ed-r .ed-chk{width:22px;height:22px;border-radius:6px;border:1.5px solid #cfd9e6;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}.ed-r:not(.ed-off) .ed-chk{background:#1f7a45;border-color:#1f7a45}.ed-fila{display:flex;gap:8px}.ed-fila [data-prop]{flex:1;min-width:0}.ed-rg{flex:none;height:40px;padding:0 16px;border-radius:10px;border:1px solid #1f7a45;background:#1f7a45;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.ed-rg.hecho{background:#e9f6ee;color:#1f7a45}.ed-rg:disabled{opacity:.4;cursor:default}.ed-recien{animation:edRec 1.6s ease}@keyframes edRec{0%{background:#d9f2e2}100%{background:transparent}}.ed-guardar{background:#1f7a45!important;color:#fff!important;border-color:#1f7a45!important;font-weight:700}
 </style>
 <style>/* required styles */
 
@@ -2043,7 +2043,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 12:00</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 12:43</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -4492,23 +4492,25 @@ function abrirEdicto(base,todas){ const dlg=edDlg(); dlg.__save=null; const L=ed
 function edEditar(n,base,todas){ const dlg=edDlg(); const L=edLista(), E=L.find(x=>x.n===n); if(!E) return abrirEdicto(base,todas);
   const P=edProps(), ya=new Set(E.items.map(x=>x.k));
   const nuevas=(todas?DATA:(base||[])).filter(d=>EST_EDICTO.includes(d.estado)&&!ya.has(edKey(d))).map(d=>({...edItem(d),inc:false,prop:'',nueva:true}));
-  const items=E.items.concat(nuevas); items.forEach((x,i)=>{ x.inc=!!String(x.prop||'').trim(); if(x.inc&&!x.t) x.t=i; });   // va en el edicto la que tiene propietario
+  const items=E.items.concat(nuevas); items.forEach((x,i)=>{ x.inc=!!String(x.prop||'').trim()&&x.inc!==false; if(x.inc&&!x.t) x.t=i; });   // va en el edicto cuando se toca Guardar al lado del nombre
   const ps=[...new Set(items.map(x=>x.pliego))].sort(pliegoSort);
   dlg.innerHTML=`<div class="ed-box ed-full" role="dialog" aria-modal="true" aria-label="Edicto N.º ${n}"><div class="ed-h"><button type="button" class="obra-x" data-ed="volver" aria-label="Volver a la lista">‹</button><h3 data-edt></h3><button type="button" class="obra-x" data-ed="x" aria-label="Cerrar">✕</button></div>
-    <p class="ed-n">Buscá la vereda y escribí el propietario: aparece arriba en el listado del edicto (la última que cargaste, primero). Si borrás el nombre, se saca. Tocá <b>Guardar</b> cuando termines (igual se va guardando solo).</p>
+    <p class="ed-n">Buscá la vereda, escribí el propietario y tocá <b>Guardar</b> al lado del nombre (o Enter): aparece arriba en el listado del edicto, la última primero. Con la ✕ del listado se saca.</p>
     <div class="ed-sel"><div class="ed-sel-h"><b data-edsn></b><button type="button" class="btn" data-ed="ninguna">Quitar todas</button></div><ol data-edsl></ol></div>
     <div class="ed-q"><input type="search" data-edq placeholder="Buscar por catastro, cédula o dirección" autocomplete="off" aria-label="Buscar vereda"><span data-edn></span></div>
     <div class="ed-pl" role="tablist" aria-label="Filtro"><span>Ver:</span><button type="button" class="on" data-edpl="">Todas</button>${ps.length>1?ps.map(p=>`<button type="button" data-edpl="${esc(p)}">${esc(plNom(p))}</button>`).join(''):''}<button type="button" data-edver="sin">Sin propietario</button></div>
     <div class="ed-l">${items.map((d,i)=>{ const ant=P[d.k]&&P[d.k]!==d.prop?P[d.k]:''; return `<div class="ed-r${d.inc?'':' ed-off'}" data-i="${i}" data-pl="${esc(d.pliego)}" data-bus="${esc(edNorm([d.dom,d.cat,d.ced,d.calle].join(' ')))}">
       <span class="ed-chk">${d.inc?'✓':''}</span>
       <span class="ed-d"><b>${esc(String(d.dom).toUpperCase())}${d.nueva?' <em class="ed-nv">nueva</em>':''}</b><small>${esc(plNom(d.pliego))} · Catastro ${esc(d.cat||'—')} · Cédula ${esc(d.ced||'s/d')} · ${esc(d.estado)}</small></span>
-      <span class="ed-in"><input data-prop value="${esc(d.prop||'')}" placeholder="Propietario" autocomplete="off">${ant&&!d.prop?`<button type="button" class="ed-ant" data-ant="${esc(ant)}" title="Usar el nombre cargado en otro edicto">Usar: ${esc(ant)}</button>`:''}</span></div>`; }).join('')}</div>
+      <span class="ed-in"><span class="ed-fila"><input data-prop value="${esc(d.prop||'')}" placeholder="Propietario" autocomplete="off" enterkeyhint="done"><button type="button" class="ed-rg${d.inc?' hecho':''}" data-rg="${i}">${d.inc?'✓ Guardada':'Guardar'}</button></span>${ant&&!d.prop?`<button type="button" class="ed-ant" data-ant="${esc(ant)}" title="Usar el nombre cargado en otro edicto">Usar: ${esc(ant)}</button>`:''}</span></div>`; }).join('')}</div>
     <div class="ed-f"><span class="ed-ok" data-edok></span><button type="button" class="btn" data-ed="volver">Volver a la lista</button><button type="button" class="btn ed-guardar" data-ed="guardar">✓ Guardar</button><button type="button" class="det-edicto" data-ed="word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Descargar Word</button></div></div>`;
   const okEl=dlg.querySelector('[data-edok]'), tit=dlg.querySelector('[data-edt]'); let tG=null, plSel='', soloSin=false;
   let tSeq=Date.now();
-  const leer=()=>{ dlg.querySelectorAll('.ed-r').forEach(r=>{ const d=items[+r.dataset.i]; const v=r.querySelector('[data-prop]').value.trim(); if(v&&!d.prop) d.t=++tSeq; d.prop=v; d.inc=!!v; r.classList.toggle('ed-off',!d.inc); r.querySelector('.ed-chk').textContent=d.inc?'✓':''; }); };
+  const pintarFila=(r,d)=>{ r.classList.toggle('ed-off',!d.inc); r.querySelector('.ed-chk').textContent=d.inc?'✓':''; const b=r.querySelector('[data-rg]'); const v=r.querySelector('[data-prop]').value.trim(); const igual=d.inc&&v===d.prop; b.textContent=igual?'✓ Guardada':d.inc?'Guardar cambio':'Guardar'; b.classList.toggle('hecho',igual); b.disabled=!v&&!d.inc; };
+  const leer=()=>{ dlg.querySelectorAll('.ed-r').forEach(r=>{ const d=items[+r.dataset.i]; const v=r.querySelector('[data-prop]').value.trim(); if(!d.inc) d.prop=v; else if(!v){ d.prop=''; d.inc=false; } pintarFila(r,d); }); };
+  const confirmar=i=>{ const r=dlg.querySelector(`.ed-r[data-i="${i}"]`), d=items[i]; const v=r.querySelector('[data-prop]').value.trim(); if(!v){ r.querySelector('[data-prop]').focus(); toast('Escribí el nombre del propietario'); return; } const era=d.inc; d.prop=v; if(!era) d.t=++tSeq; d.inc=true; guardar(); toast(era?'Propietario actualizado':`Agregada al Edicto N.º ${n}`); const li=dlg.querySelector('[data-edsl] li'); if(li&&!era){ li.classList.add('ed-recien'); dlg.querySelector('.ed-sel').scrollIntoView({block:'nearest'}); } };
   const lista=()=>{ const inc=items.map((x,i)=>[x,i]).filter(([x])=>x.inc).sort((a,b)=>(b[0].t||0)-(a[0].t||0));
-    dlg.querySelector('[data-edsn]').textContent=inc.length?`En este edicto (${inc.length})`:'Todavía no hay veredas en este edicto: escribí un propietario abajo';
+    dlg.querySelector('[data-edsn]').textContent=inc.length?`En este edicto (${inc.length})`:'Todavía no hay veredas en este edicto: escribí un propietario abajo y tocá Guardar';
     dlg.querySelector('[data-edsl]').innerHTML=inc.map(([x,i],k)=>`<li value="${inc.length-k}"><span><b>${esc(String(x.dom).toUpperCase())}</b> — ${x.prop?esc(x.prop.toUpperCase()):'<em>sin propietario</em>'} <small>(${esc(plNom(x.pliego))} · Cat. ${esc(x.cat||'—')})</small></span><button type="button" class="ed-x" data-quitar="${i}" aria-label="Quitar">✕</button></li>`).join('');
     dlg.querySelector('.ed-sel').classList.toggle('vacio',!inc.length); dlg.querySelector('[data-ed="ninguna"]').hidden=!inc.length;
     tit.textContent=`Edicto N.º ${n} · ${inc.length} vereda${inc.length===1?'':'s'}`; };
@@ -4518,7 +4520,8 @@ function edEditar(n,base,todas){ const dlg=edDlg(); const L=edLista(), E=L.find(
     okEl.textContent=edGuardarLista(L2)?'✓ Guardado':'No se pudo guardar'; lista(); };
   dlg.__save=guardar;
   dlg.oninput=e=>{ if(e.target.matches('[data-edq]')) return filtrar();
-    if(e.target.matches('[data-prop]')){ okEl.textContent='Sin guardar…'; clearTimeout(tG); tG=setTimeout(guardar,700); } };
+    if(e.target.matches('[data-prop]')){ const r=e.target.closest('.ed-r'); pintarFila(r,items[+r.dataset.i]); okEl.textContent=''; clearTimeout(tG); tG=setTimeout(guardar,700); } };
+  dlg.onkeydown=e=>{ if(e.key==='Enter'&&e.target.matches('[data-prop]')){ e.preventDefault(); confirmar(+e.target.closest('.ed-r').dataset.i); } };
   dlg.onchange=e=>{ if(e.target.matches('[data-prop]')) guardar(); };
   const q=dlg.querySelector('[data-edq]'), nEl=dlg.querySelector('[data-edn]');
   const filtrar=()=>{ const ps2=edNorm(q.value).trim().split(/\s+/).filter(Boolean); let k=0, tot=0;
@@ -4529,7 +4532,8 @@ function edEditar(n,base,todas){ const dlg=edDlg(); const L=edLista(), E=L.find(
     if(e.target.closest('[data-ed="word"]')){ guardar(); edDescargar(edLista().find(x=>x.n===n)); return; }
     if(e.target.closest('[data-ed="guardar"]')){ guardar(); toast(`Edicto N.º ${n} guardado`); return; }
     if(e.target.closest('[data-ed="ninguna"]')){ if(!confirm('¿Sacar todas las veredas de este edicto? Se borran los propietarios escritos en este edicto.')) return; dlg.querySelectorAll('.ed-r [data-prop]').forEach(c=>c.value=''); guardar(); return; }
-    const qx=e.target.closest('[data-quitar]'); if(qx){ const r=dlg.querySelector(`.ed-r[data-i="${qx.dataset.quitar}"]`); r.querySelector('[data-prop]').value=''; guardar(); return; }
+    const rg=e.target.closest('[data-rg]'); if(rg){ confirmar(+rg.dataset.rg); return; }
+    const qx=e.target.closest('[data-quitar]'); if(qx){ const d=items[+qx.dataset.quitar]; d.inc=false; guardar(); return; }
     const an=e.target.closest('[data-ant]'); if(an){ const inp=an.parentNode.querySelector('[data-prop]'); inp.value=an.dataset.ant; an.remove(); inp.dispatchEvent(new Event('input',{bubbles:true})); return; }
     const sv=e.target.closest('[data-edver]'); if(sv){ soloSin=!soloSin; sv.classList.toggle('on',soloSin); filtrar(); return; }
     const pb=e.target.closest('[data-edpl]'); if(pb){ plSel=pb.dataset.edpl; dlg.querySelectorAll('[data-edpl]').forEach(x=>x.classList.toggle('on',x===pb)); filtrar(); return; } };
