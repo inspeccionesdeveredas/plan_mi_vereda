@@ -985,6 +985,12 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .ed-card{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e6ecf3}.ed-cn{width:56px;height:56px;border-radius:14px;background:#e8f1fc;color:#0b5cbf;font-weight:800;display:grid;place-items:center;font-size:15px}.ed-cd b{display:block;font-size:16px}.ed-cd small{color:#5b6b80;font-size:12.5px}.ed-ca{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.ed-ca .btn,.ed-ca .det-edicto{height:36px;padding:0 12px;font-size:13px}.ed-del{color:#b3261e}
 .ed-r{grid-template-columns:auto auto 1fr!important}.ed-r .ed-chk{grid-row:span 2;align-self:start;padding-top:2px}.ed-r .ed-chk input{width:20px;height:20px;accent-color:#0b5cbf}.ed-r>input[data-prop]{grid-column:2/4;height:40px;border:1px solid #cfd9e6;border-radius:10px;padding:0 12px;font:inherit;font-size:14px}.ed-r.ed-off .ed-d,.ed-r.ed-off input[data-prop]{opacity:.45}.ed-nv{font-style:normal;font-size:11px;background:#fff3d6;color:#8a5a00;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}.ed-solo{border-style:dashed!important}.ed-h h3{flex:1;margin-left:4px!important}.ed-q .det-edicto{height:42px}
 @media (max-width:600px){.ed-card{grid-template-columns:auto 1fr}.ed-ca{grid-column:1/3;justify-content:flex-start}}
+.zona-lbl span{display:inline-block;transform:translate(-50%,-115%);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}.zona-lbl{background:none;border:0}
+.zona-pnl{background:var(--surface,#fff);border:1px solid var(--grid,#dfe6ef);border-radius:14px;padding:12px 14px;margin:0 0 10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 14px rgba(16,35,63,.08)}.zona-pnl[hidden]{display:none}.zona-pnl>span{color:var(--ink2,#5b6b80);font-size:13px}
+.zp-h{display:flex;justify-content:space-between;align-items:center}.zp-h b,.zona-pnl>b{font-size:16px;color:#0b5cbf}.zp-l{display:flex;flex-direction:column;gap:6px}.zp-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.zp-r i{width:16px;height:16px;border-radius:4px;flex:none}.zp-r span{font-weight:700;min-width:90px}.zp-r .btn,.zp-b .btn,.zp-n .btn{height:34px;padding:0 12px;font-size:13px}.zp-del{color:#b3261e}
+.zp-n,.zp-b{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.zp-n select{height:34px;border-radius:8px;border:1px solid #cfd9e6;padding:0 8px;font:inherit}.zp-n input[type=color]{width:40px;height:34px;border:1px solid #cfd9e6;border-radius:8px;padding:2px;background:#fff}
+#map.zona-dib{cursor:crosshair}#map.zona-dib .leaflet-interactive{cursor:crosshair}
+.cat-usar{margin-top:8px;display:inline-flex;align-items:center;gap:6px;height:auto;min-height:36px;padding:6px 12px;font-size:13px;font-weight:700;color:#fff;background:#0b5cbf;border-color:#0b5cbf;border-radius:10px;text-align:left}.cat-usar svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 </style>
 <style>/* required styles */
 
@@ -2002,8 +2008,9 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
       <h2>Mapa catastral</h2>
       <div class="maptools">
         <div class="seg-btns" role="group" aria-label="Fondo del mapa"><button data-base="calles" aria-pressed="true">Calles</button><button data-base="sat" aria-pressed="false">Satélite</button></div>
-        <label class="chk"><input type="checkbox" id="mapParc" checked> Todos los lotes</label> <label class="chk" title="Se ven al acercar el mapa"><input type="checkbox" id="mapNum" checked> Números de catastro</label>
+        <label class="chk"><input type="checkbox" id="mapParc" checked> Todos los lotes</label> <label class="chk" title="Se ven al acercar el mapa"><input type="checkbox" id="mapNum" checked> Números de catastro</label> <label class="chk"><input type="checkbox" id="mapZonas" checked> Zonas de pliegos</label>
         <div class="spacer" style="flex:1"></div>
+        <button class="btn solo-admin" id="mapZonasBtn" type="button">✎ Zonas de pliegos</button>
         <button class="btn" id="mapFit">Centrar</button>
         <button class="btn" id="mapGeo">Ubicar faltantes por domicilio</button>
         <button class="btn" id="mapReload" title="Busca en el servicio en línea de Inmuebles los catastros que no están en el parcelario incluido">Buscar faltantes en línea</button>
@@ -2030,7 +2037,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 09:55</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 10:25</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -4095,6 +4102,7 @@ async function buscarCatastro(){
   const lotes=PIDX.ready?lotesDeCatastro(v):[];
   if(lotes.length){ box.hidden=false; dibujarLote(lotes); const p=lotes[0];
     lines.unshift(`<b>Catastro ${esc(v)} encontrado</b><span>${p.ph?'Propiedad horizontal (lote del edificio)':esc(nomen(p))}</span>`);
+    try{ zonaAuto(p.c,lines); }catch(e){}
     // 3) calle según el código del parcelario (sin internet)
     if(!p.cod&&p.c){ // PH: se busca el lote del parcelario que contiene al edificio
       const [la,lo]=p.c, inside=(r)=>{ let c=false; for(let i=0,j=r.length-1;i<r.length;j=i++){ const [yi,xi]=r[i],[yj,xj]=r[j]; if(((yi>la)!==(yj>la))&&(lo<(xj-xi)*(la-yi)/(yj-yi)+xi)) c=!c; } return c; };
@@ -4102,7 +4110,7 @@ async function buscarCatastro(){
     // 3) nombre de la calle según el mapa (solo para mostrar: no completa nada)
     if(navigator.onLine){ $('catTxt').innerHTML=lines.join('')+'<span>Buscando la calle en el mapa…</span>';
       const r=await direccionSugerida(p.c[0],p.c[1]); if(seq!==catSeq) return;
-      if(r&&r.calle) lines.push(`<span>Frente sobre <b>${esc(r.calle)}${r.num?' '+esc(r.num):''}</b> (según el mapa). Fijate que coincida con el domicilio.</span>`); }
+      if(r&&r.calle) lines.push(`<span>Frente sobre <b>${esc(r.calle)}${r.num?' '+esc(r.num):''}</b> (según el mapa). Fijate que coincida con el domicilio.</span><button type="button" class="btn cat-usar" data-usadom="${esc(r.calle)}" data-num="${esc(r.num||'')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Usar «${esc(r.calle.toUpperCase())}${r.num?' '+esc(r.num):''}» en Domicilio</button>`); }
   } else { box.hidden=!previo; if(previo) dibujarLote([]); if(!previo&&PIDX.ready){ box.hidden=false; dibujarLote([]); lines.push('<span>No se encontró ese catastro en el parcelario de Salta Capital. Revisá el número.</span>'); } }
   if(seq===catSeq) $('catTxt').innerHTML=lines.join('');
 }
@@ -4781,7 +4789,7 @@ async function pwSync(){
     const res=await fetch(PW.api+(PW.api.includes('?')?'&':'?')+'action=list'+(PW.u?'&u='+encodeURIComponent(PW.u):'')+(PW.t?'&t='+encodeURIComponent(PW.t):'')+'&_='+Date.now());
     const j=await res.json(); if(!j||!j.ok) throw new Error('no se pudo leer la planilla');
     PW.regs=(j.registros||[]).filter(r=>r.key); PW.altas=(j.altas||[]).filter(a=>a.k);
-    if(!!j.prueba!==!!PW.prueba){ PW.prueba=!!j.prueba; lsSet('pmv-app-prueba',PW.prueba); pwModoPrueba(); } PW.fotos=(j.fotos||[]).filter(f=>f.archivo); if('navidad' in j&&typeof navDeco==='function') navDeco(j.navidad); PW.obraLog=(j.obra||[]).filter(o=>o.registro); PW.prios=(j.prioridades||[]).filter(x=>x.registro); lsSet('pmv-app-prios',PW.prios);
+    if(!!j.prueba!==!!PW.prueba){ PW.prueba=!!j.prueba; lsSet('pmv-app-prueba',PW.prueba); pwModoPrueba(); } PW.fotos=(j.fotos||[]).filter(f=>f.archivo); if('navidad' in j&&typeof navDeco==='function') navDeco(j.navidad); if(Array.isArray(j.zonas)){ PW.zonas=j.zonas; try{ zonasGuardarLocal(); zonasPintar(); }catch(e){} } PW.obraLog=(j.obra||[]).filter(o=>o.registro); PW.prios=(j.prioridades||[]).filter(x=>x.registro); lsSet('pmv-app-prios',PW.prios);
     if(j.cert_items||j.certificados){ PW.certItems=j.cert_items||[]; PW.certs=j.certificados||[]; PW.obras=j.obras||[]; PW.adic=j.adicionales||[]; try{ localStorage.setItem('pmv-app-cert',JSON.stringify({items:PW.certItems,certs:PW.certs,obras:PW.obras,adic:PW.adic})); }catch(e){} if(typeof renderCertRes==='function'&&!$('vistaCert').hidden){ try{ renderCertAdm(); renderCertRes(); }catch(e){} } }
     if(PW.u&&!PW.ver&&!j.yo&&!window.PMV_DEMO){ cerrarSesion(PW.t?'Tu sesión venció o te cambiaron la contraseña. Volvé a ingresar.':'Volvé a ingresar con tu usuario y contraseña (tu sesión de este dispositivo era de antes).'); PW.syncing=false; return; }   // sin sesión válida la planilla no manda los pliegos reservados
     if(PW.u&&PW.t&&!PW.ver&&j.rol){ const want=String(j.rol)==='admin'?'admin':'contrib'; if(PW.role!==want){ PW.role=want; setRole(); tilesKey=''; } }
@@ -5223,7 +5231,8 @@ function bgPopup(p){
     return `<div class="pop"><b>Catastro 0</b><div class="muted">${esc(nomen(p))}</div><div class="muted">Lote sin número propio (en general, propiedad horizontal). No hay datos de los catastros de sus unidades para este lote.</div></div>`;
   }
   const regs=(catIndexDATA.get(p.cat)||[]);
-  return `<div class="pop"><b>Catastro ${p.cat}</b><div class="muted">${esc(nomen(p))}</div>
+  const zp=(()=>{ try{ const b=p.rings&&p.rings[0]; if(!b) return null; let a=0,o=0; b.forEach(q=>{ a+=q[0]; o+=q[1]; }); return zonaDe(a/b.length,o/b.length); }catch(e){ return null; } })();
+  return `<div class="pop"><b>Catastro ${p.cat}</b><div class="muted">${esc(nomen(p))}</div>${zp?`<div class="muted">Zona: ${esc(plNom(zp))}</div>`:''}
     ${regs.length?regs.map(d=>`<div>${esc(d.dom)} · pliego ${esc(d.pliego)}</div>${canEdit(d)?`<button class="btn" data-edit="${d.id}">Ver registro</button>`:''}`).join(''):'<div class="muted">Sin registro en el Plan Mi Vereda</div>'+(esSec()?'':`<button class="btn" data-regcat="${esc(p.cat)}">＋ Registrar este catastro</button>`)}</div>`;
 }
 
@@ -5331,7 +5340,7 @@ function drawMap(){
 // en Pliego se puede elegir uno existente o “Otro…” para armar una carpeta nueva, ej. Relevamiento)
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-regcat]'); if(!b) return; e.preventDefault(); const cat=b.dataset.regcat; MAP.map&&MAP.map.closePopup();
   $('btnNuevo').onclick(); setTimeout(()=>{ const fm=$('regForm'); if(!fm||!panel.open) return; fm.cat.value=cat; fm.cat.dispatchEvent(new Event('input',{bubbles:true})); fm.cat.dispatchEvent(new Event('change',{bubbles:true}));
-    if(F.pliego&&[...fm.pliego.options].some(o=>o.value===F.pliego)){ fm.pliego.value=F.pliego; fm.pliego.dispatchEvent(new Event('change',{bubbles:true})); }
+    if(!(PW.zonas||[]).length&&F.pliego&&[...fm.pliego.options].some(o=>o.value===F.pliego)){ fm.pliego.value=F.pliego; fm.pliego.dispatchEvent(new Event('change',{bubbles:true})); }
     fm.dom.focus(); toast('Completá el domicilio, el pliego (o “Otro…” para una carpeta nueva) y el estado',6000); },120); });
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-edit]'); if(b){ e.preventDefault(); MAP.map&&MAP.map.closePopup(); openPanel('reg',+b.dataset.edit); } });
 function mapThemeChanged(){ if(MAP.map){ setBase(); drawMap(); drawBackground(); } }
@@ -5676,5 +5685,75 @@ $('tabCerrar').onclick=cerrarTablero;
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('ver-tablero')&&!panel.open&&!document.querySelector('.obra-box:not([hidden]),#vistaInforme:not([hidden]),#fotoModal:not([hidden])')&&!document.body.classList.contains('mapa-full')) cerrarTablero(); });
 // al abrir el tablero, arriba de todo
 new MutationObserver(()=>{ if(document.body.classList.contains('ver-tablero')&&!window.__tabOn){ window.__tabOn=1; setTimeout(()=>window.scrollTo(0,0),40); } else if(!document.body.classList.contains('ver-tablero')) window.__tabOn=0; }).observe(document.body,{attributes:true,attributeFilter:['class']});
+</script><script>
+// ---------- ZONAS DE PLIEGOS: polígonos en el mapa que delimitan cada pliego ----------
+// Los dibuja un administrador (ruedita del mapa: "Zonas de pliegos") y se guardan en la planilla (hoja "Zonas de pliegos"): los ven todos.
+// Sirven para elegir solo el pliego al registrar un catastro que cae adentro de una zona.
+const ZONA_COLS=['#a020f0','#2f7ae5','#f08c00','#14b8a6','#e11d48','#65a30d','#0891b2','#c026d3'];
+PW.zonas=PW.zonas||(()=>{ try{ return JSON.parse(localStorage.getItem('pmv-zonas')||'[]')||[]; }catch(e){ return []; } })();
+const zonaPts=z=>{ try{ return typeof z.puntos==='string'?JSON.parse(z.puntos||'[]'):(z.puntos||[]); }catch(e){ return []; } };
+function zonaDentro(la,lo,pts){ let c=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const [yi,xi]=pts[i],[yj,xj]=pts[j]; if(((yi>la)!==(yj>la))&&(lo<(xj-xi)*(la-yi)/(yj-yi)+xi)) c=!c; } return c; }
+function zonaDe(la,lo){ if(la==null||lo==null) return null; for(const z of PW.zonas||[]){ const p=zonaPts(z); if(p.length>=3&&zonaDentro(la,lo,p)) return String(z.pliego); } return null; }
+function zonasGuardarLocal(){ try{ localStorage.setItem('pmv-zonas',JSON.stringify(PW.zonas||[])); }catch(e){} }
+function zonasPintar(){ if(!MAP.map) return; if(!MAP.zonas){ MAP.map.createPane('zonaPane').style.zIndex=430; MAP.map.getPane('zonaPane').style.pointerEvents='none'; MAP.zonas=L.layerGroup().addTo(MAP.map); }
+  MAP.zonas.clearLayers(); if($('mapZonas')&&!$('mapZonas').checked) return;
+  (PW.zonas||[]).forEach((z,i)=>{ const p=zonaPts(z); if(p.length<3) return; const c=z.color||ZONA_COLS[i%ZONA_COLS.length];
+    L.polygon(p,{pane:'zonaPane',color:c,weight:3,opacity:.95,fill:true,fillOpacity:.04,interactive:false}).addTo(MAP.zonas);
+    let la=0,lo=0; p.forEach(q=>{ la+=q[0]; lo+=q[1]; });   // etiqueta en el borde de arriba (como en el plano)
+    const top=p.reduce((a,b)=>b[0]>a[0]?b:a); L.marker([top[0],lo/p.length],{pane:'zonaPane',interactive:false,icon:L.divIcon({className:'zona-lbl',html:`<span style="background:${c}">${esc(plNom(z.pliego))}</span>`,iconSize:null})}).addTo(MAP.zonas); }); }
+// barra para dibujar (solo administración)
+let ZD=null;   // {pliego,color,pts,linea,marcas}
+function zonaPanel(){ if(!esAdmApp()){ toast('Las zonas de los pliegos las dibuja la administración'); return; }
+  let el=$('zonaPnl'); if(!el){ el=document.createElement('div'); el.id='zonaPnl'; el.className='zona-pnl'; $('map').parentNode.insertBefore(el,$('map')); }
+  if(ZD){ el.innerHTML=`<b>Dibujando ${esc(plNom(ZD.pliego))}</b><span>Tocá el mapa para marcar cada esquina de la zona (${ZD.pts.length} punto${ZD.pts.length===1?'':'s'}).</span>
+      <div class="zp-b"><button type="button" class="btn" data-z="undo" ${ZD.pts.length?'':'disabled'}>Deshacer punto</button><button type="button" class="btn" data-z="cancel">Cancelar</button><button type="button" class="btn primary" data-z="fin" ${ZD.pts.length>=3?'':'disabled'}>Terminar y guardar</button></div>`; }
+  else { const Z=PW.zonas||[], pls=[...new Set((window.DATA_ALL||DATA).map(d=>d.pliego).filter(Boolean))].sort(pliegoSort);
+    el.innerHTML=`<div class="zp-h"><b>Zonas de pliegos</b><button type="button" class="obra-x" data-z="x" aria-label="Cerrar">✕</button></div>
+      ${Z.length?`<div class="zp-l">${Z.map((z,i)=>`<div class="zp-r"><i style="background:${esc(z.color||ZONA_COLS[i%ZONA_COLS.length])}"></i><span>${esc(plNom(z.pliego))}</span><button type="button" class="btn" data-z="ver" data-p="${esc(z.pliego)}">Ver</button><button type="button" class="btn" data-z="redib" data-p="${esc(z.pliego)}">Redibujar</button><button type="button" class="btn zp-del" data-z="del" data-p="${esc(z.pliego)}">Borrar</button></div>`).join('')}</div>`:'<p class="muted">Todavía no hay zonas dibujadas.</p>'}
+      <div class="zp-n"><select data-zpl><option value="">Pliego…</option>${pls.map(p=>`<option value="${esc(p)}">${esc(plNom(p))}</option>`).join('')}<option value="__otro">Otro…</option></select><input type="color" data-zcol value="${ZONA_COLS[Z.length%ZONA_COLS.length]}" title="Color de la zona"><button type="button" class="btn primary" data-z="nueva">＋ Dibujar zona</button></div>`; }
+  el.hidden=false; }
+function zonaRefrescarDibujo(){ if(!ZD) return; if(ZD.capa) MAP.map.removeLayer(ZD.capa); ZD.capa=L.layerGroup().addTo(MAP.map);
+  if(ZD.pts.length) L.polyline(ZD.pts.concat(ZD.pts.length>=3?[ZD.pts[0]]:[]),{color:ZD.color,weight:3,dashArray:'6 5'}).addTo(ZD.capa);
+  ZD.pts.forEach((q,i)=>L.circleMarker(q,{radius:i?5:7,color:'#fff',weight:2,fillColor:ZD.color,fillOpacity:1}).addTo(ZD.capa)); zonaPanel(); }
+function zonaEmpezar(pliego,color){ ZD={pliego,color,pts:[]}; MAP.map.doubleClickZoom.disable(); $('map').classList.add('zona-dib'); zonaRefrescarDibujo(); toast('Tocá el mapa en cada esquina de la zona. Cuando termines, tocá “Terminar y guardar”.',6000); }
+function zonaSalir(){ if(ZD&&ZD.capa) MAP.map.removeLayer(ZD.capa); ZD=null; MAP.map.doubleClickZoom.enable(); $('map').classList.remove('zona-dib'); zonaPanel(); }
+async function zonaGuardar(pliego,body){ const prev=JSON.parse(JSON.stringify(PW.zonas||[]));
+  if(body.borrar) PW.zonas=(PW.zonas||[]).filter(z=>String(z.pliego)!==String(pliego));
+  else { const z={pliego,color:body.color,puntos:JSON.stringify(body.puntos)}; const i=(PW.zonas||[]).findIndex(x=>String(x.pliego)===String(pliego)); if(i>=0) PW.zonas[i]=z; else PW.zonas.push(z); }
+  zonasPintar(); zonasGuardarLocal();
+  if(window.PMV_DEMO||!PW.api){ toast(body.borrar?'Zona borrada (vista de ejemplo)':`Zona de ${plNom(pliego)} guardada (vista de ejemplo)`); return true; }
+  try{ const r=await pwPost({action:'zonas_set',adminKey:PW.admin||undefined,u:PW.u||undefined,pliego,...body});
+    if(!r||!r.ok) throw new Error(r&&r.error==='forbidden'?'Solo la administradora habilitada puede cambiar las zonas':r&&r.error==='accion'?'Falta actualizar el Code.gs en Apps Script':'No se pudo guardar la zona');
+    PW.zonas=r.zonas||PW.zonas; zonasGuardarLocal(); zonasPintar(); toast(body.borrar?`Zona de ${plNom(pliego)} borrada para todos`:`Zona de ${plNom(pliego)} guardada: la ven todos`); return true; }
+  catch(e){ PW.zonas=prev; zonasGuardarLocal(); zonasPintar(); toast(e.message||'No se pudo guardar'); return false; } }
+document.addEventListener('click',async e=>{ const b=e.target.closest('#zonaPnl [data-z]'); if(!b) return; const a=b.dataset.z, pnl=$('zonaPnl');
+  if(a==='x'){ pnl.hidden=true; return; }
+  if(a==='undo'){ ZD.pts.pop(); zonaRefrescarDibujo(); return; }
+  if(a==='cancel'){ zonaSalir(); return; }
+  if(a==='fin'){ const z=ZD; const ok=await zonaGuardar(z.pliego,{color:z.color,puntos:z.pts.map(q=>[+q[0].toFixed(6),+q[1].toFixed(6)])}); if(ok) zonaSalir(); return; }
+  const pl=b.dataset.p, z=(PW.zonas||[]).find(x=>String(x.pliego)===String(pl));
+  if(a==='ver'&&z){ MAP.map.fitBounds(L.polygon(zonaPts(z)).getBounds(),{padding:[30,30]}); return; }
+  if(a==='del'&&z){ if(confirm(`¿Borrar la zona de ${plNom(pl)}? (los registros no se tocan)`)) await zonaGuardar(pl,{borrar:true}); zonaPanel(); return; }
+  if(a==='redib'&&z){ zonaEmpezar(pl,z.color||ZONA_COLS[0]); return; }
+  if(a==='nueva'){ let p=pnl.querySelector('[data-zpl]').value; if(p==='__otro') p=(prompt('Nombre o número del pliego (ej: 5)')||'').replace(/^pliego\s*/i,'').trim(); if(!p){ toast('Elegí el pliego de la zona'); return; }
+    if((PW.zonas||[]).some(x=>String(x.pliego)===p)&&!confirm(`${plNom(p)} ya tiene zona. ¿Dibujarla de nuevo?`)) return; zonaEmpezar(p,pnl.querySelector('[data-zcol]').value); } });
+function zonaEngancharMapa(){ if(!MAP.map||MAP.__zonaOk) return; MAP.__zonaOk=1; zonasPintar();
+  MAP.map.on('click',e=>{ if(!ZD) return; ZD.pts.push([e.latlng.lat,e.latlng.lng]); setTimeout(()=>MAP.map.closePopup(),0); zonaRefrescarDibujo(); });
+  MAP.map.on('popupopen',()=>{ if(ZD) setTimeout(()=>MAP.map.closePopup(),0); }); }
+{ const t=setInterval(()=>{ if(typeof MAP!=='undefined'&&MAP.map){ zonaEngancharMapa(); clearInterval(t); } },500); }
+$('mapZonasBtn').onclick=zonaPanel; $('mapZonas').onchange=zonasPintar;
+// selección automática del pliego al cargar un catastro que cae dentro de una zona
+function zonaAuto(c,lines){ const pl=c&&zonaDe(c[0],c[1]); if(!pl) return;
+  const f=$('regForm'); if(editId===null&&f){ if(![...f.pliego.options].some(o=>o.value===pl)) f.pliego.insertAdjacentHTML('afterbegin',`<option value="${esc(pl)}">${esc(plNom(pl))}</option>`);
+    if(f.pliego.value!==pl){ f.pliego.value=pl; f.pliego.dispatchEvent(new Event('change',{bubbles:true})); } lines.push(`<span>Está dentro de la zona de <b>${esc(plNom(pl))}</b>: el pliego se eligió solo.</span>`); }
+  else lines.push(`<span>Zona del mapa: <b>${esc(plNom(pl))}</b></span>`); }
+</script>
+<script>
+// botón junto al mapita del catastro: pasa la calle (y el número del mapa) al Domicilio; el número queda seleccionado para corregirlo
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-usadom]'); if(!b) return; e.preventDefault(); const f=$('regForm'); if(!f) return;
+  const calle=b.dataset.usadom.toUpperCase().trim(), num=(b.dataset.num||'').trim(), v=num?`${calle} ${num}`:`${calle} `;
+  f.dom.value=v; f.dom.dispatchEvent(new Event('input',{bubbles:true})); f.dom.dispatchEvent(new Event('change',{bubbles:true}));
+  f.dom.focus(); try{ if(num) f.dom.setSelectionRange(calle.length+1,v.length); else f.dom.setSelectionRange(v.length,v.length); }catch(_){}
+  toast(num?'Calle cargada: corregí el número si hace falta':'Calle cargada: escribí el número',3500); });
 </script></body>
 </html>
