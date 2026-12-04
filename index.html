@@ -991,6 +991,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .zp-n,.zp-b{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.zp-n select{height:34px;border-radius:8px;border:1px solid #cfd9e6;padding:0 8px;font:inherit}.zp-n input[type=color]{width:40px;height:34px;border:1px solid #cfd9e6;border-radius:8px;padding:2px;background:#fff}
 #map.zona-dib{cursor:crosshair}#map.zona-dib .leaflet-interactive{cursor:crosshair}
 .cat-usar{margin-top:8px;display:inline-flex;align-items:center;gap:6px;height:auto;min-height:36px;padding:6px 12px;font-size:13px;font-weight:700;color:#fff;background:#0b5cbf;border-color:#0b5cbf;border-radius:10px;text-align:left}.cat-usar svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.zp-r [data-enom]{height:34px;border:1px solid #cfd9e6;border-radius:8px;padding:0 10px;font:inherit;width:170px}.zp-r [data-ecol]{width:40px;height:34px;border:1px solid #cfd9e6;border-radius:8px;padding:2px;background:#fff}
 </style>
 <style>/* required styles */
 
@@ -2037,7 +2038,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 10:25</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 10:18</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -5709,7 +5710,7 @@ function zonaPanel(){ if(!esAdmApp()){ toast('Las zonas de los pliegos las dibuj
       <div class="zp-b"><button type="button" class="btn" data-z="undo" ${ZD.pts.length?'':'disabled'}>Deshacer punto</button><button type="button" class="btn" data-z="cancel">Cancelar</button><button type="button" class="btn primary" data-z="fin" ${ZD.pts.length>=3?'':'disabled'}>Terminar y guardar</button></div>`; }
   else { const Z=PW.zonas||[], pls=[...new Set((window.DATA_ALL||DATA).map(d=>d.pliego).filter(Boolean))].sort(pliegoSort);
     el.innerHTML=`<div class="zp-h"><b>Zonas de pliegos</b><button type="button" class="obra-x" data-z="x" aria-label="Cerrar">✕</button></div>
-      ${Z.length?`<div class="zp-l">${Z.map((z,i)=>`<div class="zp-r"><i style="background:${esc(z.color||ZONA_COLS[i%ZONA_COLS.length])}"></i><span>${esc(plNom(z.pliego))}</span><button type="button" class="btn" data-z="ver" data-p="${esc(z.pliego)}">Ver</button><button type="button" class="btn" data-z="redib" data-p="${esc(z.pliego)}">Redibujar</button><button type="button" class="btn zp-del" data-z="del" data-p="${esc(z.pliego)}">Borrar</button></div>`).join('')}</div>`:'<p class="muted">Todavía no hay zonas dibujadas.</p>'}
+      ${Z.length?`<div class="zp-l">${Z.map((z,i)=>`<div class="zp-r"><i style="background:${esc(z.color||ZONA_COLS[i%ZONA_COLS.length])}"></i><span>${esc(plNom(z.pliego))}</span><button type="button" class="btn" data-z="ver" data-p="${esc(z.pliego)}">Ver</button><button type="button" class="btn" data-z="edit" data-p="${esc(z.pliego)}">Editar</button><button type="button" class="btn" data-z="redib" data-p="${esc(z.pliego)}">Redibujar</button><button type="button" class="btn zp-del" data-z="del" data-p="${esc(z.pliego)}">Borrar</button></div>`).join('')}</div>`:'<p class="muted">Todavía no hay zonas dibujadas.</p>'}
       <div class="zp-n"><select data-zpl><option value="">Pliego…</option>${pls.map(p=>`<option value="${esc(p)}">${esc(plNom(p))}</option>`).join('')}<option value="__otro">Otro…</option></select><input type="color" data-zcol value="${ZONA_COLS[Z.length%ZONA_COLS.length]}" title="Color de la zona"><button type="button" class="btn primary" data-z="nueva">＋ Dibujar zona</button></div>`; }
   el.hidden=false; }
 function zonaRefrescarDibujo(){ if(!ZD) return; if(ZD.capa) MAP.map.removeLayer(ZD.capa); ZD.capa=L.layerGroup().addTo(MAP.map);
@@ -5734,6 +5735,14 @@ document.addEventListener('click',async e=>{ const b=e.target.closest('#zonaPnl 
   const pl=b.dataset.p, z=(PW.zonas||[]).find(x=>String(x.pliego)===String(pl));
   if(a==='ver'&&z){ MAP.map.fitBounds(L.polygon(zonaPts(z)).getBounds(),{padding:[30,30]}); return; }
   if(a==='del'&&z){ if(confirm(`¿Borrar la zona de ${plNom(pl)}? (los registros no se tocan)`)) await zonaGuardar(pl,{borrar:true}); zonaPanel(); return; }
+  if(a==='edit'&&z){ const r=b.closest('.zp-r'), i=(PW.zonas||[]).indexOf(z);
+    r.innerHTML=`<input type="color" data-ecol value="${esc(z.color||ZONA_COLS[i%ZONA_COLS.length])}" title="Color"><input data-enom value="${esc(z.pliego)}" placeholder="Nombre o número del pliego" aria-label="Nombre del pliego"><button type="button" class="btn primary" data-z="esave" data-p="${esc(z.pliego)}">Guardar</button><button type="button" class="btn" data-z="ecanc">Cancelar</button>`;
+    r.querySelector('[data-enom]').focus(); r.querySelector('[data-enom]').select(); return; }
+  if(a==='ecanc'){ zonaPanel(); return; }
+  if(a==='esave'&&z){ const r=b.closest('.zp-r'), nom=r.querySelector('[data-enom]').value.replace(/^pliego\s*/i,'').trim(), col=r.querySelector('[data-ecol]').value;
+    if(!nom){ toast('Escribí el nombre del pliego'); return; }
+    if(nom!==String(pl)&&(PW.zonas||[]).some(x=>String(x.pliego)===nom)){ toast(`Ya hay una zona para ${plNom(nom)}`); return; }
+    const ok=await zonaGuardar(nom,{color:col,puntos:zonaPts(z)}); if(ok&&nom!==String(pl)) await zonaGuardar(pl,{borrar:true}); zonaPanel(); return; }
   if(a==='redib'&&z){ zonaEmpezar(pl,z.color||ZONA_COLS[0]); return; }
   if(a==='nueva'){ let p=pnl.querySelector('[data-zpl]').value; if(p==='__otro') p=(prompt('Nombre o número del pliego (ej: 5)')||'').replace(/^pliego\s*/i,'').trim(); if(!p){ toast('Elegí el pliego de la zona'); return; }
     if((PW.zonas||[]).some(x=>String(x.pliego)===p)&&!confirm(`${plNom(p)} ya tiene zona. ¿Dibujarla de nuevo?`)) return; zonaEmpezar(p,pnl.querySelector('[data-zcol]').value); } });
