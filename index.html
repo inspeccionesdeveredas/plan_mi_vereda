@@ -979,6 +979,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .ed-box{background:#fff;border-radius:18px;width:min(760px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25)}.ed-h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}.ed-h h3{margin:0;font-size:20px;color:#0b5cbf}.ed-n{margin:0 18px 10px;color:#5b6b80;font-size:13.5px}
 .ed-l{overflow:auto;padding:0 18px;flex:1}.ed-r{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid #e6ecf3}.ed-i{font-weight:800;color:#0b5cbf;grid-row:span 2}.ed-d b{display:block;font-size:14px}.ed-d small{color:#5b6b80;font-size:12px}.ed-r input{grid-column:2;height:40px;border:1px solid #cfd9e6;border-radius:10px;padding:0 12px;font:inherit;font-size:14px}
 .ed-f{display:flex;justify-content:flex-end;gap:10px;padding:12px 18px 16px;border-top:1px solid #e6ecf3}
+.ed-q{display:flex;align-items:center;gap:10px;margin:0 18px 8px}.ed-q input{flex:1;height:42px;border:1.5px solid #0b5cbf;border-radius:10px;padding:0 12px;font:inherit;font-size:14.5px}.ed-q span{color:#5b6b80;font-size:13px;white-space:nowrap}.ed-r[hidden]{display:none}
 </style>
 <style>/* required styles */
 
@@ -2024,7 +2025,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 08:30</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 08:58</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -4424,10 +4425,16 @@ function abrirEdicto(base,todas){ const vis=(base||[]).filter(d=>EST_EDICTO.incl
   const l=vis.slice().sort((a,b)=>pliegoSort(a.pliego,b.pliego)||String(a.dom||'').localeCompare(String(b.dom||''),'es',{numeric:true}));
   const P=edProps(); let dlg=$('edDlg'); if(!dlg){ dlg=document.createElement('dialog'); dlg.id='edDlg'; document.body.appendChild(dlg); }   // ventana nativa: queda encima de todo y siempre se puede escribir
   dlg.innerHTML=`<div class="ed-box" role="dialog" aria-modal="true" aria-label="Edicto"><div class="ed-h"><h3>Edicto · ${l.length} vereda${l.length===1?'':'s'}</h3><button type="button" class="obra-x" data-ed="x" aria-label="Cerrar">✕</button></div>
-    <p class="ed-n">Escribí el propietario de cada inmueble (podés dejar alguno vacío y completarlo después en el Word). Lo que cargues queda guardado en este dispositivo para la próxima vez.</p>
-    <div class="ed-l">${l.map((d,i)=>`<label class="ed-r"><span class="ed-i">${i+1}.</span><span class="ed-d"><b>${esc(String(d.dom||'').toUpperCase())}</b><small>Catastro ${esc(d.cat??'—')} · Cédula ${esc(d.ced??'s/d')} · ${esc(d.estado)}</small></span><input data-i="${i}" value="${esc(P[edKey(d)]||'')}" placeholder="Propietario (ej: Solano Ríos Eleodoro y otro)" autocomplete="off"></label>`).join('')}</div>
+    <p class="ed-n">Escribí el propietario de cada inmueble (podés dejar alguno vacío y completarlo después en el Word). El Word sale con todas las veredas, aunque estés buscando una. Lo que cargues queda guardado en este dispositivo para la próxima vez.</p>
+    <div class="ed-q"><input type="search" data-edq placeholder="Buscar por catastro, cédula o dirección" autocomplete="off" aria-label="Buscar vereda"><span data-edn></span></div>
+    <div class="ed-l">${l.map((d,i)=>`<label class="ed-r" data-bus="${esc([d.dom,d.cat,d.ced,d.calle].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''))}"><span class="ed-i">${i+1}.</span><span class="ed-d"><b>${esc(String(d.dom||'').toUpperCase())}</b><small>Catastro ${esc(d.cat??'—')} · Cédula ${esc(d.ced??'s/d')} · ${esc(d.estado)}</small></span><input data-i="${i}" value="${esc(P[edKey(d)]||'')}" placeholder="Propietario (ej: Solano Ríos Eleodoro y otro)" autocomplete="off"></label>`).join('')}</div>
     <div class="ed-f"><button type="button" class="btn" data-ed="x">Cancelar</button><button type="button" class="det-edicto" data-ed="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Generar Word</button></div></div>`;
-  try{ if(!dlg.open) dlg.showModal(); }catch(_){ dlg.setAttribute('open',''); } setTimeout(()=>{ const x=dlg.querySelector('input'); if(x) x.focus(); },60);
+  try{ if(!dlg.open) dlg.showModal(); }catch(_){ dlg.setAttribute('open',''); } setTimeout(()=>{ const x=dlg.querySelector('[data-edq]'); if(x) x.focus(); },60);
+  // buscador: solo muestra/oculta, lo escrito en cada propietario se mantiene y el Word sale con todas
+  const q=dlg.querySelector('[data-edq]'), nEl=dlg.querySelector('[data-edn]');
+  q.oninput=()=>{ const t=q.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(), ps=t.split(/\s+/).filter(Boolean); let n=0;
+    dlg.querySelectorAll('.ed-r').forEach(r=>{ const ok=ps.every(p=>r.dataset.bus.includes(p)); r.hidden=!ok; if(ok) n++; });
+    nEl.textContent=t?`${n} de ${l.length}`:''; };
   dlg.onclick=e=>{ const b=e.target.closest('[data-ed]'); if(e.target===dlg||(b&&b.dataset.ed==='x')){ dlg.close(); return; } if(!b||b.dataset.ed!=='ok') return;
     const P2=edProps(); dlg.querySelectorAll('input[data-i]').forEach(inp=>{ const d=l[+inp.dataset.i], v=inp.value.trim(); d._prop=v; if(v) P2[edKey(d)]=v; else delete P2[edKey(d)]; });
     try{ localStorage.setItem('pmv-edicto-prop',JSON.stringify(P2)); }catch(_){}
