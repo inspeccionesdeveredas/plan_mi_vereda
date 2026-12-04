@@ -992,6 +992,10 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 #map.zona-dib{cursor:crosshair}#map.zona-dib .leaflet-interactive{cursor:crosshair}
 .cat-usar{margin-top:8px;display:inline-flex;align-items:center;gap:6px;height:auto;min-height:36px;padding:6px 12px;font-size:13px;font-weight:700;color:#fff;background:#0b5cbf;border-color:#0b5cbf;border-radius:10px;text-align:left}.cat-usar svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .zp-r [data-enom]{height:34px;border:1px solid #cfd9e6;border-radius:8px;padding:0 10px;font:inherit;width:170px}.zp-r [data-ecol]{width:40px;height:34px;border:1px solid #cfd9e6;border-radius:8px;padding:2px;background:#fff}
+.cat-aviso{grid-column:1/-1;margin:8px 0 4px;border:1.5px solid #e0a100;background:#fff8e1;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;color:#5c4400}.cat-aviso[hidden]{display:none}.cat-aviso>b{color:#8a5a00;font-size:14.5px}.ca-r{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff;border-radius:10px;padding:8px 10px;border:1px solid #f1d98a}.ca-r b{display:block;color:#10233f;font-size:14px}.ca-r small{color:#5b6b80;font-size:12.5px}.ca-r .btn{height:34px;padding:0 12px;font-size:13px}.ca-n{font-size:12.5px}
+.ed-box.ed-full,#edDlg .ed-box{width:100%;height:100%;max-height:100vh;max-width:none;border-radius:0;padding:8px max(12px,calc((100% - 1000px)/2)) 0;box-shadow:none;background:var(--page,#f2f6fb)}#edDlg[open]{padding:0}#edDlg .ed-h h3{font-size:24px}#edDlg .ed-l{background:#fff;border-radius:14px;padding:0 14px;margin:0 18px 8px}#edDlg .ed-f{background:var(--page,#f2f6fb)}
+.ed-sel{margin:0 18px 10px;background:#fff;border:1.5px solid #0b5cbf;border-radius:14px;padding:10px 14px;max-height:32vh;overflow:auto}.ed-sel.vacio{border-style:dashed;border-color:#b9cbe3}.ed-sel-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.ed-sel-h b{color:#0b5cbf;font-size:15px}.ed-sel-h .btn{height:30px;padding:0 10px;font-size:12.5px}.ed-sel ol{margin:6px 0 0;padding-left:22px}.ed-sel li{padding:4px 0;border-bottom:1px solid #eef2f7;font-size:13.5px}.ed-sel li>span{display:inline}.ed-sel li small{color:#5b6b80}.ed-sel li em{color:#a15c00;font-style:normal}.ed-x{float:right;border:0;background:none;color:#b3261e;font-size:15px;cursor:pointer;padding:0 4px}
+.ed-in{grid-column:2/4;display:flex;flex-direction:column;gap:4px}.ed-in [data-prop]{height:40px;border:1px solid #cfd9e6;border-radius:10px;padding:0 12px;font:inherit;font-size:14px}.ed-r.ed-off .ed-in [data-prop]{opacity:1}.ed-ant{align-self:flex-start;border:1px dashed #0b5cbf;background:#f2f7ff;color:#0b5cbf;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer}
 </style>
 <style>/* required styles */
 
@@ -2038,7 +2042,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 10:18</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 04/12 11:55</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -4093,12 +4097,11 @@ async function direccionSugerida(lat,lon){
 async function buscarCatastro(){
   if(!PIDX.ready&&form.cat.value.trim()){ loadParcelIndex().then(()=>buscarCatastro()).catch(()=>{}); }
   const v=form.cat.value.trim(), seq=++catSeq; const box=$('catInfo');
-  if(!v||!/\d/.test(v)){ box.hidden=true; return; }
+  if(!v||!/\d/.test(v)){ box.hidden=true; catAviso([]); return; }
   const lines=[];
   // 1) ya registrado
-  const previo=DATA.find(d=>d.id!==editId&&catNums(d).some(n=>(String(v).match(/\d+/g)||[]).map(Number).includes(n)));
-  if(previo){ lines.push(`<span>Ya registrado: <b>${esc(previo.dom)}</b> · pliego ${esc(previo.pliego)} · ${previo.estado}</span>`);
-  }
+  const previos=catPrevios(v), previo=previos[0];
+  catAviso(previos);
   // 2) lote en el parcelario
   const lotes=PIDX.ready?lotesDeCatastro(v):[];
   if(lotes.length){ box.hidden=false; dibujarLote(lotes); const p=lotes[0];
@@ -4136,8 +4139,15 @@ function renderSess(){
 }
 $('sessList').addEventListener('click',e=>{ const li=e.target.closest('li[data-sid]'); if(li){ fillForm(+li.dataset.sid); renderSess(); form.dom.focus(); } });
 $('sessClear').onclick=()=>{ SESS=[]; sessSave(); };
+// aviso cuando el catastro ya tiene algo cargado (cualquier pliego o carpeta)
+function catPrevios(v){ const ns=(String(v||'').match(/\d+/g)||[]).map(Number); if(!ns.length) return []; return DATA.filter(d=>d.id!==editId&&catNums(d).some(n=>ns.includes(n))); }
+function catAviso(l){ let el=$('catAviso'); if(!el){ el=document.createElement('div'); el.id='catAviso'; el.className='cat-aviso'; el.setAttribute('role','alert'); form.cat.closest('label,.field,div').insertAdjacentElement('afterend',el); }
+  if(!l||!l.length){ el.hidden=true; el.innerHTML=''; return; } el.hidden=false;
+  el.innerHTML=`<b>⚠ Este catastro ya tiene ${l.length===1?'un registro cargado':l.length+' registros cargados'}</b>`+l.map(d=>`<div class="ca-r"><span><b>${esc(d.dom)}</b><small>${esc(plNom(d.pliego))} · Cédula ${esc(d.ced??'s/d')} · ${esc(d.estado)}${d.obs?' · '+esc(d.obs):''}</small></span>${canEdit(d)?`<button type="button" class="btn" data-edit="${d.id}">Abrir</button>`:''}</div>`).join('')+'<small class="ca-n">Revisá que no sea el mismo antes de agregar uno nuevo.</small>'; }
+form.cat.addEventListener('input',()=>{ if(!form.cat.value.trim()) catAviso([]); });
 form.onsubmit=e=>{
   e.preventDefault();
+  if(editId===null){ const pv=catPrevios(form.cat.value); if(pv.length&&!confirm(`El catastro ${form.cat.value.trim()} ya está cargado:\n\n${pv.map(d=>'• '+d.dom+' — '+plNom(d.pliego)+' — '+d.estado).join('\n')}\n\n¿Agregar igual un registro nuevo?`)) return; }
   const r={pliego:(form.pliego.value==='__otro'?form.pliegoOtro.value:form.pliego.value).trim(),ced:form.ced.value.trim(),cat:form.cat.value.trim(),dom:form.dom.value.trim(),calle:fixCalle(form.calle.value),
     ent:CARGA?form.visita.value==='entregada':(!form.visV.checked&&!form.visA.checked&&(form.entr.checked||form.pag.checked||form.eje.checked||form.enej.checked)), visita:CARGA?(!['entregada','noent_eje'].includes(form.visita.value)?form.visita.value:null):(form.visV.checked?'volver':form.visA.checked?'abandonada':null),pag:form.pag.checked||form.enej.checked,eje:form.eje.checked||(CARGA&&form.visita.value==='noent_eje'),enej:form.enej.checked&&!form.eje.checked,fp:form.fp.value,anio:form.anio.value.trim(),monto:form.monto.value.trim().replace(/\$|\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,''),obs:form.obs.value.trim(),
     ...Object.fromEntries(TRAB.map(([k])=>[k,numTrab(form[k].value)]))};
@@ -4449,7 +4459,9 @@ const edItem=d=>({k:edKey(d),dom:d.dom||'',cat:d.cat??'',ced:d.ced??'',pliego:d.
 const edFecha=t=>new Date(t).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
 const edNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function edDlg(){ let dlg=$('edDlg'); if(!dlg){ dlg=document.createElement('dialog'); dlg.id='edDlg'; document.body.appendChild(dlg);
-    dlg.addEventListener('close',()=>{ if(dlg.__save) dlg.__save(); }); }
+    dlg.addEventListener('close',()=>{ if(dlg.__save) dlg.__save(); });
+    // solo se cierra al tocar afuera si el toque EMPEZÓ afuera (al seleccionar texto y soltar fuera de la ventana no se cierra)
+    dlg.addEventListener('pointerdown',e=>{ dlg.__bd=e.target===dlg; }); }
   if(!dlg.open){ try{ dlg.showModal(); }catch(_){ dlg.setAttribute('open',''); } } return dlg; }
 function edDescargar(E){ const P=edProps(), l=E.items.filter(x=>x.inc).map(x=>({...x,_prop:x.prop||P[x.k]||''}));
   if(!l.length){ toast('Este edicto no tiene veredas incluidas'); return; }
@@ -4466,10 +4478,10 @@ function abrirEdicto(base,todas){ const dlg=edDlg(); dlg.__save=null; const L=ed
         <div class="ed-ca"><button type="button" class="btn" data-ee="edit">Editar</button><button type="button" class="det-edicto" data-ee="word">Word</button><button type="button" class="btn ed-del" data-ee="del" aria-label="Borrar edicto N.º ${E.n}">Borrar</button></div></div>`; }).join('')
       :'<div class="ce-vacio" style="margin:12px 0">Todavía no hay edictos guardados.<br>Tocá <b>Nuevo edicto</b> para armar el N.º 1.</div>'}</div>
     <div class="ed-f"><button type="button" class="btn" data-ed="x">Cerrar</button></div></div>`;
-  dlg.onclick=e=>{ if(e.target===dlg||e.target.closest('[data-ed="x"]')){ dlg.close(); return; }
+  dlg.onclick=e=>{ if((e.target===dlg&&dlg.__bd)||e.target.closest('[data-ed="x"]')){ dlg.close(); return; }
     if(e.target.closest('[data-ed="nuevo"]')){ if(!cand.length){ toast(todas?'No hay veredas en estado “No se encuentra, volver” ni “Casa abandonada”.':'En lo que estás viendo no hay veredas “No se encuentra, volver” ni “Casa abandonada”.',7000); return; }
       const L2=edLista(), n=L2.length?Math.max(...L2.map(x=>x.n))+1:1, P=edProps();
-      const E={n,creado:Date.now(),mod:Date.now(),items:cand.slice().sort((a,b)=>pliegoSort(a.pliego,b.pliego)||String(a.dom||'').localeCompare(String(b.dom||''),'es',{numeric:true})).map(d=>({...edItem(d),inc:true,prop:P[edKey(d)]||''}))};
+      const E={n,creado:Date.now(),mod:Date.now(),items:cand.slice().sort((a,b)=>pliegoSort(a.pliego,b.pliego)||String(a.dom||'').localeCompare(String(b.dom||''),'es',{numeric:true})).map(d=>({...edItem(d),inc:false,prop:''}))};
       L2.push(E); edGuardarLista(L2); edEditar(n,base,todas); return; }
     const c=e.target.closest('[data-ee]'); if(!c) return; const n=+c.closest('[data-n]').dataset.n, E=edLista().find(x=>x.n===n); if(!E) return;
     if(c.dataset.ee==='edit') edEditar(n,base,todas);
@@ -4478,39 +4490,48 @@ function abrirEdicto(base,todas){ const dlg=edDlg(); dlg.__save=null; const L=ed
 // editar un edicto: sus veredas (con casilla para incluir) + las nuevas que aparecieron en esos estados
 function edEditar(n,base,todas){ const dlg=edDlg(); const L=edLista(), E=L.find(x=>x.n===n); if(!E) return abrirEdicto(base,todas);
   const P=edProps(), ya=new Set(E.items.map(x=>x.k));
-  const nuevas=(todas?DATA:(base||[])).filter(d=>EST_EDICTO.includes(d.estado)&&!ya.has(edKey(d))).map(d=>({...edItem(d),inc:false,prop:P[edKey(d)]||'',nueva:true}));
+  const nuevas=(todas?DATA:(base||[])).filter(d=>EST_EDICTO.includes(d.estado)&&!ya.has(edKey(d))).map(d=>({...edItem(d),inc:false,prop:'',nueva:true}));
   const items=E.items.concat(nuevas);
   const ps=[...new Set(items.map(x=>x.pliego))].sort(pliegoSort);
-  dlg.innerHTML=`<div class="ed-box" role="dialog" aria-modal="true" aria-label="Edicto N.º ${n}"><div class="ed-h"><button type="button" class="obra-x" data-ed="volver" aria-label="Volver a la lista">‹</button><h3 data-edt></h3><button type="button" class="obra-x" data-ed="x" aria-label="Cerrar">✕</button></div>
-    <p class="ed-n">Tildá las veredas que van en este edicto y escribí el propietario de cada una. Todo se guarda solo mientras escribís: podés cerrar y seguir después.</p>
+  dlg.innerHTML=`<div class="ed-box ed-full" role="dialog" aria-modal="true" aria-label="Edicto N.º ${n}"><div class="ed-h"><button type="button" class="obra-x" data-ed="volver" aria-label="Volver a la lista">‹</button><h3 data-edt></h3><button type="button" class="obra-x" data-ed="x" aria-label="Cerrar">✕</button></div>
+    <p class="ed-n">Escribí el propietario en las veredas que van en este edicto: al escribirlo, la vereda se agrega sola al listado. Si borrás el nombre, se saca. Todo se guarda solo.</p>
+    <div class="ed-sel"><div class="ed-sel-h"><b data-edsn></b><button type="button" class="btn" data-ed="ninguna">Quitar todas</button></div><ol data-edsl></ol></div>
     <div class="ed-q"><input type="search" data-edq placeholder="Buscar por catastro, cédula o dirección" autocomplete="off" aria-label="Buscar vereda"><span data-edn></span></div>
-    ${ps.length>1?`<div class="ed-pl" role="tablist" aria-label="Pliegos"><span>Pliegos:</span><button type="button" class="on" data-edpl="">Todos</button>${ps.map(p=>`<button type="button" data-edpl="${esc(p)}">${esc(plNom(p))}</button>`).join('')}<button type="button" class="ed-solo" data-edsolo title="Deja tildadas solo las veredas del pliego elegido" hidden>Incluir solo este pliego</button></div>`:''}
-    <div class="ed-l">${items.map((d,i)=>`<div class="ed-r${d.inc?'':' ed-off'}" data-i="${i}" data-pl="${esc(d.pliego)}" data-bus="${esc(edNorm([d.dom,d.cat,d.ced,d.calle].join(' ')))}">
+    <div class="ed-pl" role="tablist" aria-label="Filtro"><span>Ver:</span><button type="button" class="on" data-edpl="">Todas</button>${ps.length>1?ps.map(p=>`<button type="button" data-edpl="${esc(p)}">${esc(plNom(p))}</button>`).join(''):''}<button type="button" data-edver="sin">Sin propietario</button></div>
+    <div class="ed-l">${items.map((d,i)=>{ const ant=P[d.k]&&P[d.k]!==d.prop?P[d.k]:''; return `<div class="ed-r${d.inc?'':' ed-off'}" data-i="${i}" data-pl="${esc(d.pliego)}" data-bus="${esc(edNorm([d.dom,d.cat,d.ced,d.calle].join(' ')))}">
       <label class="ed-chk"><input type="checkbox" data-inc ${d.inc?'checked':''} aria-label="Incluir en el edicto"></label>
       <span class="ed-d"><b>${esc(String(d.dom).toUpperCase())}${d.nueva?' <em class="ed-nv">nueva</em>':''}</b><small>${esc(plNom(d.pliego))} · Catastro ${esc(d.cat||'—')} · Cédula ${esc(d.ced||'s/d')} · ${esc(d.estado)}</small></span>
-      <input data-prop value="${esc(d.prop||'')}" placeholder="Propietario (ej: Solano Ríos Eleodoro y otro)" autocomplete="off"></div>`).join('')}</div>
+      <span class="ed-in"><input data-prop value="${esc(d.prop||'')}" placeholder="Propietario" autocomplete="off">${ant&&!d.prop?`<button type="button" class="ed-ant" data-ant="${esc(ant)}" title="Usar el nombre cargado en otro edicto">Usar: ${esc(ant)}</button>`:''}</span></div>`; }).join('')}</div>
     <div class="ed-f"><span class="ed-ok" data-edok></span><button type="button" class="btn" data-ed="volver">Volver a la lista</button><button type="button" class="det-edicto" data-ed="word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Descargar Word</button></div></div>`;
-  const okEl=dlg.querySelector('[data-edok]'), tit=dlg.querySelector('[data-edt]'); let tG=null, plSel='';
+  const okEl=dlg.querySelector('[data-edok]'), tit=dlg.querySelector('[data-edt]'); let tG=null, plSel='', soloSin=false;
   const leer=()=>{ dlg.querySelectorAll('.ed-r').forEach(r=>{ const d=items[+r.dataset.i]; d.inc=r.querySelector('[data-inc]').checked; d.prop=r.querySelector('[data-prop]').value.trim(); r.classList.toggle('ed-off',!d.inc); }); };
-  const cab=()=>{ const inc=items.filter(x=>x.inc).length; tit.textContent=`Edicto N.º ${n} · ${inc} vereda${inc===1?'':'s'}`; };
+  const lista=()=>{ const inc=items.map((x,i)=>[x,i]).filter(([x])=>x.inc);
+    dlg.querySelector('[data-edsn]').textContent=inc.length?`En este edicto (${inc.length})`:'Todavía no hay veredas en este edicto';
+    dlg.querySelector('[data-edsl]').innerHTML=inc.map(([x,i])=>`<li><span><b>${esc(String(x.dom).toUpperCase())}</b> — ${x.prop?esc(x.prop.toUpperCase()):'<em>sin propietario</em>'} <small>(${esc(plNom(x.pliego))} · Cat. ${esc(x.cat||'—')})</small></span><button type="button" class="ed-x" data-quitar="${i}" aria-label="Quitar">✕</button></li>`).join('');
+    dlg.querySelector('.ed-sel').classList.toggle('vacio',!inc.length); dlg.querySelector('[data-ed="ninguna"]').hidden=!inc.length;
+    tit.textContent=`Edicto N.º ${n} · ${inc.length} vereda${inc.length===1?'':'s'}`; };
   const guardar=()=>{ clearTimeout(tG); leer(); const L2=edLista(), i=L2.findIndex(x=>x.n===n); if(i<0) return;
-    // las veredas nuevas sin tildar ni propietario no se guardan en el edicto (vuelven a aparecer como "nueva" la próxima vez)
     L2[i].items=items.filter(x=>!x.nueva||x.inc||x.prop).map(({nueva,...x})=>x); L2[i].mod=Date.now();
     const P2=edProps(); items.forEach(x=>{ if(x.prop) P2[x.k]=x.prop; }); try{ localStorage.setItem('pmv-edicto-prop',JSON.stringify(P2)); }catch(_){}
-    okEl.textContent=edGuardarLista(L2)?'✓ Guardado':'No se pudo guardar'; cab(); };
+    okEl.textContent=edGuardarLista(L2)?'✓ Guardado':'No se pudo guardar'; lista(); };
   dlg.__save=guardar;
-  dlg.oninput=e=>{ if(e.target.matches('[data-edq]')) return filtrar(); if(e.target.matches('[data-prop],[data-inc]')){ okEl.textContent='Guardando…'; clearTimeout(tG); tG=setTimeout(guardar,400); } };
+  dlg.oninput=e=>{ if(e.target.matches('[data-edq]')) return filtrar();
+    if(e.target.matches('[data-prop]')){ const r=e.target.closest('.ed-r'), c=r.querySelector('[data-inc]'), con=!!e.target.value.trim(); if(c.checked!==con){ c.checked=con; r.classList.toggle('ed-off',!con); }   // se tilda sola al escribir el nombre
+      okEl.textContent='Guardando…'; clearTimeout(tG); tG=setTimeout(guardar,400); } };
   dlg.onchange=e=>{ if(e.target.matches('[data-inc]')) guardar(); };
   const q=dlg.querySelector('[data-edq]'), nEl=dlg.querySelector('[data-edn]');
   const filtrar=()=>{ const ps2=edNorm(q.value).trim().split(/\s+/).filter(Boolean); let k=0, tot=0;
-    dlg.querySelectorAll('.ed-r').forEach(r=>{ const en=!plSel||r.dataset.pl===plSel; if(en) tot++; const ok=en&&ps2.every(p=>r.dataset.bus.includes(p)); r.hidden=!ok; if(ok) k++; });
-    nEl.textContent=q.value.trim()?`${k} de ${tot}`:''; const so=dlg.querySelector('[data-edsolo]'); if(so) so.hidden=!plSel; };
-  dlg.onclick=e=>{ if(e.target===dlg||e.target.closest('[data-ed="x"]')){ dlg.close(); return; }
+    dlg.querySelectorAll('.ed-r').forEach(r=>{ const d=items[+r.dataset.i]; const en=(!plSel||r.dataset.pl===plSel)&&(!soloSin||!r.querySelector('[data-prop]').value.trim()); if(en) tot++; const ok=en&&ps2.every(p=>r.dataset.bus.includes(p)); r.hidden=!ok; if(ok) k++; });
+    nEl.textContent=q.value.trim()?`${k} de ${tot}`:''; };
+  dlg.onclick=e=>{ if((e.target===dlg&&dlg.__bd)||e.target.closest('[data-ed="x"]')){ dlg.close(); return; }
     if(e.target.closest('[data-ed="volver"]')){ guardar(); abrirEdicto(base,todas); return; }
     if(e.target.closest('[data-ed="word"]')){ guardar(); edDescargar(edLista().find(x=>x.n===n)); return; }
-    const pb=e.target.closest('[data-edpl]'); if(pb){ plSel=pb.dataset.edpl; dlg.querySelectorAll('[data-edpl]').forEach(x=>x.classList.toggle('on',x===pb)); filtrar(); return; }
-    if(e.target.closest('[data-edsolo]')&&plSel){ dlg.querySelectorAll('.ed-r').forEach(r=>{ r.querySelector('[data-inc]').checked=r.dataset.pl===plSel; }); guardar(); toast(`El Edicto N.º ${n} queda solo con ${plNom(plSel)}`); } };
-  const nn=nuevas.length; okEl.textContent=nn?`${nn} vereda${nn===1?'':'s'} nueva${nn===1?'':'s'} sin tildar`:''; cab(); setTimeout(()=>q.focus(),60); }
+    if(e.target.closest('[data-ed="ninguna"]')){ if(!confirm('¿Sacar todas las veredas de este edicto? (los nombres escritos quedan guardados)')) return; dlg.querySelectorAll('.ed-r [data-inc]').forEach(c=>c.checked=false); guardar(); return; }
+    const qx=e.target.closest('[data-quitar]'); if(qx){ const r=dlg.querySelector(`.ed-r[data-i="${qx.dataset.quitar}"]`); r.querySelector('[data-inc]').checked=false; guardar(); return; }
+    const an=e.target.closest('[data-ant]'); if(an){ const inp=an.parentNode.querySelector('[data-prop]'); inp.value=an.dataset.ant; an.remove(); inp.dispatchEvent(new Event('input',{bubbles:true})); return; }
+    const sv=e.target.closest('[data-edver]'); if(sv){ soloSin=!soloSin; sv.classList.toggle('on',soloSin); filtrar(); return; }
+    const pb=e.target.closest('[data-edpl]'); if(pb){ plSel=pb.dataset.edpl; dlg.querySelectorAll('[data-edpl]').forEach(x=>x.classList.toggle('on',x===pb)); filtrar(); return; } };
+  lista(); { const nn=nuevas.length; okEl.textContent=nn&&E.items.length?`${nn} vereda${nn===1?'':'s'} nueva${nn===1?'':'s'} para revisar`:''; } setTimeout(()=>q.focus(),60); }
 window.addEventListener('keydown',e=>{ const d=$('edDlg'); if(e.key==='Escape'&&d&&d.open){ e.stopImmediatePropagation(); e.preventDefault(); d.close(); } },true);
 
 $('savXlsx').onclick=()=>xlsxDe(DATA,'plan_mi_vereda_datos.xlsx');
