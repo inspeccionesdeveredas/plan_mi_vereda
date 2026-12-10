@@ -1831,7 +1831,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
               <label>Expediente (Exp. Ref.)<input id="ceExp" placeholder="Ej: 009318-SO-2026"></label>
               <label>O.C. N.°<input id="ceOc" placeholder="Ej: 37/2026"></label>
               <label class="ce-w">Obra<textarea id="ceObra" rows="2" placeholder="Ej: CONTROL URBANO – REPARACIONES DE VEREDAS S/ ORDENANZA 16348 – ZONA CENTRO – ETAPA IV"></textarea></label>
-              <label class="ce-w">Destinatario<textarea id="ceDest" rows="3"></textarea></label>
+              <label class="ce-w">Destinatario<textarea id="ceDest" rows="3" placeholder="Ej.: DIR. GRAL. DE CERTIFICADO Y REDETER. DE PERICIAS&#10;ARQ. NOMBRE APELLIDO"></textarea></label>
               <label>Contratista<input id="ceContr" placeholder="Ej: COMPAÑÍA DEL NORTE S.R.L."></label>
               <label>Importe del contrato<input id="ceImporte" inputmode="decimal" placeholder="Vacío = suma del valor de obra"></label>
               <label>Fecha O.C.<input id="ceFechaOc" type="date"></label>
@@ -2046,7 +2046,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 10/12 09:57</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 10/12 10:49</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2962,7 +2962,7 @@ function ceCabecera(){ $('ceNum').value=CE.num||''; $('ceFecha').value=CE.fecha|
   const n=CE_ADM?(CEO=Object.assign({},ceObraDe(CE.pliego))):ceNotaDe(CE); $('ceDest').value=ceDest(n); $('ceExp').value=n.exp||''; $('ceObra').value=n.obra||''; $('ceOc').value=n.oc||''; $('ceNIni').value=n.nIni||''; $('ceNIni').placeholder=String(ceNIniAuto(CE)); [['ceContr','contratista'],['ceImporte','importe'],['ceFechaOc','fechaOc'],['ceRepTec','repTec'],['ceInsp','inspector'],['ceInicio','inicio'],['cePlazo','plazo'],['ceFin','fin']].forEach(([id,k])=>{ if($(id)) $(id).value=n[k]||''; });
   { const o=ceObraDe(CE.pliego); [['ceDest','dest'],['ceExp','exp'],['ceObra','obra'],['ceOc','oc'],['ceContr','contratista'],['ceImporte','importe'],['ceFechaOc','fechaOc'],['ceRepTec','repTec'],['ceInsp','inspector'],['ceInicio','inicio'],['cePlazo','plazo'],['ceFin','fin']].forEach(([id,k])=>{ const e=$(id); if(!e) return; const fijo=!CE_ADM&&o[k]!=null&&String(o[k]).trim()!==''; e.readOnly=fijo; e.title=fijo?'Lo carga el administrador en Datos de obra':''; e.classList.toggle('ce-fijo',fijo); }); } }
 const CE_DEST='CONTROL DE OBRAS COMPLEMENTARIAS\nARQ. LUCIANA HERRANDO', CE_DEST_VIEJO='A LA SUBSECRETARÍA\nDE INSPECCIÓN Y CERTIFICACIONES\nING. EVELIA DIAZ';
-const ceDest=n=>{ const d=n&&n.dest!=null?String(n.dest):''; return !d.trim()||d.trim()===CE_DEST_VIEJO?CE_DEST:d; };   // el destinatario viejo se reemplaza solo
+const ceDest=n=>{ const d=n&&n.dest!=null?String(n.dest):''; return !d.trim()||d.trim()===CE_DEST_VIEJO?'':d; };   // sin destinatario por defecto: se escribe en cada obra
 function ceNIniAuto(C){ const ant=ceAnteriores(C); let n=1; ant.forEach(c=>{ const d=ceDatos(c), x=numTrab((d.nota||{}).nIni); n=(x&&x>0?Math.round(x):n)+(d.veredas||[]).length; }); return n; }
 const ceNIni=C=>{ const x=numTrab((C.nota||{}).nIni); return x&&x>0?Math.round(x):ceNIniAuto(C); };
 function cerrarCert(){ $('vistaCert').hidden=true; const otra=!$('obraBox').hidden||!$('obraAdm').hidden; document.body.style.overflow=otra?'hidden':''; }
@@ -3014,7 +3014,7 @@ function ceParseCertXlsx(wb){
       const rows=[]; let vacias=0;
       for(let k=r+1;k<A.length;k++){ const f=A[k]||[]; const it=f[cI], de=f[cD];
         if((it==null||it==='')&&(de==null||de==='')){ if(++vacias>2) break; continue; } vacias=0;
-        if(/^(importe total|total|totales)$/.test(norm(it))||/^(importe total|total|totales)$/.test(norm(de))) break;
+        if(/^(importe total|total|totales)$/.test(norm(it))||/^(importe total|total|totales)$/.test(norm(de))||f.some(x=>/^(importe total|condiciones( y observaciones)?|condicion de pago)/.test(norm(x)))) break;   // fin de la tabla: lo de abajo (condiciones) no son ítems
         if(de==null||de==='') continue;   // fila de totales
         let un=cU>=0&&f[cU]!=null?String(f[cU]).trim():''; if(/^[\d.,\s$-]+$/.test(un)) un='';
         if((it==null||String(it).trim()==='')&&!un) continue;   // renglones sueltos (ej. "Obra: …", "Ubicación: …")
@@ -3200,7 +3200,7 @@ const ci$=v=>'$ '+(Math.round(v*100)/100).toLocaleString('es-AR',{minimumFractio
 function ceListaItems(l){ l=l.map(x=>esc(x)); return l.length<=1?(l[0]||''):l.slice(0,-1).join(', ')+' y '+l[l.length-1]; }
 function ceInformeHtml(C){
   const S=ceResumen(C), n=ceNotaDe(C), num=String(C.num||'').trim()||'—';
-  const dest=ceDest(n).split('\n').filter(x=>x.trim()).map(x=>esc(x)).join('<br>');
+  const dest=ceDest(n).split('\n').filter(x=>x.trim()).map(x=>esc(x)).join('<br>')||'<span class="ci-falta">DESTINATARIO</span><br>____________________________';
   const obra=n.obra?esc(ceUpper(n.obra)):'<span class="ci-falta">NOMBRE DE LA OBRA</span>';
   let h1=`<div class="ci-dest">${dest}<br>S____________/____________D:</div>
     <div class="ci-exp">Exp. Ref.: <b>${esc(n.exp||'')}</b></div>
