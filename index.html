@@ -999,6 +999,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .ed-sel{margin:0 18px 10px;background:#fff;border:1.5px solid #0b5cbf;border-radius:14px;padding:10px 14px;max-height:32vh;overflow:auto}.ed-sel.vacio{border-style:dashed;border-color:#b9cbe3}.ed-sel-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.ed-sel-h b{color:#0b5cbf;font-size:15px}.ed-sel-h .btn{height:30px;padding:0 10px;font-size:12.5px}.ed-sel ol{margin:6px 0 0;padding-left:22px}.ed-sel li{padding:4px 0;border-bottom:1px solid #eef2f7;font-size:13.5px}.ed-sel li>span{display:inline}.ed-sel li small{color:#5b6b80}.ed-sel li em{color:#a15c00;font-style:normal}.ed-x{float:right;border:0;background:none;color:#b3261e;font-size:15px;cursor:pointer;padding:0 4px}
 .ed-in{grid-column:2/4;display:flex;flex-direction:column;gap:4px}.ed-in [data-prop]{height:40px;border:1px solid #cfd9e6;border-radius:10px;padding:0 12px;font:inherit;font-size:14px}.ed-r.ed-off .ed-in [data-prop]{opacity:1}.ed-ant{align-self:flex-start;border:1px dashed #0b5cbf;background:#f2f7ff;color:#0b5cbf;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer}
 .ed-r .ed-chk{width:22px;height:22px;border-radius:6px;border:1.5px solid #cfd9e6;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}.ed-r:not(.ed-off) .ed-chk{background:#1f7a45;border-color:#1f7a45}.ed-fila{display:flex;gap:8px}.ed-fila [data-prop]{flex:1;min-width:0}.ed-rg{flex:none;height:40px;padding:0 16px;border-radius:10px;border:1px solid #1f7a45;background:#1f7a45;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.ed-rg.hecho{background:#e9f6ee;color:#1f7a45}.ed-rg:disabled{opacity:.4;cursor:default}.ed-recien{animation:edRec 1.6s ease}@keyframes edRec{0%{background:#d9f2e2}100%{background:transparent}}.ed-guardar{background:#1f7a45!important;color:#fff!important;border-color:#1f7a45!important;font-weight:700}
+.prio-tg{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #c62828;background:#fff;color:#c62828;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.prio-tg.on{background:#c62828;color:#fff}.prio-tg.on::after{content:'✕';margin-left:2px;font-size:11px;opacity:.85}.prio-fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.prio-fila small{color:var(--muted)}.pop-acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.pop-acc .btn,.pop-acc .prio-tg{margin:0}.pop-prio{color:#c62828;font-weight:700}.fi-acc{display:flex;gap:8px;flex-wrap:wrap}.prio-pin{background:none;border:0}.prio-pin span{display:grid;place-items:center;width:70px;height:20px;border-radius:999px;background:#c62828;color:#fff;font-size:11px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.4);border:2px solid #fff}
 </style>
 <style>/* required styles */
 
@@ -2046,7 +2047,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 10/12 10:49</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 10/12 17:02</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2154,6 +2155,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
             <div class="fotos"><div class="fcol"><div class="ft">Antes</div><div class="fgrid" id="rfAntes"></div></div><div class="fcol"><div class="ft">Después</div><div class="fgrid" id="rfDespues"></div></div></div>
             <input type="file" id="rfFile" accept="image/*" hidden>
           </div>
+          <div class="full prio-fila" id="regPrioFila" hidden></div>
           <label class="full">Observación<textarea name="obs" rows="2" placeholder="Otros detalles"></textarea></label>
           <div class="err full" id="regErr"></div>
           <div class="btnrow full">
@@ -2468,7 +2470,7 @@ function render(){
     if(x===''&&y!=='') return 1; if(y===''&&x!=='') return -1;
     return String(x).localeCompare(String(y),'es',{numeric:true})*sortDir;});
   setTimeout(()=>limFilas($('tbody').closest('.tbl'),'tbody tr',$('vistaDet').hidden?4:10,2),0);
-  $('tbody').innerHTML=sorted.map(d=>`<tr data-id="${d.id}"><td class="n c-pliego">${esc(d.pliego)}</td><td class="n">${d.ced??'<span style="color:var(--muted)">s/d</span>'}</td><td>${esc(d.dom)}<button type="button" class="a-mapa" data-mapa="${d.id}" title="Ver en el mapa" aria-label="Ver en el mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></button>${d.prio?'<span class="flag">Prioridad</span>':''}${(d.por||d.porId)?`<span class="por">${d.mine&&CARGA?'Cargado por vos':'Cargado por '+esc(ONLINE?porName(d):d.por)}${(ONLINE||PWA)&&d.src==='alta'?' · nuevo':''}${PWA&&d.pend?' · sin enviar':''}</span>`:''}</td><td class="n">${esc(d.cat)}</td>
+  $('tbody').innerHTML=sorted.map(d=>`<tr data-id="${d.id}"><td class="n c-pliego">${esc(d.pliego)}</td><td class="n">${d.ced??'<span style="color:var(--muted)">s/d</span>'}</td><td>${esc(d.dom)}<button type="button" class="a-mapa" data-mapa="${d.id}" title="Ver en el mapa" aria-label="Ver en el mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></button>${esPrio(d)?'<span class="flag">Prioridad</span>':''}${(d.por||d.porId)?`<span class="por">${d.mine&&CARGA?'Cargado por vos':'Cargado por '+esc(ONLINE?porName(d):d.por)}${(ONLINE||PWA)&&d.src==='alta'?' · nuevo':''}${PWA&&d.pend?' · sin enviar':''}</span>`:''}</td><td class="n">${esc(d.cat)}</td>
     <td class="c-estado">${fotoMini(d)}<span class="est"><span class="sw" style="background:${col[d.estado]}"></span><select data-est="${d.id}" aria-label="Estado de ${esc(d.dom)}"${canEdit(d)?'':' disabled title="En la versión solo carga no se pueden cambiar registros existentes"'}>${EST_ORDEN.map(k=>`<option${k===d.estado?' selected':''}>${k}</option>`).join('')}</select></span>${CARGA?obraBtns(d):''}</td><td class="n c-anio">${d.anio??''}</td><td class="c-obs">${esc(d.obs||'')}</td></tr>`).join('')
     || '<tr><td colspan="10" class="empty">Sin registros para estos filtros.</td></tr>';
   document.querySelectorAll('th').forEach(th=>th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===sortK?(sortDir>0?' ▲':' ▼'):''));
@@ -2580,14 +2582,14 @@ function renderPrios(){ const P=PW.prios||[], pend=P.filter(x=>!x.atendida).leng
   const col={}; ESTADOS.forEach(e=>col[e.k]=e.c); const all=window.DATA_ALL||DATA;
   const l=[...P].filter(x=>!prioF||!x.atendida).sort((a,b)=>(a.atendida-b.atendida)||((+b.marcada||0)-(+a.marcada||0)));
   $('prioList').innerHTML=l.length?l.map(x=>{ const d=all.find(r=>regId(r)===x.registro); const est=d?d.estado:'';
-    return `<div class="pr-it${x.atendida?' ok':''}" data-r="${esc(x.registro)}"><input type="checkbox" ${x.atendida?'checked':''} aria-label="Marcar como atendida"><div class="d"><b><span class="flag">⚑ ${x.atendida?'Atendida':'Prioridad'}</span>Cédula ${esc(x.cedula||(d&&d.ced)||'s/n')} · ${esc((d&&d.dom)||x.domicilio||'')}${est?`<span class="est" style="--c:${col[est]}">${esc(est)}</span>`:''}</b>
+    return `<div class="pr-it${x.atendida?' ok':''}" data-r="${esc(x.registro)}"><input type="checkbox" ${x.atendida?'checked':''} aria-label="Marcar como atendida"><div class="d"><b><span class="flag">${x.atendida?'Atendida':'Prioridad'}</span>Cédula ${esc(x.cedula||(d&&d.ced)||'s/n')} · ${esc((d&&d.dom)||x.domicilio||'')}${est?`<span class="est" style="--c:${col[est]}">${esc(est)}</span>`:''}</b>
       <small>Pliego ${esc((d&&d.pliego)||x.pliego||'—')} · Catastro ${esc((d&&d.cat)||x.catastro||'—')} · marcada por ${esc(x.por||'Subsecretario')} el ${fechaCorta(x.marcada)}${x.atendida&&x.atendida_el?` · atendida el ${fechaCorta(x.atendida_el)}`:''}</small>${(()=>{ const ts=(PW.tareas||[]).filter(k=>k.registro===x.registro).sort((a,b)=>(+b.creada||0)-(+a.creada||0)); const tk=ts[0]; return tk?`<span class="pr-asig${tk.hecha?' ok':''}">Asignada a ${esc(tk.inspector)} · ${tk.hecha?'hecha':'pendiente'}</span>`:''; })()}</div><div class="bts">${esAdmApp()?`<button type="button" class="asg" data-pa="1">${(PW.tareas||[]).some(k=>k.registro===x.registro)?'Reasignar':'Asignar a inspector de obra'}</button>`:''}${d?'<button type="button" data-pm="1">Ir al mapa</button>':''}</div></div>`; }).join('')
     :'<div class="pr-vac">No hay prioridades sin atender.</div>';
   return pend; }
 $('prioFil').addEventListener('click',e=>{ const b=e.target.closest('[data-pf]'); if(!b) return; prioF=b.dataset.pf; renderPrios(); });
 $('prioList').addEventListener('change',e=>{ const it=e.target.closest('[data-r]'); if(it&&e.target.type==='checkbox') pwPrioAtendida(it.dataset.r,e.target.checked); });
 $('prioList').addEventListener('click',e=>{ if(e.target.closest('[data-pa]')){ const it=e.target.closest('[data-r]'); const x=(PW.prios||[]).find(p=>p.registro===it.dataset.r); if(!x) return; const d=(window.DATA_ALL||DATA).find(r=>regId(r)===x.registro);
-    cerrarNotas(); abrirTareas(); taReg=x.registro; $('taPrio').hidden=false; $('taPrio').textContent='⚑ Prioridad del Subsecretario · se asigna a un inspector de obra';
+    cerrarNotas(); abrirTareas(); taReg=x.registro; $('taPrio').hidden=false; $('taPrio').textContent='Prioridad del Subsecretario · se asigna a un inspector de obra';
     $('taDom').value=(d&&d.dom)||x.domicilio||''; $('taCat').value=String((d&&d.cat)||x.catastro||'').split(/\s/)[0]; $('taTxt').value=`Prioridad del Subsecretario: atender la vereda de la cédula ${x.cedula||(d&&d.ced)||'s/n'}${d?' ('+d.estado.toLowerCase()+')':''}.`;
     renderTareas(); setTimeout(()=>$('taInsp').focus(),150); return; }
   if(!e.target.closest('[data-pm]')) return; const it=e.target.closest('[data-r]'); const d=(window.DATA_ALL||DATA).find(r=>regId(r)===it.dataset.r); if(!d) return; cerrarNotas(); mapaFull(true); setTimeout(()=>mbIrA(d),400); });
@@ -2655,10 +2657,10 @@ function renderTareas(){ if(typeof PW==='undefined') return;
   const chk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const prDe=x=>x.registro?(PW.prios||[]).find(p=>p.registro===x.registro):null;
   $('tareasList').innerHTML=(!adm&&PW.ver?'<div class="ta-nota">Vista de prueba: se muestran las tareas de todos los inspectores.</div>':'')+(l.length?l.map(x=>`<div class="ta-it${x.hecha?' hecha':''}${x.registro?' es-prio':''}" data-id="${esc(x.id)}">
-      <div class="tah">${x._env?'<span class="ta-env">Guardando…</span>':''}${x.registro?'<span class="pflag">⚑ Prioridad</span>':''}${adm||PW.ver?`<span class="who">${esc(x.inspector)}</span>${rolDe(x.inspector)==='obra'?'<span class="rol">Inspector de obra</span>':''}`:''}<span class="st">${x.hecha?'Hecha':'Pendiente'}</span></div>
+      <div class="tah">${x._env?'<span class="ta-env">Guardando…</span>':''}${x.registro?'<span class="pflag">Prioridad</span>':''}${adm||PW.ver?`<span class="who">${esc(x.inspector)}</span>${rolDe(x.inspector)==='obra'?'<span class="rol">Inspector de obra</span>':''}`:''}<span class="st">${x.hecha?'Hecha':'Pendiente'}</span></div>
       ${x.domicilio||x.catastro?`<div class="lug">${esc(x.domicilio||'')}${x.catastro?` <span>· Catastro ${esc(x.catastro)}</span>`:''}</div>`:''}
       <div class="tx">${esc(x.tarea)}</div>
-      ${x.registro?(()=>{ const pr=prDe(x), d=(window.DATA_ALL||DATA).find(r=>regId(r)===x.registro); return `<div class="pr-info">⚑ Prioridad del ${esc((pr&&pr.por)||'Subsecretario')}${pr&&pr.marcada?' · marcada el '+fechaCorta(pr.marcada):''}${d?` · Cédula ${esc(d.ced??'s/n')} · ${esc(plNom(d.pliego))} · ${esc(d.estado)}`:''}</div>`; })():''}
+      ${x.registro?(()=>{ const pr=prDe(x), d=(window.DATA_ALL||DATA).find(r=>regId(r)===x.registro); return `<div class="pr-info">Prioridad del ${esc((pr&&pr.por)||'Subsecretario')}${pr&&pr.marcada?' · marcada el '+fechaCorta(pr.marcada):''}${d?` · Cédula ${esc(d.ced??'s/n')} · ${esc(plNom(d.pliego))} · ${esc(d.estado)}`:''}</div>`; })():''}
       <div class="meta">Asignada el ${fechaCorta(x.creada)}${x.hecha&&x.hecha_el?` · hecha el ${fechaCorta(x.hecha_el)}`:''}</div>
       <div class="acc">${x.domicilio||x.catastro?`<button type="button" data-a="mapa">${pin}Ir al mapa</button>`:''}${(x.ubic=x.ubicacion||((x.domicilio||x.catastro)?mapsDe(x.domicilio,x.catastro):''))?`<a class="gm" href="${esc(x.ubic)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Google Maps</a>`:''}${adm?`<button type="button" class="wa" data-a="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2 2 3.8 4 4.4l1-1 2 .8c-.2 1.2-1.2 1.8-2.3 1.6C11 14.8 9 12.8 8.6 10.3 8.5 9.2 9.1 8.2 10.3 8l.8 2z"/></svg>${taCompartir===x.id?'Avisar por WhatsApp':'WhatsApp'}</button>`:''}${!adm?`<button type="button" class="ta-reg" data-a="reg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>`:''}${x.hecha?`<button type="button" data-a="pend">Volver a pendiente</button>`:`<button type="button" class="ok" data-a="hecha">${chk}Marcar como hecha</button>`}${adm?`<button type="button" data-a="edit">Editar</button><button type="button" class="del" data-a="del">Borrar</button>`:''}</div>
     </div>`).join(''):`<div class="ta-vac">${taFiltro==='pend'?(adm?'No hay tareas pendientes.':'No tenés tareas pendientes. ¡Todo al día!'):'No hay tareas para mostrar.'}</div>`);
@@ -2694,7 +2696,7 @@ $('tareasList').addEventListener('click',e=>{ const b=e.target.closest('[data-a]
   if(a==='mapa'){ cerrarTareas(); mapaFull(true); setTimeout(()=>{ $('mbCat').value=x.catastro?String(x.catastro).replace(/\D/g,''):''; $('mbDom').value=x.catastro?'':x.domicilio; $('mapBusca').onsubmit({preventDefault(){}}); },400); return; }
   if(a==='wa'){ window.open('https://wa.me/?text='+encodeURIComponent(waTexto(x)),'_blank'); return; }
   if(a==='hecha'||a==='pend'){ pwTareas({action:'tarea_hecha',id:x.id,hecha:a==='hecha'}); if(a==='hecha') toast('¡Tarea hecha!'); return; }
-  if(a==='edit'){ taEdit=x.id; $('taUbic').value=x.ubicacion||''; taUbicVer(); taReg=x.registro||''; $('taPrio').hidden=!taReg; $('taPrio').textContent='⚑ Tarea de una prioridad del Subsecretario'; $('taInsp').value=x.inspector; $('taDom').value=x.domicilio||''; $('taCat').value=x.catastro||''; $('taTxt').value=x.tarea; $('taGo').textContent='Guardar cambios'; $('taCancel').hidden=false; $('vistaTareas').scrollTo({top:0,behavior:'smooth'}); $('taTxt').focus({preventScroll:true}); return; }
+  if(a==='edit'){ taEdit=x.id; $('taUbic').value=x.ubicacion||''; taUbicVer(); taReg=x.registro||''; $('taPrio').hidden=!taReg; $('taPrio').textContent='Tarea de una prioridad del Subsecretario'; $('taInsp').value=x.inspector; $('taDom').value=x.domicilio||''; $('taCat').value=x.catastro||''; $('taTxt').value=x.tarea; $('taGo').textContent='Guardar cambios'; $('taCancel').hidden=false; $('vistaTareas').scrollTo({top:0,behavior:'smooth'}); $('taTxt').focus({preventScroll:true}); return; }
   if(a==='del'){ if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='¿Borrar? Tocá de nuevo'; setTimeout(()=>{ if(b.isConnected){ b.dataset.c=''; b.textContent='Borrar'; } },3000); return; } pwTareas({action:'tarea_del',id:x.id}); }
 });
 $('btnObraAdm').onclick=abrirObraAdm; $('btnInfMini').onclick=()=>abrirInforme(); $('obraAdmCerrar').onclick=cerrarObraAdm;
@@ -2760,7 +2762,7 @@ function fichaHtml(d){
     ${d.obs?`<h3 class="fi-h">Observación</h3><p class="fi-obs">${esc(d.obs)}</p>`:''}
     <h3 class="fi-h">Avance de obra</h3>${h.length?`<ul class="fi-ul fi-hist">${h.map(o=>`<li><b>${esc(o.estado||'')}</b> · ${esc(o.por||'')} <small>${fmtF(o.fecha)}</small></li>`).join('')}</ul>`:'<p class="fi-obs">Todavía no hay avances cargados.</p>'}
     <h3 class="fi-h">Fotos</h3>${fotosHtml(d,true)}
-    <div class="fi-acc"><button type="button" class="btn a-mapa" data-mapa="${d.id}">📍 Ver en el mapa</button></div>`;
+    <div class="fi-acc"><button type="button" class="btn a-mapa" data-mapa="${d.id}">📍 Ver en el mapa</button>${prioBtn(d)}</div>`;
 }
 function abrirFicha(d){ $('fmTit').textContent=d.dom; $('fmBody').innerHTML=fichaHtml(d); $('fotoModal').hidden=false; $('fotoModal').querySelector('.fm-in').scrollTop=0; }
 // la ficha y el visor de fotos van directo en el body, así quedan por encima de cualquier ventana (Certificaciones, Datos de obra…)
@@ -4053,6 +4055,7 @@ function fillForm(id){
   $('regDel').style.display=d?'':'none';
   $('regHelp').textContent=d?`Editando: ${d.dom}`:'Completá los datos para agregar un registro nuevo.';
   $('tabReg').textContent=d?'Editar registro':'Cargar registro';
+  if(typeof prioPintarForm==='function') setTimeout(prioPintarForm,0);
   if(typeof renderSess==='function') renderSess();
 }
 form.pliego.onchange=()=>{ $('pliegoOtroWrap').hidden=form.pliego.value!=='__otro'; if(form.pliego.value==='__otro') form.pliegoOtro.focus(); };
@@ -5336,7 +5339,8 @@ function popupHtml(d,approx){
     ${loc.parc.length?`<div class="muted">${[...new Set(loc.parc.map(p=>p.ph?'Propiedad horizontal: se muestra el lote del edificio':nomen(p)))].map(esc).join('<br>')}</div>`:''}
     ${approx?'<div class="muted">Ubicación aproximada por domicilio</div>':''}
     ${d.obs?`<div class="muted">${esc(d.obs)}</div>`:''}
-    ${canEdit(d)?`<button class="btn" data-edit="${d.id}">Editar registro</button>`:''}</div>`;
+    ${prioDe(d)?`<div class="pop-prio">Prioridad${prioDe(d).por?' · '+esc(prioDe(d).por):''}</div>`:''}
+    <div class="pop-acc">${canEdit(d)?`<button class="btn" data-edit="${d.id}">Editar registro</button>`:''}${prioBtn(d)}</div></div>`;
 }
 
 function drawMap(){
@@ -5359,6 +5363,7 @@ function drawMap(){
         .bindTooltip(esc(d.dom)+' (aprox.)',{sticky:true}).bindPopup(()=>popupHtml(d,true)).addTo(MAP.layer);
     } else sinUbicar.push(d);
   });
+  if(PIDX.ready) visible.filter(d=>prioDe(d)).forEach(d=>{ const loc=locate(d), c=loc.parc.length?loc.parc[0].c:loc.approx; if(c) L.marker(c,{icon:L.divIcon({className:'prio-pin',html:'<span>Prioridad</span>',iconSize:[70,20],iconAnchor:[35,10]}),zIndexOffset:900}).bindTooltip('Prioridad · '+esc(d.dom)).bindPopup(()=>popupHtml(d,!loc.parc.length)).addTo(MAP.layer); });   // banderita roja en las prioridades
   const key=visible.map(d=>d.id).join(',')+'|'+nParc+'|'+nApprox;
   if(key!==MAP.fitKey && (nParc+nApprox)){ MAP.fitKey=key; fitMap(); }
   if(!PIDX.ready){ $('mapStatus').textContent='Cargando parcelario…'; return; }
@@ -5380,6 +5385,27 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-regcat]')
   $('btnNuevo').onclick(); setTimeout(()=>{ const fm=$('regForm'); if(!fm||!panel.open) return; fm.cat.value=cat; fm.cat.dispatchEvent(new Event('input',{bubbles:true})); fm.cat.dispatchEvent(new Event('change',{bubbles:true}));
     if(!(PW.zonas||[]).length&&F.pliego&&[...fm.pliego.options].some(o=>o.value===F.pliego)){ fm.pliego.value=F.pliego; fm.pliego.dispatchEvent(new Event('change',{bubbles:true})); }
     fm.dom.focus(); toast('Completá el domicilio, el pliego (o “Otro…” para una carpeta nueva) y el estado',6000); },120); });
+
+// ---------- marcar / sacar prioridad desde el mapa, la ficha o el registro (administración) ----------
+const prioDe=d=>d?((typeof PW!=='undefined'&&PW.prios)||[]).find(p=>p.registro===regId(d)&&!p.atendida):null;
+const esPrio=d=>!!(d&&(d.prio||prioDe(d)));
+function prioBtn(d){ if(!esAdmApp()||!d) return ''; const on=!!prioDe(d); return `<button type="button" class="prio-tg${on?' on':''}" data-prio="${d.id}" title="${on?'Es prioridad: tocá para sacarla':'Tocá para marcarla como prioridad'}">Prioridad</button>`; }
+function prioPintarForm(){ const w=$('regPrioFila'); if(!w) return; const d=editId!=null?(window.DATA_ALL||DATA).find(x=>x.id===editId):null; w.hidden=!(d&&esAdmApp()); if(!w.hidden) w.innerHTML=prioBtn(d)+'<small>La ven el inspector de obra y la administración en Prioridades.</small>'; }
+async function prioToggle(d){
+  if(!esAdmApp()){ toast('Las prioridades las marca la administración'); return; }
+  const reg=regId(d), on=!prioDe(d);
+  if(!on&&!confirm(`¿Sacar la prioridad de ${d.dom}?`)) return;
+  const prev=(PW.prios||[]).slice();
+  PW.prios=prev.filter(p=>p.registro!==reg); if(on) PW.prios.push({registro:reg,cedula:d.ced??'',domicilio:d.dom,catastro:d.cat,pliego:d.pliego,marcada:Date.now(),por:PW.yo||'Administración',atendida:false});
+  const pintar=()=>{ lsSet('pmv-app-prios',PW.prios); try{ renderNotas(); }catch(e){} try{ render(); }catch(e){} try{ drawMap(); }catch(e){} prioPintarForm();
+    document.querySelectorAll(`[data-prio="${d.id}"]`).forEach(b=>{ const t=document.createElement('div'); t.innerHTML=prioBtn(d); b.replaceWith(t.firstChild); }); };
+  pintar(); toast(on?`${d.dom}: marcada como prioridad`:'Prioridad quitada');
+  if(window.PMV_DEMO) return;
+  try{ const r=await pwPost({action:'prioridad',adminKey:PW.admin||undefined,u:PW.u||undefined,registro:reg,prioridad:on,cedula:d.ced??'',domicilio:d.dom,catastro:d.cat,pliego:d.pliego,por:PW.yo||PW.u||'Administración'});
+    if(r&&r.ok){ PW.prios=r.prioridades||PW.prios; pintar(); } else { PW.prios=prev; pintar(); toast('No se pudo guardar la prioridad'); } }
+  catch(e){ PW.prios=prev; pintar(); toast('Sin conexión: no se guardó la prioridad'); }
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-prio]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const d=(window.DATA_ALL||DATA).find(x=>x.id===+b.dataset.prio); if(d) prioToggle(d); },true);
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-edit]'); if(b){ e.preventDefault(); MAP.map&&MAP.map.closePopup(); openPanel('reg',+b.dataset.edit); } });
 function mapThemeChanged(){ if(MAP.map){ setBase(); drawMap(); drawBackground(); } }
 
