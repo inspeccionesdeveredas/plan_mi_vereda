@@ -1002,6 +1002,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .prio-tg{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #c62828;background:#fff;color:#c62828;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.prio-tg.on{background:#c62828;color:#fff}.prio-tg.on::after{content:'✕';margin-left:2px;font-size:11px;opacity:.85}.prio-mini{display:inline-flex;align-items:center;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px dashed #c9cfd8;background:none;color:#8a94a3;font:inherit;font-size:11px;font-weight:600;cursor:pointer;vertical-align:middle;white-space:nowrap}.prio-mini:hover{border-color:#c62828;color:#c62828}.prio-mini.on{border:1px solid #c62828;background:#c62828;color:#fff}.prio-fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.prio-fila small{color:var(--muted)}.pop-acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.pop-acc .btn,.pop-acc .prio-tg{margin:0}.pop-prio{color:#c62828;font-weight:700}.fi-acc{display:flex;gap:8px;flex-wrap:wrap}.prio-pin{background:none;border:0}.prio-pin span{display:grid;place-items:center;width:70px;height:20px;border-radius:999px;background:#c62828;color:#fff;font-size:11px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.4);border:2px solid #fff}
 .mleg{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:3px 8px 3px 4px;border-radius:999px;border:1px solid var(--line,#d9dee6);user-select:none}.mleg input{margin:0;width:14px;height:14px;accent-color:#0b5cbf}.mleg small{color:var(--muted);font-weight:600}.mleg.off{opacity:.5}.mleg-prio{border-color:#c62828;color:#c62828;font-weight:600}.mleg-prio input{accent-color:#c62828}.mleg-prio.on{background:#c62828;color:#fff}.mleg-prio.on small{color:#fff}.mleg-todo{border:0;background:none;color:#0b5cbf;font:inherit;font-weight:600;cursor:pointer;padding:3px 6px}.mleg-aprox{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}#mapLeg{flex-wrap:wrap;align-items:center}
 .sol-i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#6a3fd1;flex:none}.sol-i svg{width:13px;height:13px;fill:#fff;stroke:#6a3fd1;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.sol-i svg path:last-child{fill:none}.sol-add{display:inline-flex!important;align-items:center;gap:6px;border-color:#6a3fd1!important;color:#6a3fd1!important;margin:6px 6px 0 0}.sol-box{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#f1ecfd;border:1px solid #d6c9f7}.sol-t{display:flex;align-items:center;gap:6px;font-weight:700;color:#4b2aa6}.sol-n{margin-top:4px;color:#2b2f36}.sol-m{margin-top:2px;font-size:11px;color:#6b7280}.sol-b{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.sol-b .btn{margin:0}.sol-ed textarea{width:100%;min-width:250px;box-sizing:border-box;margin-top:6px;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid #b9a7ee;resize:vertical}.sol-pin{background:none;border:0}.sol-pin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#6a3fd1;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}.sol-pin svg{width:17px;height:17px;transform:rotate(45deg);fill:#fff;stroke:#6a3fd1;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.sol-pin svg path:last-child{fill:none}.mleg-sol{border-color:#b9a7ee;color:#4b2aa6;font-weight:600}.mleg-sol input{accent-color:#6a3fd1}.mleg-sol .sol-i{width:16px;height:16px}.mleg-sol .sol-i svg{width:10px;height:10px}
+.pop-ed{margin:6px 0 2px;padding:6px 9px;border-radius:8px;background:#fff4e0;border:1px solid #f0c987;color:#7a4b00;font-size:12.5px}.pop-ed b{display:block;font-size:13px}.pop-ed.pend{background:#fdecec;border-color:#f2b8b5;color:#8f2a24}
 </style>
 <style>/* required styles */
 
@@ -2049,7 +2050,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 11/12 09:29</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 11/12 10:21</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -5388,6 +5389,10 @@ function solPintar(){ if(!MAP.map||!MAP.layer||!MAP_VER_SOLIC) return;
     L.marker(c,{icon:L.divIcon({className:'sol-pin',html:`<span>${SOL_ICO}</span>`,iconSize:[30,30],iconAnchor:[15,28]}),zIndexOffset:800})
       .bindTooltip('Quiere ser parte del plan · catastro '+esc(s.catastro)+(s.nota?'<br>'+esc(s.nota):''))
       .bindPopup(()=>{ let p=null; try{ const l=lotesDeCatastro(+s.catastro); p=l&&l[0]; }catch(e){} return p?bgPopup(p):`<div class="pop"><b>Catastro ${esc(s.catastro)}</b>${solBloque({cat:s.catastro,c})}</div>`; }).addTo(MAP.layer); }); }
+function edAviso(d){ try{ const k=edKey(d); const en=edLista().map(E=>({E,it:(E.items||[]).find(x=>x.k===k&&x.inc)})).filter(x=>x.it).sort((a,b)=>b.E.n-a.E.n);
+    if(en.length) return `<div class="pop-ed"><b>Se notifica por edicto</b>${en.map(x=>`<div>Edicto N.º ${esc(x.E.n)}${x.it.prop?' · '+esc(x.it.prop):''}</div>`).join('')}</div>`;
+    if(EST_EDICTO.includes(d.estado)) return `<div class="pop-ed pend"><b>Para notificar por edicto</b><div>Todavía no está en ningún edicto</div></div>`;
+  }catch(e){} return ''; }
 function popupHtml(d,approx){
   const col={}; ESTADOS.forEach(e=>col[e.k]=cssVar(e.c.slice(4,-1)));
   const loc=locate(d);
@@ -5399,6 +5404,7 @@ function popupHtml(d,approx){
     ${approx?'<div class="muted">Ubicación aproximada por domicilio</div>':''}
     ${d.obs?`<div class="muted">${esc(d.obs)}</div>`:''}
     ${prioDe(d)?`<div class="pop-prio">Prioridad</div>`:''}
+    ${edAviso(d)}
     <div class="pop-acc">${canEdit(d)?`<button class="btn" data-edit="${d.id}">Editar registro</button>`:''}${prioBtn(d)}</div></div>`;
 }
 
