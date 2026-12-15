@@ -2052,7 +2052,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 15/12 10:33</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 15/12 10:42</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -4464,6 +4464,7 @@ function edictoDocx(lista,num){ const xe=t=>String(t==null?'':t).replace(/&/g,'&
     ['word/document.xml',doc],['word/styles.xml',styles],['word/header1.xml',header],['word/footer1.xml',footer],
     ['word/media/logo.jpg',b64(EDI_LOGO)],['word/media/escudo.jpg',b64(EDI_ESC)]]); }
 const EST_EDICTO=['No se encuentra, volver','Casa abandonada'];
+const edCand=d=>EST_EDICTO.includes(d.estado)||d.visita==='abandonada';   // las casas abandonadas van por edicto aunque ya estén en ejecución o ejecutadas
 // propietarios que se van cargando para el edicto (quedan guardados en este dispositivo, por catastro)
 const edProps=()=>{ let P={}; try{ P=JSON.parse(localStorage.getItem('pmv-edicto-prop')||'{}')||{}; }catch(e){} try{ JSON.parse(localStorage.getItem('pmv-edictos')||'[]').forEach(E=>(E.items||[]).forEach(x=>{ if(x.prop&&!P[x.k]) P[x.k]=x.prop; })); }catch(e){} return P; };
 const edKey=d=>String(d.cat||'')+'|'+String(d.dom||'').toUpperCase();
@@ -4519,7 +4520,7 @@ function edMerge(srv){
   const dlg=document.getElementById('edDlg'); if(dlg&&dlg.open&&dlg.__lista&&!dlg.querySelector('[data-edt]')&&antes!==JSON.stringify(out)) dlg.__lista();
 }
 const edGuardarLista=L=>{ try{ localStorage.setItem('pmv-edictos',JSON.stringify(L)); }catch(e){ return false; } edProgramarSync(); return true; };
-const edItem=d=>({k:edKey(d),dom:d.dom||'',cat:d.cat??'',ced:d.ced??'',pliego:d.pliego||'',estado:d.estado||'',calle:d.calle||''});
+const edItem=d=>({k:edKey(d),dom:d.dom||'',cat:d.cat??'',ced:d.ced??'',pliego:d.pliego||'',estado:d.visita==='abandonada'&&d.estado!=='Casa abandonada'?`Casa abandonada · ${d.estado}`:(d.estado||''),calle:d.calle||''});
 const edFecha=t=>new Date(t).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
 const edNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function edDlg(){ let dlg=$('edDlg'); if(!dlg){ dlg=document.createElement('dialog'); dlg.id='edDlg'; document.body.appendChild(dlg);
@@ -4533,7 +4534,7 @@ function edDescargar(E){ const P=edProps(), l=E.items.filter(x=>x.inc).map(x=>({
   const falta=l.filter(d=>!d._prop).length; toast(`Edicto N.º ${E.n} descargado (${l.length} vereda${l.length===1?'':'s'}${falta?`, ${falta} sin propietario`:''})`,6000); }
 // pantalla principal de edictos
 function abrirEdicto(base,todas){ const dlg=edDlg(); dlg.__save=null; dlg.__lista=()=>abrirEdicto(base,todas); const L=edLista().sort((a,b)=>b.n-a.n); setTimeout(()=>{ edEstadoPintar(); edProgramarSync(300); },0);
-  const cand=(todas?DATA:(base||[])).filter(d=>EST_EDICTO.includes(d.estado));
+  const cand=(todas?DATA:(base||[])).filter(edCand);
   dlg.innerHTML=`<div class="ed-box" role="dialog" aria-modal="true" aria-label="Edictos"><div class="ed-h"><h3>Edictos</h3><button type="button" class="obra-x" data-ed="x" aria-label="Cerrar">✕</button></div>
     <p class="ed-n">Cada edicto se guarda en la planilla con su número (lo ves desde cualquier compu o celular): lo podés abrir para editarlo (sumar o sacar veredas, cargar propietarios) y volver a descargar el Word cuando quieras. <span data-edsync></span></p>
     <div class="ed-q"><button type="button" class="det-edicto" data-ed="nuevo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo edicto (N.º ${L.length?Math.max(...L.map(e=>e.n))+1:1})</button><span>${cand.length} vereda${cand.length===1?'':'s'} “No se encuentra” / “Casa abandonada”${todas?'':' en lo que estás viendo'}</span></div>
@@ -4558,7 +4559,7 @@ function abrirEdicto(base,todas){ const dlg=edDlg(); dlg.__save=null; dlg.__list
 // editar un edicto: sus veredas (con casilla para incluir) + las nuevas que aparecieron en esos estados
 function edEditar(n,base,todas){ const dlg=edDlg(); const L=edLista(), E=L.find(x=>x.n===n); if(!E) return abrirEdicto(base,todas);
   const P=edProps(), ya=new Set(E.items.map(x=>x.k));
-  const nuevas=(todas?DATA:(base||[])).filter(d=>EST_EDICTO.includes(d.estado)&&!ya.has(edKey(d))).map(d=>({...edItem(d),inc:false,prop:'',nueva:true}));
+  const nuevas=(todas?DATA:(base||[])).filter(d=>edCand(d)&&!ya.has(edKey(d))).map(d=>({...edItem(d),inc:false,prop:'',nueva:true}));
   const items=E.items.concat(nuevas); items.forEach((x,i)=>{ x.inc=!!String(x.prop||'').trim()&&x.inc!==false; if(x.inc&&!x.t) x.t=i; });   // va en el edicto cuando se toca Guardar al lado del nombre
   const ps=[...new Set(items.map(x=>x.pliego))].sort(pliegoSort);
   dlg.innerHTML=`<div class="ed-box ed-full" role="dialog" aria-modal="true" aria-label="Edicto N.º ${n}"><div class="ed-h"><button type="button" class="obra-x" data-ed="volver" aria-label="Volver a la lista">‹</button><h3 data-edt></h3><button type="button" class="obra-x" data-ed="x" aria-label="Cerrar">✕</button></div>
@@ -5442,7 +5443,7 @@ function solPintar(){ if(!MAP.map||!MAP.layer||!MAP_VER_SOLIC) return;
       .bindPopup(()=>{ let p=null; try{ const l=lotesDeCatastro(+s.catastro); p=l&&l[0]; }catch(e){} return p?bgPopup(p):`<div class="pop"><b>Catastro ${esc(s.catastro)}</b>${solBloque({cat:s.catastro,c})}</div>`; }).addTo(MAP.layer); }); }
 function edAviso(d){ try{ const k=edKey(d); const en=edLista().map(E=>({E,it:(E.items||[]).find(x=>x.k===k&&x.inc)})).filter(x=>x.it).sort((a,b)=>b.E.n-a.E.n);
     if(en.length) return `<div class="pop-ed"><b>Se notifica por edicto</b>${en.map(x=>`<div>Edicto N.º ${esc(x.E.n)}${x.it.prop?' · '+esc(x.it.prop):''}</div>`).join('')}</div>`;
-    if(EST_EDICTO.includes(d.estado)) return `<div class="pop-ed pend"><b>Para notificar por edicto</b><div>Todavía no está en ningún edicto</div></div>`;
+    if(edCand(d)) return `<div class="pop-ed pend"><b>Para notificar por edicto</b><div>Todavía no está en ningún edicto</div></div>`;
   }catch(e){} return ''; }
 function popupHtml(d,approx){
   const col={}; ESTADOS.forEach(e=>col[e.k]=cssVar(e.c.slice(4,-1)));
