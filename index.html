@@ -1003,6 +1003,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .mleg{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:3px 8px 3px 4px;border-radius:999px;border:1px solid var(--line,#d9dee6);user-select:none}.mleg input{margin:0;width:14px;height:14px;accent-color:#0b5cbf}.mleg small{color:var(--muted);font-weight:600}.mleg.off{opacity:.5}.mleg-prio{border-color:#c62828;color:#c62828;font-weight:600}.mleg-prio input{accent-color:#c62828}.mleg-prio.on{background:#c62828;color:#fff}.mleg-prio.on small{color:#fff}.mleg-todo{border:0;background:none;color:#0b5cbf;font:inherit;font-weight:600;cursor:pointer;padding:3px 6px}.mleg-aprox{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}#mapLeg{flex-wrap:wrap;align-items:center}
 .sol-i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#6a3fd1;flex:none}.sol-i svg{width:13px;height:13px;fill:#fff;stroke:#6a3fd1;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.sol-i svg path:last-child{fill:none}.sol-add{display:inline-flex!important;align-items:center;gap:6px;border-color:#6a3fd1!important;color:#6a3fd1!important;margin:6px 6px 0 0}.sol-box{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#f1ecfd;border:1px solid #d6c9f7}.sol-t{display:flex;align-items:center;gap:6px;font-weight:700;color:#4b2aa6}.sol-n{margin-top:4px;color:#2b2f36}.sol-m{margin-top:2px;font-size:11px;color:#6b7280}.sol-b{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.sol-b .btn{margin:0}.sol-ed textarea{width:100%;min-width:250px;box-sizing:border-box;margin-top:6px;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid #b9a7ee;resize:vertical}.sol-pin{background:none;border:0}.sol-pin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#6a3fd1;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}.sol-pin svg{width:17px;height:17px;transform:rotate(45deg);fill:#fff;stroke:#6a3fd1;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.sol-pin svg path:last-child{fill:none}.mleg-sol{border-color:#b9a7ee;color:#4b2aa6;font-weight:600}.mleg-sol input{accent-color:#6a3fd1}.mleg-sol .sol-i{width:16px;height:16px}.mleg-sol .sol-i svg{width:10px;height:10px}
 .pop-ed{margin:6px 0 2px;padding:6px 9px;border-radius:8px;background:#fff4e0;border:1px solid #f0c987;color:#7a4b00;font-size:12.5px}.pop-ed b{display:block;font-size:13px}.pop-ed.pend{background:#fdecec;border-color:#f2b8b5;color:#8f2a24}
+.ed-sync{font-size:12px;font-weight:600;color:var(--muted)}.ed-sync.ok{color:#1f7a45}.ed-sync.pend,.ed-sync.sub{color:#9a6700}.ed-sync.err{color:#c62828}
 </style>
 <style>/* required styles */
 
@@ -2050,7 +2051,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 11/12 10:21</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 14/12 10:15</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -4460,14 +4461,60 @@ function edictoDocx(lista,num){ const xe=t=>String(t==null?'':t).replace(/&/g,'&
     ['word/media/logo.jpg',b64(EDI_LOGO)],['word/media/escudo.jpg',b64(EDI_ESC)]]); }
 const EST_EDICTO=['No se encuentra, volver','Casa abandonada'];
 // propietarios que se van cargando para el edicto (quedan guardados en este dispositivo, por catastro)
-const edProps=()=>{ try{ return JSON.parse(localStorage.getItem('pmv-edicto-prop')||'{}')||{}; }catch(e){ return {}; } };
+const edProps=()=>{ let P={}; try{ P=JSON.parse(localStorage.getItem('pmv-edicto-prop')||'{}')||{}; }catch(e){} try{ JSON.parse(localStorage.getItem('pmv-edictos')||'[]').forEach(E=>(E.items||[]).forEach(x=>{ if(x.prop&&!P[x.k]) P[x.k]=x.prop; })); }catch(e){} return P; };
 const edKey=d=>String(d.cat||'')+'|'+String(d.dom||'').toUpperCase();
 $('detEdicto').onclick=()=>abrirEdicto(window.DET_ROWS||[],false);
 // ---------- EDICTOS: lista de edictos guardados (Edicto N.º 1, 2…), cada uno editable ----------
 // Se guardan en este dispositivo (localStorage 'pmv-edictos'). Cada edicto guarda sus veredas (domicilio, catastro, cédula, pliego)
 // y el propietario de cada una; los propietarios también quedan en 'pmv-edicto-prop' para proponerlos en los edictos siguientes.
 const edLista=()=>{ try{ return JSON.parse(localStorage.getItem('pmv-edictos')||'[]')||[]; }catch(e){ return []; } };
-const edGuardarLista=L=>{ try{ localStorage.setItem('pmv-edictos',JSON.stringify(L)); return true; }catch(e){ return false; } };
+// ---- los edictos se guardan también en la planilla (hoja "Edictos"): se ven desde cualquier compu o celular ----
+const ED_SYNC_K='pmv-edictos-sync';
+const edSyncMap=()=>{ try{ return JSON.parse(localStorage.getItem(ED_SYNC_K)||'{}')||{}; }catch(e){ return {}; } };
+const edSyncSet=S=>{ try{ localStorage.setItem(ED_SYNC_K,JSON.stringify(S)); }catch(e){} };
+const edSig=E=>String(E.mod||0)+'|'+(E.items||[]).length+'|'+(E.items||[]).filter(x=>x.inc).length;
+let edPushT=null, edPushing=false, ED_ESTADO='';
+function edProgramarSync(ms){ clearTimeout(edPushT); edPushT=setTimeout(edPush,ms||1200); }
+function edEstadoPintar(){ document.querySelectorAll('[data-edsync]').forEach(el=>{ el.textContent=ED_ESTADO==='ok'?'✓ Guardado en la planilla':ED_ESTADO==='pend'?'Sin conexión: se sube a la planilla cuando vuelva internet':ED_ESTADO==='sub'?'Subiendo a la planilla…':ED_ESTADO==='err'?ED_ERR:''; el.className='ed-sync '+ED_ESTADO; }); }
+let ED_ERR='';
+async function edPush(){
+  if(window.PMV_DEMO||typeof PW==='undefined'||!PW.api) return;
+  if(edPushing){ edProgramarSync(); return; } edPushing=true;
+  const L=edLista(), S=edSyncMap();
+  const pend=L.filter(E=>S[E.n]!==edSig(E)), borr=Object.keys(S).filter(n=>!L.some(E=>String(E.n)===n));
+  if(!pend.length&&!borr.length){ edPushing=false; if(ED_ESTADO!=='ok'){ ED_ESTADO='ok'; edEstadoPintar(); } return; }
+  ED_ESTADO='sub'; edEstadoPintar();
+  try{
+    for(const E of pend){ let items=JSON.stringify(E.items||[]); if(items.length>49000) items=JSON.stringify((E.items||[]).filter(x=>x.inc||x.prop));
+      const r=await pwPost({action:'edicto_set',adminKey:PW.admin||undefined,u:PW.u||undefined,edicto:{n:E.n,creado:E.creado,mod:E.mod,items}});
+      if(!r||!r.ok){ const er=r&&r.error; throw Object.assign(new Error(er==='accion'?'Falta actualizar el Code.gs: los edictos quedan solo en esta compu':er==='forbidden'?'Tu usuario no puede guardar edictos en la planilla':'No se pudo guardar en la planilla'),{fijo:true}); }
+      S[E.n]=edSig(E); edSyncSet(S); }
+    for(const n of borr){ const r=await pwPost({action:'edicto_del',adminKey:PW.admin||undefined,u:PW.u||undefined,n:+n}); if(!r||!r.ok) throw Object.assign(new Error('No se pudo borrar en la planilla'),{fijo:true}); delete S[n]; edSyncSet(S); }
+    ED_ESTADO='ok';
+  }catch(e){ if(e.fijo){ ED_ESTADO='err'; ED_ERR=e.message; } else { ED_ESTADO='pend'; edProgramarSync(30000); } }
+  finally{ edPushing=false; edEstadoPintar(); }
+  if(edLista().some(E=>edSyncMap()[E.n]!==edSig(E))&&ED_ESTADO==='ok') edProgramarSync(400);
+}
+// lo que llega de la planilla se junta con lo de esta compu (gana lo más nuevo; lo que nunca se subió, se sube)
+function edMerge(srv){
+  const L=edLista(), S=edSyncMap(), out=[], vistos=new Set();
+  for(const e of srv){ const n=parseInt(e.n,10); if(!(n>0)) continue; let items; try{ items=JSON.parse(e.items||'[]'); }catch(x){ continue; }
+    const E={n,creado:+e.creado||Date.now(),mod:+e.mod||0,items}; vistos.add(n);
+    const loc=L.find(x=>x.n===n);
+    if(loc){ if(S[n]!==edSig(loc)&&(loc.mod||0)>=E.mod) out.push(loc);   // cambio de esta compu todavía sin subir
+      else { out.push(E); S[n]=edSig(E); } }
+    else if(S[n]!=null) continue;   // lo borré o le cambié el número acá y falta avisar a la planilla
+    else { out.push(E); S[n]=edSig(E); } }
+  for(const loc of L){ if(vistos.has(loc.n)) continue;
+    if(S[loc.n]!=null&&S[loc.n]===edSig(loc)){ delete S[loc.n]; continue; }   // estaba en la planilla y lo borraron desde otra compu
+    out.push(loc); }   // nunca se subió: se sube ahora
+  out.sort((a,b)=>a.n-b.n);
+  const antes=localStorage.getItem('pmv-edictos')||'[]';
+  try{ localStorage.setItem('pmv-edictos',JSON.stringify(out)); }catch(e){}
+  edSyncSet(S); edProgramarSync(600);
+  const dlg=document.getElementById('edDlg'); if(dlg&&dlg.open&&dlg.__lista&&!dlg.querySelector('[data-edt]')&&antes!==JSON.stringify(out)) dlg.__lista();
+}
+const edGuardarLista=L=>{ try{ localStorage.setItem('pmv-edictos',JSON.stringify(L)); }catch(e){ return false; } edProgramarSync(); return true; };
 const edItem=d=>({k:edKey(d),dom:d.dom||'',cat:d.cat??'',ced:d.ced??'',pliego:d.pliego||'',estado:d.estado||'',calle:d.calle||''});
 const edFecha=t=>new Date(t).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
 const edNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -4481,10 +4528,10 @@ function edDescargar(E){ const P=edProps(), l=E.items.filter(x=>x.inc).map(x=>({
   download(`edicto_N${E.n}_${E.creado?new Date(E.creado).toISOString().slice(0,10):''}.docx`,new Blob([edictoDocx(l,E.n)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
   const falta=l.filter(d=>!d._prop).length; toast(`Edicto N.º ${E.n} descargado (${l.length} vereda${l.length===1?'':'s'}${falta?`, ${falta} sin propietario`:''})`,6000); }
 // pantalla principal de edictos
-function abrirEdicto(base,todas){ const dlg=edDlg(); dlg.__save=null; const L=edLista().sort((a,b)=>b.n-a.n);
+function abrirEdicto(base,todas){ const dlg=edDlg(); dlg.__save=null; dlg.__lista=()=>abrirEdicto(base,todas); const L=edLista().sort((a,b)=>b.n-a.n); setTimeout(()=>{ edEstadoPintar(); edProgramarSync(300); },0);
   const cand=(todas?DATA:(base||[])).filter(d=>EST_EDICTO.includes(d.estado));
   dlg.innerHTML=`<div class="ed-box" role="dialog" aria-modal="true" aria-label="Edictos"><div class="ed-h"><h3>Edictos</h3><button type="button" class="obra-x" data-ed="x" aria-label="Cerrar">✕</button></div>
-    <p class="ed-n">Cada edicto queda guardado en este dispositivo con su número: lo podés abrir para editarlo (sumar o sacar veredas, cargar propietarios) y volver a descargar el Word cuando quieras.</p>
+    <p class="ed-n">Cada edicto se guarda en la planilla con su número (lo ves desde cualquier compu o celular): lo podés abrir para editarlo (sumar o sacar veredas, cargar propietarios) y volver a descargar el Word cuando quieras. <span data-edsync></span></p>
     <div class="ed-q"><button type="button" class="det-edicto" data-ed="nuevo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo edicto (N.º ${L.length?Math.max(...L.map(e=>e.n))+1:1})</button><span>${cand.length} vereda${cand.length===1?'':'s'} “No se encuentra” / “Casa abandonada”${todas?'':' en lo que estás viendo'}</span></div>
     <div class="ed-l">${L.length?L.map(E=>{ const inc=E.items.filter(x=>x.inc), P=edProps(), conP=inc.filter(x=>x.prop||P[x.k]).length, pls=[...new Set(inc.map(x=>x.pliego))].sort(pliegoSort);
       return `<div class="ed-card" data-n="${E.n}"><button type="button" class="ed-cn" data-ee="num" title="Cambiar el número">N.º ${E.n}<i>✎</i></button><div class="ed-cd"><b>Edicto N.º ${E.n}</b><small>${inc.length} vereda${inc.length===1?'':'s'} · ${pls.map(plNom).join(', ')||'sin pliego'} · ${conP} de ${inc.length} con propietario · creado ${edFecha(E.creado)}${E.mod&&E.mod-E.creado>60000?' · editado '+edFecha(E.mod):''}</small></div>
@@ -4519,7 +4566,7 @@ function edEditar(n,base,todas){ const dlg=edDlg(); const L=edLista(), E=L.find(
       <span class="ed-chk">${d.inc?'✓':''}</span>
       <span class="ed-d"><b>${esc(String(d.dom).toUpperCase())}${d.nueva?' <em class="ed-nv">nueva</em>':''}</b><small>${esc(plNom(d.pliego))} · Catastro ${esc(d.cat||'—')} · Cédula ${esc(d.ced||'s/d')} · ${esc(d.estado)}</small></span>
       <span class="ed-in"><span class="ed-fila"><input data-prop value="${esc(d.prop||'')}" placeholder="Propietario" autocomplete="off" enterkeyhint="done"><button type="button" class="ed-rg${d.inc?' hecho':''}" data-rg="${i}">${d.inc?'✓ Guardada':'Guardar'}</button></span>${ant&&!d.prop?`<button type="button" class="ed-ant" data-ant="${esc(ant)}" title="Usar el nombre cargado en otro edicto">Usar: ${esc(ant)}</button>`:''}</span></div>`; }).join('')}</div>
-    <div class="ed-f"><span class="ed-ok" data-edok></span><button type="button" class="btn" data-ed="volver">Volver a la lista</button><button type="button" class="btn ed-guardar" data-ed="guardar">✓ Guardar</button><button type="button" class="det-edicto" data-ed="word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Descargar Word</button></div></div>`;
+    <div class="ed-f"><span class="ed-ok" data-edok></span><span data-edsync></span><button type="button" class="btn" data-ed="volver">Volver a la lista</button><button type="button" class="btn ed-guardar" data-ed="guardar">✓ Guardar</button><button type="button" class="det-edicto" data-ed="word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Descargar Word</button></div></div>`;
   const okEl=dlg.querySelector('[data-edok]'), tit=dlg.querySelector('[data-edt]'); let tG=null, plSel='', soloSin=false;
   let tSeq=Date.now();
   const pintarFila=(r,d)=>{ r.classList.toggle('ed-off',!d.inc); r.querySelector('.ed-chk').textContent=d.inc?'✓':''; const b=r.querySelector('[data-rg]'); const v=r.querySelector('[data-prop]').value.trim(); const igual=d.inc&&v===d.prop; b.textContent=igual?'✓ Guardada':d.inc?'Guardar cambio':'Guardar'; b.classList.toggle('hecho',igual); b.disabled=!v&&!d.inc; };
@@ -4534,7 +4581,7 @@ function edEditar(n,base,todas){ const dlg=edDlg(); const L=edLista(), E=L.find(
     L2[i].items=items.filter(x=>!x.nueva||x.inc||x.prop).map(({nueva,...x})=>x); L2[i].mod=Date.now();
     const P2=edProps(); items.forEach(x=>{ if(x.prop) P2[x.k]=x.prop; }); try{ localStorage.setItem('pmv-edicto-prop',JSON.stringify(P2)); }catch(_){}
     okEl.textContent=edGuardarLista(L2)?'✓ Guardado':'No se pudo guardar'; lista(); };
-  dlg.__save=guardar;
+  dlg.__save=guardar; setTimeout(edEstadoPintar,0);
   dlg.oninput=e=>{ if(e.target.matches('[data-edq]')) return filtrar();
     if(e.target.matches('[data-prop]')){ const r=e.target.closest('.ed-r'); pintarFila(r,items[+r.dataset.i]); okEl.textContent=''; clearTimeout(tG); tG=setTimeout(guardar,700); } };
   dlg.onkeydown=e=>{ if(e.key==='Enter'&&e.target.matches('[data-prop]')){ e.preventDefault(); confirmar(+e.target.closest('.ed-r').dataset.i); } };
@@ -4833,7 +4880,7 @@ async function pwSync(){
     const res=await fetch(PW.api+(PW.api.includes('?')?'&':'?')+'action=list'+(PW.u?'&u='+encodeURIComponent(PW.u):'')+(PW.t?'&t='+encodeURIComponent(PW.t):'')+'&_='+Date.now());
     const j=await res.json(); if(!j||!j.ok) throw new Error('no se pudo leer la planilla');
     PW.regs=(j.registros||[]).filter(r=>r.key); PW.altas=(j.altas||[]).filter(a=>a.k);
-    if(!!j.prueba!==!!PW.prueba){ PW.prueba=!!j.prueba; lsSet('pmv-app-prueba',PW.prueba); pwModoPrueba(); } PW.fotos=(j.fotos||[]).filter(f=>f.archivo); if('navidad' in j&&typeof navDeco==='function') navDeco(j.navidad); if(Array.isArray(j.solicitudes)){ PW.solic=j.solicitudes; lsSet('pmv-solic',PW.solic); try{ if(MAP.map) drawMap(); }catch(e){} } if(Array.isArray(j.zonas)){ PW.zonas=j.zonas; try{ zonasGuardarLocal(); zonasPintar(); }catch(e){} } PW.obraLog=(j.obra||[]).filter(o=>o.registro); PW.prios=(j.prioridades||[]).filter(x=>x.registro); lsSet('pmv-app-prios',PW.prios);
+    if(!!j.prueba!==!!PW.prueba){ PW.prueba=!!j.prueba; lsSet('pmv-app-prueba',PW.prueba); pwModoPrueba(); } PW.fotos=(j.fotos||[]).filter(f=>f.archivo); if('navidad' in j&&typeof navDeco==='function') navDeco(j.navidad); if(Array.isArray(j.edictos)) edMerge(j.edictos); if(Array.isArray(j.solicitudes)){ PW.solic=j.solicitudes; lsSet('pmv-solic',PW.solic); try{ if(MAP.map) drawMap(); }catch(e){} } if(Array.isArray(j.zonas)){ PW.zonas=j.zonas; try{ zonasGuardarLocal(); zonasPintar(); }catch(e){} } PW.obraLog=(j.obra||[]).filter(o=>o.registro); PW.prios=(j.prioridades||[]).filter(x=>x.registro); lsSet('pmv-app-prios',PW.prios);
     if(j.cert_items||j.certificados){ PW.certItems=j.cert_items||[]; PW.certs=j.certificados||[]; PW.obras=j.obras||[]; PW.adic=j.adicionales||[]; try{ localStorage.setItem('pmv-app-cert',JSON.stringify({items:PW.certItems,certs:PW.certs,obras:PW.obras,adic:PW.adic})); }catch(e){} if(typeof renderCertRes==='function'&&!$('vistaCert').hidden){ try{ renderCertAdm(); renderCertRes(); }catch(e){} } }
     if(PW.u&&!PW.ver&&!j.yo&&!window.PMV_DEMO){ cerrarSesion(PW.t?'Tu sesión venció o te cambiaron la contraseña. Volvé a ingresar.':'Volvé a ingresar con tu usuario y contraseña (tu sesión de este dispositivo era de antes).'); PW.syncing=false; return; }   // sin sesión válida la planilla no manda los pliegos reservados
     if(PW.u&&PW.t&&!PW.ver&&j.rol){ const want=String(j.rol)==='admin'?'admin':'contrib'; if(PW.role!==want){ PW.role=want; setRole(); tilesKey=''; } }
