@@ -1004,6 +1004,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .sol-i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#6a3fd1;flex:none}.sol-i svg{width:13px;height:13px;fill:#fff;stroke:#6a3fd1;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.sol-i svg path:last-child{fill:none}.sol-add{display:inline-flex!important;align-items:center;gap:6px;border-color:#6a3fd1!important;color:#6a3fd1!important;margin:6px 6px 0 0}.sol-box{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#f1ecfd;border:1px solid #d6c9f7}.sol-t{display:flex;align-items:center;gap:6px;font-weight:700;color:#4b2aa6}.sol-n{margin-top:4px;color:#2b2f36}.sol-m{margin-top:2px;font-size:11px;color:#6b7280}.sol-b{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.sol-b .btn{margin:0}.sol-ed textarea{width:100%;min-width:250px;box-sizing:border-box;margin-top:6px;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid #b9a7ee;resize:vertical}.sol-pin{background:none;border:0}.sol-pin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#6a3fd1;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}.sol-pin svg{width:17px;height:17px;transform:rotate(45deg);fill:#fff;stroke:#6a3fd1;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.sol-pin svg path:last-child{fill:none}.mleg-sol{border-color:#b9a7ee;color:#4b2aa6;font-weight:600}.mleg-sol input{accent-color:#6a3fd1}.mleg-sol .sol-i{width:16px;height:16px}.mleg-sol .sol-i svg{width:10px;height:10px}
 .pop-ed{margin:6px 0 2px;padding:6px 9px;border-radius:8px;background:#fff4e0;border:1px solid #f0c987;color:#7a4b00;font-size:12.5px}.pop-ed b{display:block;font-size:13px}.pop-ed.pend{background:#fdecec;border-color:#f2b8b5;color:#8f2a24}
 .ed-sync{font-size:12px;font-weight:600;color:var(--muted)}.ed-sync.ok{color:#1f7a45}.ed-sync.pend,.ed-sync.sub{color:#9a6700}.ed-sync.err{color:#c62828}
+.flag.gris{background:#eceef1;color:#4f545c;border-color:#b9bec7}.pop-aband{color:#4f545c;font-weight:700}
 </style>
 <style>/* required styles */
 
@@ -2051,7 +2052,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 14/12 10:15</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 15/12 10:33</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2281,7 +2282,7 @@ function enrich(r){
   if(d.ced!==null && d.ced!=='' && !isNaN(+d.ced)) d.ced=+d.ced; else if(d.ced==='') d.ced=null;
   if(d.anio!==null && d.anio!=='' && !isNaN(+d.anio)) d.anio=+d.anio; else d.anio=null;
   d.enej=!!r.enej&&!d.eje;
-  d.visita=['volver','abandonada'].includes(r.visita)?r.visita:null; if(d.visita&&(d.pag||d.eje||d.enej)) d.visita=null; if(d.visita) d.ent=false;
+  d.visita=['volver','abandonada'].includes(r.visita)?r.visita:null; if(d.visita==='volver'&&(d.pag||d.eje||d.enej)) d.visita=null; if(d.visita==='volver') d.ent=false;   // "Casa abandonada" puede ir junto con entregada / pagada / ejecutada
   d.estado = d.eje?'Ejecutada':d.enej?'En ejecución':d.pag?'Pagada, sin ejecutar':d.visita==='volver'?'No se encuentra, volver':d.visita==='abandonada'?'Casa abandonada':d.ent?'Entregada, sin pago':'Pendiente de entrega';
   TRAB.forEach(([k])=>{ d[k]=numTrab(r[k]); });
   d.m2={};
@@ -2474,7 +2475,7 @@ function render(){
     if(x===''&&y!=='') return 1; if(y===''&&x!=='') return -1;
     return String(x).localeCompare(String(y),'es',{numeric:true})*sortDir;});
   setTimeout(()=>limFilas($('tbody').closest('.tbl'),'tbody tr',$('vistaDet').hidden?4:10,2),0);
-  $('tbody').innerHTML=sorted.map(d=>`<tr data-id="${d.id}"><td class="n c-pliego">${esc(d.pliego)}</td><td class="n">${d.ced??'<span style="color:var(--muted)">s/d</span>'}</td><td>${esc(d.dom)}<button type="button" class="a-mapa" data-mapa="${d.id}" title="Ver en el mapa" aria-label="Ver en el mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></button>${prioMini(d)}${(d.por||d.porId)?`<span class="por">${d.mine&&CARGA?'Cargado por vos':'Cargado por '+esc(ONLINE?porName(d):d.por)}${(ONLINE||PWA)&&d.src==='alta'?' · nuevo':''}${PWA&&d.pend?' · sin enviar':''}</span>`:''}</td><td class="n">${esc(d.cat)}</td>
+  $('tbody').innerHTML=sorted.map(d=>`<tr data-id="${d.id}"><td class="n c-pliego">${esc(d.pliego)}</td><td class="n">${d.ced??'<span style="color:var(--muted)">s/d</span>'}</td><td>${esc(d.dom)}<button type="button" class="a-mapa" data-mapa="${d.id}" title="Ver en el mapa" aria-label="Ver en el mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></button>${d.visita==='abandonada'&&d.estado!=='Casa abandonada'?'<span class="flag gris">Casa abandonada</span>':''}${prioMini(d)}${(d.por||d.porId)?`<span class="por">${d.mine&&CARGA?'Cargado por vos':'Cargado por '+esc(ONLINE?porName(d):d.por)}${(ONLINE||PWA)&&d.src==='alta'?' · nuevo':''}${PWA&&d.pend?' · sin enviar':''}</span>`:''}</td><td class="n">${esc(d.cat)}</td>
     <td class="c-estado">${fotoMini(d)}<span class="est"><span class="sw" style="background:${col[d.estado]}"></span><select data-est="${d.id}" aria-label="Estado de ${esc(d.dom)}"${canEdit(d)?'':' disabled title="En la versión solo carga no se pueden cambiar registros existentes"'}>${EST_ORDEN.map(k=>`<option${k===d.estado?' selected':''}>${k}</option>`).join('')}</select></span>${CARGA?obraBtns(d):''}</td><td class="n c-anio">${d.anio??''}</td><td class="c-obs">${esc(d.obs||'')}</td></tr>`).join('')
     || '<tr><td colspan="10" class="empty">Sin registros para estos filtros.</td></tr>';
   document.querySelectorAll('th').forEach(th=>th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===sortK?(sortDir>0?' ▲':' ▼'):''));
@@ -2507,10 +2508,12 @@ function fotoMini(d){ if(!PWA||!d.src) return ''; let fs=[]; try{ fs=fotosDe(d);
   return `<button type="button" class="fmini" data-id="${d.id}" data-full="${esc(f.full)}" title="Ver foto (${f.tipo==='despues'?'después':f.tipo==='durante'?'durante':'antes'})"><img src="${esc(f.src)}" alt="Foto" loading="lazy"></button>`; }
 $('tbody').addEventListener('click',e=>{ const v=e.target.closest('.fmini'); if(!v) return; e.stopPropagation(); abrirFotoDe(v); },true);
 $('tCalleSel').onchange=e=>{ tCalle=e.target.value; render(); };
-$('tCatQ').addEventListener('input',()=>render()); { const rf=$('regForm'); const VIS=['visV','visA'], OTR=['paraEnt','entr','pag','enej','eje'];
-  VIS.forEach(n=>rf[n].addEventListener('change',()=>{ if(rf[n].checked){ OTR.concat(VIS).forEach(k=>{ if(k!==n) rf[k].checked=false; }); } }));
-  OTR.forEach(n=>rf[n].addEventListener('change',()=>{ if(rf[n].checked) VIS.forEach(k=>rf[k].checked=false); })); }
-{ const rf=$('regForm'); ['pag','eje'].forEach(n=>rf[n].addEventListener('change',()=>{ if(rf[n].checked){ rf.paraEnt.checked=false; rf.entr.checked=true; } })); rf.paraEnt.addEventListener('change',()=>{ if(rf.paraEnt.checked){ rf.entr.checked=false; rf.pag.checked=false; rf.eje.checked=false; rf.enej.checked=false; } }); rf.entr.addEventListener('change',()=>{ if(rf.entr.checked) rf.paraEnt.checked=false; else { rf.pag.checked=false; rf.eje.checked=false; rf.enej.checked=false; } }); } $('tCedQ').addEventListener('input',()=>render());
+$('tCatQ').addEventListener('input',()=>render()); { const rf=$('regForm'); const OTR=['paraEnt','entr','pag','enej','eje'];
+  // "No se encuentra, volver" va sola; "Casa abandonada" se puede marcar junto con Entregada / Pagada / En ejecución / Ejecutada
+  rf.visV.addEventListener('change',()=>{ if(rf.visV.checked) OTR.concat(['visA']).forEach(k=>rf[k].checked=false); });
+  rf.visA.addEventListener('change',()=>{ if(rf.visA.checked){ rf.visV.checked=false; rf.paraEnt.checked=false; } });
+  OTR.forEach(n=>rf[n].addEventListener('change',()=>{ if(rf[n].checked){ rf.visV.checked=false; if(n==='paraEnt') rf.visA.checked=false; } })); }
+{ const rf=$('regForm'); ['pag','eje'].forEach(n=>rf[n].addEventListener('change',()=>{ if(rf[n].checked){ rf.paraEnt.checked=false; if(n==='pag'||!rf.visA.checked) rf.entr.checked=true; } })); rf.paraEnt.addEventListener('change',()=>{ if(rf.paraEnt.checked){ rf.entr.checked=false; rf.pag.checked=false; rf.eje.checked=false; rf.enej.checked=false; } }); rf.entr.addEventListener('change',()=>{ if(rf.entr.checked) rf.paraEnt.checked=false; else if(!rf.visA.checked){ rf.pag.checked=false; rf.eje.checked=false; rf.enej.checked=false; } }); } $('tCedQ').addEventListener('input',()=>render());
 $('tPlSel').onchange=e=>{ tPl=e.target.value; tCalle=''; render(); };
 $('tEst').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; tEst=b.dataset.e; render(); });
 // ---- inspectores de obra: botones En ejecución / Ejecutada en el detalle
@@ -3854,6 +3857,7 @@ function setEstado(id,nuevo,silent){
   else if(nuevo==='En ejecución'){ r.eje=false; r.enej=true; }
   else if(nuevo==='Pagada, sin ejecutar'){ r.pag=true; r.eje=false; }
   else { r.pag=false; r.eje=false; }
+  if(d.visita==='abandonada'&&(nuevo==='Ejecutada'||nuevo==='En ejecución')){ r.visita='abandonada'; r.pag=!!d.pag; r.ent=!!d.ent; }   // casa abandonada: se ejecuta aunque no esté pagada
   if(r.pag && !r.anio) r.anio=new Date().getFullYear();
   DATA[i]=enrich(r); persist(); sessAdd(id,'estado');
   if(!silent) toast(`${d.dom}: ${antes.estado} → ${nuevo}`,()=>{ const j=DATA.findIndex(x=>x.id===id); if(j<0) return;
@@ -4134,8 +4138,8 @@ async function buscarCatastro(){
 }
 form.cat.addEventListener('input',()=>{ clearTimeout(catTimer); catTimer=setTimeout(buscarCatastro,600); });
 [form.dom,form.calle].forEach(el=>el.addEventListener('input',()=>{ el.classList.remove('sug'); delete el.dataset.sug; }));
-form.eje.onchange=()=>{ if(form.eje.checked){ form.pag.checked=true; form.enej.checked=false; } };
-form.enej.onchange=()=>{ if(form.enej.checked){ form.pag.checked=true; form.eje.checked=false; if(form.entr) form.entr.checked=true; if(form.paraEnt) form.paraEnt.checked=false; if(!form.anio.value) form.anio.value=new Date().getFullYear(); } };
+form.eje.onchange=()=>{ if(form.eje.checked){ if(!form.visA.checked) form.pag.checked=true; form.enej.checked=false; } };   // casa abandonada: se ejecuta sin pago
+form.enej.onchange=()=>{ if(form.enej.checked){ const ab=form.visA.checked; if(!ab) form.pag.checked=true; form.eje.checked=false; if(form.entr&&!ab) form.entr.checked=true; if(form.paraEnt) form.paraEnt.checked=false; if(!ab&&!form.anio.value) form.anio.value=new Date().getFullYear(); } };
 form.pag.onchange=()=>{ if(form.pag.checked&&!form.anio.value) form.anio.value=new Date().getFullYear(); if(!form.pag.checked){ form.enej.checked=false; form.eje.checked=false; } };
 // ---- lista de lo cargado en esta sesión ----
 const SESS_KEY='pmv-sesion-carga';
@@ -4163,7 +4167,7 @@ form.onsubmit=e=>{
   e.preventDefault();
   if(editId===null){ const pv=catPrevios(form.cat.value); if(pv.length&&!confirm(`El catastro ${form.cat.value.trim()} ya está cargado:\n\n${pv.map(d=>'• '+d.dom+' — '+plNom(d.pliego)+' — '+d.estado).join('\n')}\n\n¿Agregar igual un registro nuevo?`)) return; }
   const r={pliego:(form.pliego.value==='__otro'?form.pliegoOtro.value:form.pliego.value).trim(),ced:form.ced.value.trim(),cat:form.cat.value.trim(),dom:form.dom.value.trim(),calle:fixCalle(form.calle.value),
-    ent:CARGA?form.visita.value==='entregada':(!form.visV.checked&&!form.visA.checked&&(form.entr.checked||form.pag.checked||form.eje.checked||form.enej.checked)), visita:CARGA?(!['entregada','noent_eje'].includes(form.visita.value)?form.visita.value:null):(form.visV.checked?'volver':form.visA.checked?'abandonada':null),pag:form.pag.checked||form.enej.checked,eje:form.eje.checked||(CARGA&&form.visita.value==='noent_eje'),enej:form.enej.checked&&!form.eje.checked,fp:form.fp.value,anio:form.anio.value.trim(),monto:form.monto.value.trim().replace(/\$|\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,''),obs:form.obs.value.trim(),
+    ent:CARGA?form.visita.value==='entregada':(!form.visV.checked&&(form.visA.checked?(form.entr.checked||form.pag.checked):(form.entr.checked||form.pag.checked||form.eje.checked||form.enej.checked))), visita:CARGA?(!['entregada','noent_eje'].includes(form.visita.value)?form.visita.value:null):(form.visV.checked?'volver':form.visA.checked?'abandonada':null),pag:form.pag.checked||(form.enej.checked&&!form.visA.checked),eje:form.eje.checked||(CARGA&&form.visita.value==='noent_eje'),enej:form.enej.checked&&!form.eje.checked,fp:form.fp.value,anio:form.anio.value.trim(),monto:form.monto.value.trim().replace(/\$|\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,''),obs:form.obs.value.trim(),
     ...Object.fromEntries(TRAB.map(([k])=>[k,numTrab(form[k].value)]))};
   form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
   r.pliego=r.pliego.replace(/^pliego\s*/i,'');
@@ -5450,6 +5454,7 @@ function popupHtml(d,approx){
     ${loc.parc.length?`<div class="muted">${[...new Set(loc.parc.map(p=>p.ph?'Propiedad horizontal: se muestra el lote del edificio':nomen(p)))].map(esc).join('<br>')}</div>`:''}
     ${approx?'<div class="muted">Ubicación aproximada por domicilio</div>':''}
     ${d.obs?`<div class="muted">${esc(d.obs)}</div>`:''}
+    ${d.visita==='abandonada'&&d.estado!=='Casa abandonada'?`<div class="pop-aband">Casa abandonada</div>`:''}
     ${prioDe(d)?`<div class="pop-prio">Prioridad</div>`:''}
     ${edAviso(d)}
     <div class="pop-acc">${canEdit(d)?`<button class="btn" data-edit="${d.id}">Editar registro</button>`:''}${prioBtn(d)}</div></div>`;
