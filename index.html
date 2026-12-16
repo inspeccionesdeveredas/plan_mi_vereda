@@ -1005,6 +1005,8 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .pop-ed{margin:6px 0 2px;padding:6px 9px;border-radius:8px;background:#fff4e0;border:1px solid #f0c987;color:#7a4b00;font-size:12.5px}.pop-ed b{display:block;font-size:13px}.pop-ed.pend{background:#fdecec;border-color:#f2b8b5;color:#8f2a24}
 .ed-sync{font-size:12px;font-weight:600;color:var(--muted)}.ed-sync.ok{color:#1f7a45}.ed-sync.pend,.ed-sync.sub{color:#9a6700}.ed-sync.err{color:#c62828}
 .flag.gris{background:#eceef1;color:#4f545c;border-color:#b9bec7}.pop-aband{color:#4f545c;font-weight:700}
+.os-aviso{margin:0 18px 10px;padding:8px 12px;border-radius:10px;background:#fff4e0;border:1px solid #f0c987;color:#7a4b00;font-size:13px}.os-sel{display:grid;place-items:center;padding:0 4px;cursor:pointer}.os-sel input{width:18px;height:18px;accent-color:#0b5cbf}.os-card{grid-template-columns:auto auto 1fr auto!important}.os-pl{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}.os-form{display:flex;flex-direction:column;gap:12px;padding:4px 18px 12px;overflow:auto;flex:1}.os-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#10233f}.os-form input,.os-form textarea{font:inherit;font-size:14px;font-weight:400;padding:9px 11px;border-radius:10px;border:1px solid #c9d3df;background:#fff;color:#10233f}.os-form textarea{resize:vertical}.os-g3{display:grid;grid-template-columns:140px 180px 1fr;gap:10px}@media(max-width:640px){.os-g3{grid-template-columns:1fr 1fr}.os-g3 .os-w{grid-column:1/-1}}.os-tipo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.os-tipo span{font-size:13px;font-weight:700;color:#10233f}.os-tipo button{border:1.5px solid #0b5cbf;background:#fff;color:#0b5cbf;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.os-tipo button.on{background:#0b5cbf;color:#fff}.os-ver{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#f5f8fc;border:1px solid #dfe7f1}.os-ver input[type=search]{width:100%;box-sizing:border-box}.os-vh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.os-vh small{color:var(--muted)}.os-res{max-height:240px;overflow:auto}.os-ver .ed-fila input{flex:1;min-width:0}.os-res,.os-lst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.os-res button{width:100%;display:grid;grid-template-columns:1fr auto;gap:0 10px;text-align:left;padding:8px 10px;border-radius:9px;border:1px solid #d6dfea;background:#fff;font:inherit;cursor:pointer}.os-res button small{grid-column:1;color:var(--muted);font-size:12px}.os-res button em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:700;color:#1f7a45;font-size:13px}.os-res button:disabled{opacity:.55;cursor:default}.os-res button:disabled em{color:var(--muted)}.os-lst li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:#fff;border:1px solid #cfe3d6;font-weight:600;font-size:14px}.os-lst li small{font-weight:400;color:var(--muted)}.os-lst li.muted{border-style:dashed;border-color:#c9d3df;font-weight:400;color:var(--muted)}.os-lst .ed-q-x{border:0;background:none;color:#c62828;font-size:16px;cursor:pointer;padding:2px 6px}
+.os-cab{margin:0 18px 10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #dfe7f1;font-size:12.5px;line-height:1.5;color:#10233f}.os-cab b{font-size:13px}.os-cab small{color:var(--muted)}.os-cab em{display:block;margin-top:4px;font-style:normal;color:#9a5b00;font-weight:600}.os-cab.falta{background:#fff8ec;border-color:#f0c987}
 </style>
 <style>/* required styles */
 
@@ -2052,7 +2054,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 15/12 10:42</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 15/12 21:40</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -3899,14 +3901,16 @@ function tilesDef(){
     mios:{t:'Mis registros',s:'Seguí lo que cargaste',c:'--c-green',i:'mios',go:()=>{ if(PWA){ F.mine=true; abrirDetalle(); return; } F.mine=!F.mine; render(); if(F.mine) irA(cardOf('tbody')); }},
     buscar:{t:'Buscar una dirección',s:'Por domicilio, cédula o catastro',c:'--c-orange',i:'buscar',go:()=>{ irA(document.querySelector('.filters')); setTimeout(()=>$('fDom').focus({preventScroll:true}),350); }},
     edictos:{t:'Edictos',s:'Edicto N.º 1, 2…: armalos, editalos y descargá el Word',c:'--c-purple',i:'informe',go:()=>abrirEdicto(DATA,true)},
+    ordenes:{t:'Órdenes de servicio',s:'Orden N.º, REF. y veredas u observaciones: Word A4',c:'--c-teal',i:'informe',go:()=>abrirOrdenes()},
     enviar:{t:'Enviar mis registros',s:'Descargá el Excel y mandalo',c:'--c-purple',i:'enviar',go:()=>openPanel('env')},
   };
   let keys;
-  if(!CARGA) keys=PWA?['tablero','mapa','edictos']:['informe','tablero','mapa','detalle','edictos','importar','excel','compartir'];
+  if(!CARGA) keys=PWA?['tablero','mapa','edictos','ordenes']:['informe','tablero','mapa','detalle','edictos','ordenes','importar','excel','compartir'];
   else if(PWA) keys=['mapa','mios','detalle'];
   else if(ONLINE) keys=['mapa','mios','buscar','detalle'];
   else keys=['mapa','mios','buscar','enviar'];
   if(PWA&&CARGA&&PW.rol==='secretario') keys=['tablero','mapa','detalle'];
+  if(esObra()&&!keys.includes('ordenes')) keys.push('ordenes');
   if(document.body.classList.contains('sin-carga')) keys=['mapa','detalle'];
   return keys.map(k=>({k,...T[k]}));
 }
@@ -4463,6 +4467,172 @@ function edictoDocx(lista,num){ const xe=t=>String(t==null?'':t).replace(/&/g,'&
     ['word/_rels/header1.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/image" Target="media/logo.jpg"/><Relationship Id="rId2" Type="${REL}/image" Target="media/escudo.jpg"/></Relationships>`],
     ['word/document.xml',doc],['word/styles.xml',styles],['word/header1.xml',header],['word/footer1.xml',footer],
     ['word/media/logo.jpg',b64(EDI_LOGO)],['word/media/escudo.jpg',b64(EDI_ESC)]]); }
+// ================= ÓRDENES DE SERVICIO (N.º por pliego, REF., veredas del registro u observaciones; Word A4, 1 o 2 por hoja) =================
+const OS_K='pmv-os', OS_P='pmv-os-pend', OS_D='pmv-os-del';
+const osJ=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k)||'null')??d; }catch(e){ return d; } };
+const osJS=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+const osLista=()=>osJ(OS_K,[]);
+const OS_TXT={
+  veredas:{intro:'LA INSPECCIÓN HACE ENTREGA A LA CONTRATISTA DEL LISTADO CORRESPONDIENTE PARA LA EJECUCIÓN DE TRABAJOS EN VEREDAS.',titulo:'LAS VEREDAS A INTERVENIR SON:',cierre:'SE AUTORIZA EL INICIO DE LOS TRABAJOS EN LAS VEREDAS MENCIONADAS, LAS CUALES SE ENCUENTRAN LIBRES DE OCUPANTES.'},
+  texto:{intro:'',titulo:'',cierre:''} };
+const osHoy=()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const OS_MES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+const osFechaLarga=f=>{ const m=String(f||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return 'SALTA, ____ DE __________ DE ______.-'; return `SALTA, ${m[3]} DE ${OS_MES[+m[2]-1]} DE ${m[1].replace(/^(\d)(\d{3})$/,'$1.$2')}.-`; };
+const osFechaCorta=f=>{ const m=String(f||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m?`${m[3]}/${m[2]}/${m[1]}`:''; };
+function osPliegos(){ const s=new Set(); (DATA||[]).forEach(d=>d.pliego&&s.add(String(d.pliego))); ((typeof PW!=='undefined'&&PW.obras)||[]).forEach(o=>o.pliego&&s.add(String(o.pliego))); osLista().forEach(o=>o.pliego&&s.add(String(o.pliego))); return [...s].filter(p=>!/^otros$/i.test(p)).sort(pliegoSort); }
+const osSig=(pl)=>{ const L=osLista().filter(o=>String(o.pliego)===String(pl)); return L.length?Math.max(...L.map(o=>+o.n||0))+1:1; };
+const osId=()=>'os'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+// ---- guardado: en este dispositivo y en la planilla (hoja "Ordenes de servicio") ----
+let osPushT=null, osPushing=false, OS_EST='', OS_ERR='';
+function osEstadoPintar(){ document.querySelectorAll('[data-ossync]').forEach(el=>{ el.textContent=OS_EST==='ok'?'✓ Guardado en la planilla':OS_EST==='pend'?'Sin conexión: se sube a la planilla cuando vuelva internet':OS_EST==='sub'?'Subiendo a la planilla…':OS_EST==='err'?OS_ERR:''; el.className='ed-sync '+OS_EST; }); }
+function osGuardar(O){ O.mod=Date.now(); const L=osLista(), i=L.findIndex(x=>x.id===O.id); if(i>=0) L[i]=O; else L.push(O); osJS(OS_K,L);
+  const P=new Set(osJ(OS_P,[])); P.add(O.id); osJS(OS_P,[...P]); clearTimeout(osPushT); osPushT=setTimeout(osPush,1000); }
+function osBorrar(id){ osJS(OS_K,osLista().filter(x=>x.id!==id)); osJS(OS_P,osJ(OS_P,[]).filter(x=>x!==id)); const D=new Set(osJ(OS_D,[])); D.add(id); osJS(OS_D,[...D]); clearTimeout(osPushT); osPushT=setTimeout(osPush,300); }
+async function osPush(){
+  if(window.PMV_DEMO||typeof PW==='undefined'||!PW.api) return; if(osPushing){ clearTimeout(osPushT); osPushT=setTimeout(osPush,1000); return; }
+  const pend=osJ(OS_P,[]), del=osJ(OS_D,[]); if(!pend.length&&!del.length){ if(OS_EST!=='ok'){ OS_EST='ok'; osEstadoPintar(); } return; }
+  osPushing=true; OS_EST='sub'; osEstadoPintar();
+  try{
+    for(const id of pend){ const O=osLista().find(x=>x.id===id); if(O){
+        const r=await pwPost({action:'os_set',adminKey:PW.admin||undefined,u:PW.u||undefined,orden:{id:O.id,pliego:O.pliego,n:O.n,fecha:O.fecha,mod:O.mod,datos:JSON.stringify(O)}});
+        if(!r||!r.ok) throw Object.assign(new Error(r&&r.error==='accion'?'Falta actualizar el Code.gs: las órdenes quedan solo en esta compu':r&&r.error==='forbidden'?'Tu usuario no puede guardar órdenes de servicio':'No se pudo guardar en la planilla'),{fijo:true}); }
+      osJS(OS_P,osJ(OS_P,[]).filter(x=>x!==id||(osLista().find(o=>o.id===id)||{}).mod!==(O&&O.mod))); }
+    for(const id of del){ const r=await pwPost({action:'os_del',adminKey:PW.admin||undefined,u:PW.u||undefined,id}); if(!r||!r.ok) throw Object.assign(new Error('No se pudo borrar en la planilla'),{fijo:true}); osJS(OS_D,osJ(OS_D,[]).filter(x=>x!==id)); }
+    OS_EST='ok';
+  }catch(e){ if(e.fijo){ OS_EST='err'; OS_ERR=e.message; } else { OS_EST='pend'; clearTimeout(osPushT); osPushT=setTimeout(osPush,30000); } }
+  finally{ osPushing=false; osEstadoPintar(); }
+  if(OS_EST==='ok'&&(osJ(OS_P,[]).length||osJ(OS_D,[]).length)){ clearTimeout(osPushT); osPushT=setTimeout(osPush,400); }
+}
+function osMerge(srv){ const L=osLista(), P=new Set(osJ(OS_P,[])), D=new Set(osJ(OS_D,[])), out=[], vistos=new Set();
+  srv.forEach(r=>{ let O; try{ O=JSON.parse(r.datos||'{}'); }catch(e){ return; } if(!O||!O.id) O={...(O||{}),id:r.id}; vistos.add(O.id); if(D.has(O.id)) return;
+    if(P.has(O.id)){ const loc=L.find(x=>x.id===O.id); out.push(loc||O); } else out.push(O); });
+  L.forEach(x=>{ if(!vistos.has(x.id)&&P.has(x.id)) out.push(x); });   // hechas acá y todavía sin subir
+  const antes=JSON.stringify(L); osJS(OS_K,out); if(P.size||D.size){ clearTimeout(osPushT); osPushT=setTimeout(osPush,600); }
+  const dlg=$('edDlg'); if(dlg&&dlg.open&&dlg.__osLista&&!dlg.querySelector('[data-ost]')&&antes!==JSON.stringify(out)) dlg.__osLista(); }
+// ---- pantalla: lista de órdenes del pliego ----
+// datos de la obra para la orden: los de la orden de compra que se cargó (certificados del pliego) y, encima, los "Datos de obra" guardados por la administración
+function osObra(pl){ const r={}, poner=n=>{ if(n) CE_OBRA_K.concat(['comitente']).forEach(k=>{ if(n[k]!=null&&String(n[k]).trim()!=='') r[k]=n[k]; }); };
+  try{ ceCertsPl(pl).forEach(c=>poner(ceDatos(c).nota)); }catch(e){}
+  try{ if(typeof CE!=='undefined'&&CE&&ceNormPl(CE.pliego)===ceNormPl(pl)) poner(CE.nota); }catch(e){}
+  try{ poner(ceObraDe(pl)); }catch(e){}
+  return r; }
+function osCab(pl){ const ob=osObra(pl), may=t=>String(t||'').toUpperCase(), fl='__________';
+  return {comitente:may(ob.comitente)||'MUNICIPALIDAD DE LA CIUDAD DE SALTA',contratista:may(ob.contratista)||fl,obra:may(ob.obra)||fl,oc:ob.oc||fl,
+    monto:ob.importe?'$'+ceNum(ob.importe).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}):fl,
+    plazo:ob.plazo?(/^\d+$/.test(String(ob.plazo).trim())?`${ob.plazo} DÍAS CORRIDOS`:may(ob.plazo)):fl, falta:!(ob.contratista&&ob.obra&&ob.oc)}; }
+let OS_PL=null;
+function abrirOrdenes(pl){ const dlg=edDlg(); dlg.__save=null; dlg.__lista=null; dlg.oninput=null; dlg.onkeydown=null; dlg.onchange=null;
+  const PLS=osPliegos(); OS_PL=pl||OS_PL||PLS[0]||''; dlg.__osLista=()=>abrirOrdenes(OS_PL); setTimeout(()=>{ osEstadoPintar(); clearTimeout(osPushT); osPushT=setTimeout(osPush,300); },0);
+  const L=osLista().filter(o=>String(o.pliego)===String(OS_PL)).sort((a,b)=>(+b.n)-(+a.n)), cab=OS_PL?osCab(OS_PL):null, sel=new Set();
+  dlg.innerHTML=`<div class="ed-box" role="dialog" aria-modal="true" aria-label="Órdenes de servicio"><div class="ed-h"><h3>Órdenes de servicio</h3><button type="button" class="obra-x" data-os="x" aria-label="Cerrar">✕</button></div>
+    <p class="ed-n">Cada orden lleva su número por pliego, la REF. y la fecha. El Word sale en hoja A4: una orden sola, o <b>dos en la misma hoja</b> (tildá dos y tocá “Word con 2 en una hoja”). <span data-ossync></span></p>
+    <div class="ed-pl"><span>Pliego:</span>${PLS.map(p=>`<button type="button" class="${String(p)===String(OS_PL)?'on':''}" data-ospl="${esc(p)}">${esc(plNom(p))}</button>`).join('')||'<em>No hay pliegos</em>'}</div>
+    ${cab?`<div class="os-cab${cab.falta?' falta':''}"><b>Encabezado de las órdenes del ${esc(plNom(OS_PL))}</b> <small>(sale de la orden de compra cargada en Certificaciones)</small><div>COMITENTE: ${esc(cab.comitente)}</div><div>CONTRATISTA: ${esc(cab.contratista)}</div><div>OBRA: ${esc(cab.obra)}</div><div>ORDEN DE COMPRA: ${esc(cab.oc)} · MONTO: ${esc(cab.monto)} · PLAZO: ${esc(cab.plazo)}</div>${cab.falta?`<em>Falta cargar la orden de compra de este pliego: en Certificaciones tocá “Importar orden de compra (Excel)” y guardá los datos de obra.</em>`:''}</div>`:''}
+    <div class="ed-q"><button type="button" class="det-edicto" data-os="nueva"${OS_PL?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva orden de servicio (N.º ${OS_PL?osSig(OS_PL):1})</button>
+      <button type="button" class="btn" data-os="dos" disabled>Word con 2 en una hoja</button></div>
+    <div class="ed-l">${L.length?L.map(O=>`<div class="ed-card os-card" data-id="${esc(O.id)}"><label class="os-sel" title="Tildá dos para imprimirlas en la misma hoja"><input type="checkbox" data-ossel></label><div class="ed-cn">N.º ${esc(O.n)}</div>
+        <div class="ed-cd"><b>Orden de servicio N.º ${esc(O.n)}${O.ref?' · REF.: '+esc(O.ref):''}</b><small>${osFechaCorta(O.fecha)||'sin fecha'} · ${O.tipo==='veredas'?`${(O.veredas||[]).length} vereda${(O.veredas||[]).length===1?'':'s'}`:'Visita a obra / pedido particular'}${O.obs?' · con observaciones':''}</small></div>
+        <div class="ed-ca"><button type="button" class="btn" data-oe="edit">Editar</button><button type="button" class="det-edicto" data-oe="word">Word</button><button type="button" class="btn ed-del" data-oe="del">Borrar</button></div></div>`).join('')
+      :`<div class="ce-vacio" style="margin:12px 0">Todavía no hay órdenes de servicio del ${esc(plNom(OS_PL))}.<br>Tocá <b>Nueva orden de servicio</b> para armar la primera.</div>`}</div>
+    <div class="ed-f"><button type="button" class="btn" data-os="x">Cerrar</button></div></div>`;
+  const pintarSel=()=>{ const b=dlg.querySelector('[data-os="dos"]'); b.disabled=sel.size!==2; b.textContent=sel.size===2?'Word con 2 en una hoja':`Word con 2 en una hoja${sel.size?' (tildá otra)':''}`; };
+  dlg.onchange=e=>{ const c=e.target.closest('[data-ossel]'); if(!c) return; const id=c.closest('[data-id]').dataset.id;
+    if(c.checked){ if(sel.size>=2){ c.checked=false; toast('Se pueden juntar 2 órdenes por hoja'); return; } sel.add(id); } else sel.delete(id); pintarSel(); };
+  dlg.onclick=e=>{ if((e.target===dlg&&dlg.__bd)||e.target.closest('[data-os="x"]')){ dlg.close(); return; }
+    const t=e.target.closest('[data-ospl]'); if(t){ abrirOrdenes(t.dataset.ospl); return; }
+    if(e.target.closest('[data-os="nueva"]')){ const O={id:osId(),pliego:OS_PL,n:osSig(OS_PL),fecha:osHoy(),ref:'',tipo:'veredas',...OS_TXT.veredas,veredas:[],obs:'',creado:Date.now()}; osGuardar(O); osEditar(O.id); return; }
+    if(e.target.closest('[data-os="dos"]')){ const os=[...sel].map(id=>osLista().find(x=>x.id===id)).filter(Boolean).sort((a,b)=>(+a.n)-(+b.n)); osDescargar(os); return; }
+    const c=e.target.closest('[data-oe]'); if(!c) return; const id=c.closest('[data-id]').dataset.id, O=osLista().find(x=>x.id===id); if(!O) return;
+    if(c.dataset.oe==='edit') osEditar(id);
+    else if(c.dataset.oe==='word') osDescargar([O]);
+    else if(c.dataset.oe==='del'&&confirm(`¿Borrar la Orden de servicio N.º ${O.n} del ${plNom(O.pliego)}? (el Word que ya descargaste no se borra)`)){ osBorrar(id); abrirOrdenes(OS_PL); } };
+}
+// ---- pantalla: editar una orden ----
+function osEditar(id){ const dlg=edDlg(); let O=osLista().find(x=>x.id===id); if(!O){ abrirOrdenes(); return; } O=JSON.parse(JSON.stringify(O)); O.veredas=O.veredas||[];
+  const regs=(DATA||[]).filter(d=>String(d.pliego)===String(O.pliego));
+  const pintar=()=>{ const v=dlg.querySelector('[data-osv]'); if(!v) return; v.innerHTML=O.veredas.length?O.veredas.map((x,i)=>`<li><span>${esc(x.dom)}${x.cat?` <small>· Catastro ${esc(x.cat)}${x.ced?' · Cédula '+esc(x.ced):''}</small>`:''}</span><button type="button" class="ed-q-x" data-osq="${i}" aria-label="Quitar">✕</button></li>`).join(''):'<li class="muted">Todavía no agregaste veredas: buscalas en el registro o escribí una línea libre.</li>';
+    dlg.querySelector('[data-osvn]').textContent=O.veredas.length; };
+  dlg.__osLista=null;
+  dlg.innerHTML=`<div class="ed-box" role="dialog" aria-modal="true" aria-label="Orden de servicio" data-ost><div class="ed-h"><h3>Orden de servicio N.º ${esc(O.n)} <small class="os-pl">${esc(plNom(O.pliego))}</small></h3><button type="button" class="obra-x" data-os="volver" aria-label="Volver">✕</button></div>
+   <div class="os-form">
+    <div class="os-g3"><label>N.º de orden<input type="number" min="1" data-of="n" value="${esc(O.n)}"></label><label>Fecha<input type="date" data-of="fecha" value="${esc(O.fecha||'')}"></label><label class="os-w">REF.<input data-of="ref" value="${esc(O.ref||'')}" placeholder="Ej.: DESTINO DE OBRA N.º 2"></label></div>
+    <div class="os-tipo"><span>Tipo:</span><button type="button" data-otipo="veredas" class="${O.tipo==='veredas'?'on':''}">Marcar veredas</button><button type="button" data-otipo="texto" class="${O.tipo!=='veredas'?'on':''}">Visita a obra / pedido particular</button></div>
+    <label>Texto<textarea rows="3" data-of="intro" placeholder="Ej.: EN LA VISITA DE OBRA DEL DÍA DE LA FECHA SE CONSTATÓ…">${esc(O.intro||'')}</textarea></label>
+    <div class="os-ver" ${O.tipo==='veredas'?'':'hidden'}>
+      <label>Título del listado<input data-of="titulo" value="${esc(O.titulo||'')}" placeholder="LAS VEREDAS A INTERVENIR SON:"></label>
+      <div class="os-vh"><b>Veredas (<span data-osvn></span>)</b><small>Buscá en el registro del ${esc(plNom(O.pliego))} y tocá para agregar</small></div>
+      <input type="search" data-osb placeholder="Buscar por domicilio, catastro o cédula" autocomplete="off"><ul class="os-res" data-osres></ul>
+      <div class="ed-fila"><input data-oslibre placeholder="O escribí una línea libre, ej.: NECOCHEA 600 – 700 – 800" autocomplete="off"><button type="button" class="ed-rg" data-os="libre">Agregar</button></div>
+      <ul class="os-lst" data-osv></ul>
+    </div>
+    <label>Texto final<textarea rows="2" data-of="cierre" placeholder="Ej.: SE AUTORIZA EL INICIO DE LOS TRABAJOS…">${esc(O.cierre||'')}</textarea></label>
+    <label>Observaciones<textarea rows="3" data-of="obs" placeholder="Para visitas de obra o pedidos particulares: lo que se pide o se constató">${esc(O.obs||'')}</textarea></label>
+   </div>
+   <div class="ed-f"><span class="ed-ok" data-osok></span><span data-ossync></span><button type="button" class="btn" data-os="volver">Volver</button><button type="button" class="btn ed-guardar" data-os="guardar">✓ Guardar</button><button type="button" class="det-edicto" data-os="word">Descargar Word</button></div></div>`;
+  pintar(); setTimeout(osEstadoPintar,0);
+  let tG=null; const okEl=dlg.querySelector('[data-osok]');
+  const leer=()=>{ dlg.querySelectorAll('[data-of]').forEach(el=>{ const k=el.dataset.of; let v=el.value; if(k==='n'){ v=parseInt(v,10); if(!(v>0)) return; } O[k]=v; }); };
+  const guardar=(aviso)=>{ clearTimeout(tG); leer();
+    if(osLista().some(x=>x.id!==O.id&&String(x.pliego)===String(O.pliego)&&+x.n===+O.n)){ okEl.textContent=`Ya existe la N.º ${O.n} en el ${plNom(O.pliego)}: cambiá el número`; return false; }
+    osGuardar(O); okEl.textContent='Guardado'; dlg.querySelector('.ed-h h3').firstChild.textContent=`Orden de servicio N.º ${O.n} `; if(aviso) toast(`Orden de servicio N.º ${O.n} guardada`); return true; };
+  dlg.__save=()=>guardar();
+  const buscar=q=>{ const r=dlg.querySelector('[data-osres]'); q=String(q||'').trim().toUpperCase(); if(q.length<2){ r.innerHTML=''; return; }
+    const ya=new Set(O.veredas.map(x=>x.k)), m=regs.filter(d=>String(d.dom||'').toUpperCase().includes(q)||String(d.cat||'').includes(q)||String(d.ced??'')===q).slice(0,12);
+    r.innerHTML=m.length?m.map(d=>`<li><button type="button" data-osadd="${d.id}"${ya.has(edKey(d))?' disabled':''}><b>${esc(d.dom)}</b><small>Catastro ${esc(d.cat??'')}${d.ced!=null&&d.ced!==''?' · Cédula '+esc(d.ced):''} · ${esc(d.estado||'')}</small>${ya.has(edKey(d))?'<em>agregada</em>':'<em>＋ Agregar</em>'}</button></li>`).join(''):'<li class="muted">No hay veredas con eso en este pliego. Podés escribirla como línea libre.</li>'; };
+  dlg.oninput=e=>{ if(e.target.matches('[data-osb]')) return buscar(e.target.value); if(e.target.matches('[data-of]')){ okEl.textContent=''; clearTimeout(tG); tG=setTimeout(()=>guardar(),800); } };
+  dlg.onchange=null;
+  dlg.onkeydown=e=>{ if(e.key==='Enter'&&e.target.matches('[data-oslibre]')){ e.preventDefault(); dlg.querySelector('[data-os="libre"]').click(); } };
+  dlg.onclick=e=>{ if(e.target===dlg&&dlg.__bd){ guardar(); dlg.close(); return; }
+    const a=e.target.closest('[data-osadd]'); if(a){ const d=regs.find(x=>x.id===+a.dataset.osadd); if(d&&!O.veredas.some(x=>x.k===edKey(d))){ O.veredas.push({k:edKey(d),dom:String(d.dom||'').toUpperCase(),cat:d.cat??'',ced:d.ced??''}); pintar(); buscar(dlg.querySelector('[data-osb]').value); guardar(); } return; }
+    const q=e.target.closest('[data-osq]'); if(q){ O.veredas.splice(+q.dataset.osq,1); pintar(); buscar(dlg.querySelector('[data-osb]').value); guardar(); return; }
+    const tp=e.target.closest('[data-otipo]'); if(tp){ leer(); const nt=tp.dataset.otipo; if(nt===O.tipo) return; const viejo=OS_TXT[O.tipo]||OS_TXT.texto, nuevo=OS_TXT[nt];
+      ['intro','titulo','cierre'].forEach(k=>{ if(!String(O[k]||'').trim()||O[k]===viejo[k]) O[k]=nuevo[k]; }); O.tipo=nt; clearTimeout(tG); osGuardar(O); osEditar(O.id); return; }
+    const b=e.target.closest('[data-os]'); if(!b) return; const a2=b.dataset.os;
+    if(a2==='libre'){ const inp=dlg.querySelector('[data-oslibre]'), v=inp.value.trim().toUpperCase(); if(!v){ inp.focus(); return; } O.veredas.push({k:'libre:'+Date.now(),dom:v,cat:'',ced:''}); inp.value=''; pintar(); guardar(); inp.focus(); }
+    else if(a2==='guardar') guardar(true);
+    else if(a2==='word'){ if(guardar()) osDescargar([O]); }
+    else if(a2==='volver'){ if(guardar()!==false){ dlg.__save=null; abrirOrdenes(O.pliego); } } };
+}
+// ---- Word A4 (1 o 2 órdenes por hoja) ----
+function osDocx(lista){ const xe=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const AN=9638, F='<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>';
+  const run=(t,o={})=>`<w:r><w:rPr>${F}${o.b?'<w:b/>':''}${o.u?'<w:u w:val="single"/>':''}<w:sz w:val="${o.s||20}"/><w:szCs w:val="${o.s||20}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+  const tab='<w:r><w:rPr>'+F+'<w:sz w:val="20"/></w:rPr><w:tab/></w:r>';
+  const par=(runs,o={})=>`<w:p><w:pPr>${o.borde?`<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:pBdr>`:''}${o.relleno?`<w:tabs><w:tab w:val="right" w:leader="underscore" w:pos="${AN}"/></w:tabs>`:''}${o.ind?`<w:ind w:left="${o.ind}" w:hanging="280"/>`:''}<w:jc w:val="${o.jc||'both'}"/><w:spacing w:before="${o.antes||0}" w:after="${o.desp??80}" w:line="${o.lin||264}" w:lineRule="auto"/>${o.keep?'<w:keepNext/>':''}</w:pPr>${runs}${o.relleno?tab:''}</w:p>`;
+  const linea=(o={})=>par('',{borde:1,desp:o.desp??120,antes:o.antes||0});
+  const may=t=>String(t||'').toUpperCase();
+  const bloque=O=>{ const c=osCab(O.pliego), B=s=>run(s,{b:1});
+    let x=linea({desp:100})
+      +par(B('COMITENTE: '+c.comitente),{jc:'left'})
+      +par(B('CONTRATISTA: '+c.contratista),{jc:'left'})
+      +par(B('OBRA: '+c.obra),{jc:'left'})
+      +par(B('ORDEN DE COMPRA: '+c.oc),{jc:'left'})
+      +par(B('MONTO: '+c.monto),{jc:'left'})
+      +par(B('PLAZO DE EJECUCIÓN: '+c.plazo),{jc:'left'})
+      +linea({desp:160})
+      +par(run(`ORDEN DE SERVICIO N.º ${O.n}`,{b:1}),{jc:'center',desp:0,keep:1})
+      +par(run('REF.: '+may(O.ref||'__________'),{b:1}),{jc:'center',desp:200,keep:1});
+    if(String(O.intro||'').trim()) String(O.intro).split(/\n+/).filter(s=>s.trim()).forEach(s=>{ x+=par(run('__________ '+may(s.trim())),{relleno:1,desp:120}); });
+    if(O.tipo==='veredas'&&(O.veredas||[]).length){ if(String(O.titulo||'').trim()) x+=par(run('__________'+may(O.titulo.trim())),{relleno:1,desp:80,keep:1});
+      O.veredas.forEach(v=>{ x+=par(run('•\t'+may(v.dom)+'.'+' '),{relleno:1,ind:720,desp:40,jc:'left'}); }); x+=par('',{desp:60}); }
+    if(String(O.cierre||'').trim()) String(O.cierre).split(/\n+/).filter(s=>s.trim()).forEach(s=>{ x+=par(run(may(s.trim())+' '),{relleno:1,desp:120}); });
+    if(String(O.obs||'').trim()){ x+=par(run('OBSERVACIONES:',{b:1,u:1}),{jc:'left',desp:40,keep:1}); String(O.obs).split(/\n+/).filter(s=>s.trim()).forEach(s=>{ x+=par(run(may(s.trim())+' '),{relleno:1,desp:80}); }); }
+    x+=par(run(osFechaLarga(O.fecha)),{jc:'right',antes:160,desp:0});
+    return x; };
+  const corte=par(run('- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -',{s:14}),{jc:'center',antes:360,desp:360});
+  const body=lista.map(bloque).join(corte);
+  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="851" w:right="1134" w:bottom="851" w:left="1134" w:header="425" w:footer="425" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>${F}<w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="es-AR"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`;
+  const REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  return XZ([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="word/document.xml"/></Relationships>`],
+    ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/styles" Target="styles.xml"/></Relationships>`],
+    ['word/document.xml',doc],['word/styles.xml',styles]]); }
+function osDescargar(lista){ if(!lista.length) return; const pl=lista[0].pliego;
+  const nom=`Orden de servicio N.º ${lista.map(o=>o.n).join(' y ')} - ${plNom(pl)}.docx`.replace(/[\\/:*?"<>|]/g,'-');
+  download(nom,new Blob([osDocx(lista)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+  toast(lista.length>1?'Word con las 2 órdenes en una hoja A4':'Word de la orden de servicio (A4)'); }
 const EST_EDICTO=['No se encuentra, volver','Casa abandonada'];
 const edCand=d=>EST_EDICTO.includes(d.estado)||d.visita==='abandonada';   // las casas abandonadas van por edicto aunque ya estén en ejecución o ejecutadas
 // propietarios que se van cargando para el edicto (quedan guardados en este dispositivo, por catastro)
@@ -4885,7 +5055,7 @@ async function pwSync(){
     const res=await fetch(PW.api+(PW.api.includes('?')?'&':'?')+'action=list'+(PW.u?'&u='+encodeURIComponent(PW.u):'')+(PW.t?'&t='+encodeURIComponent(PW.t):'')+'&_='+Date.now());
     const j=await res.json(); if(!j||!j.ok) throw new Error('no se pudo leer la planilla');
     PW.regs=(j.registros||[]).filter(r=>r.key); PW.altas=(j.altas||[]).filter(a=>a.k);
-    if(!!j.prueba!==!!PW.prueba){ PW.prueba=!!j.prueba; lsSet('pmv-app-prueba',PW.prueba); pwModoPrueba(); } PW.fotos=(j.fotos||[]).filter(f=>f.archivo); if('navidad' in j&&typeof navDeco==='function') navDeco(j.navidad); if(Array.isArray(j.edictos)) edMerge(j.edictos); if(Array.isArray(j.solicitudes)){ PW.solic=j.solicitudes; lsSet('pmv-solic',PW.solic); try{ if(MAP.map) drawMap(); }catch(e){} } if(Array.isArray(j.zonas)){ PW.zonas=j.zonas; try{ zonasGuardarLocal(); zonasPintar(); }catch(e){} } PW.obraLog=(j.obra||[]).filter(o=>o.registro); PW.prios=(j.prioridades||[]).filter(x=>x.registro); lsSet('pmv-app-prios',PW.prios);
+    if(!!j.prueba!==!!PW.prueba){ PW.prueba=!!j.prueba; lsSet('pmv-app-prueba',PW.prueba); pwModoPrueba(); } PW.fotos=(j.fotos||[]).filter(f=>f.archivo); if('navidad' in j&&typeof navDeco==='function') navDeco(j.navidad); if(Array.isArray(j.edictos)) edMerge(j.edictos); if(Array.isArray(j.ordenes)) osMerge(j.ordenes); if(Array.isArray(j.solicitudes)){ PW.solic=j.solicitudes; lsSet('pmv-solic',PW.solic); try{ if(MAP.map) drawMap(); }catch(e){} } if(Array.isArray(j.zonas)){ PW.zonas=j.zonas; try{ zonasGuardarLocal(); zonasPintar(); }catch(e){} } PW.obraLog=(j.obra||[]).filter(o=>o.registro); PW.prios=(j.prioridades||[]).filter(x=>x.registro); lsSet('pmv-app-prios',PW.prios);
     if(j.cert_items||j.certificados){ PW.certItems=j.cert_items||[]; PW.certs=j.certificados||[]; PW.obras=j.obras||[]; PW.adic=j.adicionales||[]; try{ localStorage.setItem('pmv-app-cert',JSON.stringify({items:PW.certItems,certs:PW.certs,obras:PW.obras,adic:PW.adic})); }catch(e){} if(typeof renderCertRes==='function'&&!$('vistaCert').hidden){ try{ renderCertAdm(); renderCertRes(); }catch(e){} } }
     if(PW.u&&!PW.ver&&!j.yo&&!window.PMV_DEMO){ cerrarSesion(PW.t?'Tu sesión venció o te cambiaron la contraseña. Volvé a ingresar.':'Volvé a ingresar con tu usuario y contraseña (tu sesión de este dispositivo era de antes).'); PW.syncing=false; return; }   // sin sesión válida la planilla no manda los pliegos reservados
     if(PW.u&&PW.t&&!PW.ver&&j.rol){ const want=String(j.rol)==='admin'?'admin':'contrib'; if(PW.role!==want){ PW.role=want; setRole(); tilesKey=''; } }
