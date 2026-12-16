@@ -2054,7 +2054,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 15/12 21:40</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 15/12 21:50</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -4528,10 +4528,10 @@ function abrirOrdenes(pl){ const dlg=edDlg(); dlg.__save=null; dlg.__lista=null;
     <p class="ed-n">Cada orden lleva su número por pliego, la REF. y la fecha. El Word sale en hoja A4: una orden sola, o <b>dos en la misma hoja</b> (tildá dos y tocá “Word con 2 en una hoja”). <span data-ossync></span></p>
     <div class="ed-pl"><span>Pliego:</span>${PLS.map(p=>`<button type="button" class="${String(p)===String(OS_PL)?'on':''}" data-ospl="${esc(p)}">${esc(plNom(p))}</button>`).join('')||'<em>No hay pliegos</em>'}</div>
     ${cab?`<div class="os-cab${cab.falta?' falta':''}"><b>Encabezado de las órdenes del ${esc(plNom(OS_PL))}</b> <small>(sale de la orden de compra cargada en Certificaciones)</small><div>COMITENTE: ${esc(cab.comitente)}</div><div>CONTRATISTA: ${esc(cab.contratista)}</div><div>OBRA: ${esc(cab.obra)}</div><div>ORDEN DE COMPRA: ${esc(cab.oc)} · MONTO: ${esc(cab.monto)} · PLAZO: ${esc(cab.plazo)}</div>${cab.falta?`<em>Falta cargar la orden de compra de este pliego: en Certificaciones tocá “Importar orden de compra (Excel)” y guardá los datos de obra.</em>`:''}</div>`:''}
-    <div class="ed-q"><button type="button" class="det-edicto" data-os="nueva"${OS_PL?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva orden de servicio (N.º ${OS_PL?osSig(OS_PL):1})</button>
+    <div class="ed-q"><button type="button" class="det-edicto" data-os="nueva"${OS_PL?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva orden de servicio</button>
       <button type="button" class="btn" data-os="dos" disabled>Word con 2 en una hoja</button></div>
-    <div class="ed-l">${L.length?L.map(O=>`<div class="ed-card os-card" data-id="${esc(O.id)}"><label class="os-sel" title="Tildá dos para imprimirlas en la misma hoja"><input type="checkbox" data-ossel></label><div class="ed-cn">N.º ${esc(O.n)}</div>
-        <div class="ed-cd"><b>Orden de servicio N.º ${esc(O.n)}${O.ref?' · REF.: '+esc(O.ref):''}</b><small>${osFechaCorta(O.fecha)||'sin fecha'} · ${O.tipo==='veredas'?`${(O.veredas||[]).length} vereda${(O.veredas||[]).length===1?'':'s'}`:'Visita a obra / pedido particular'}${O.obs?' · con observaciones':''}</small></div>
+    <div class="ed-l">${L.length?L.map(O=>`<div class="ed-card os-card" data-id="${esc(O.id)}"><label class="os-sel" title="Tildá dos para imprimirlas en la misma hoja"><input type="checkbox" data-ossel></label><div class="ed-cn">N.º ${O.n?esc(O.n):'—'}</div>
+        <div class="ed-cd"><b>Orden de servicio ${O.n?'N.º '+esc(O.n):'(sin número)'}${O.ref?' · REF.: '+esc(O.ref):''}</b><small>${osFechaCorta(O.fecha)||'sin fecha'} · ${O.tipo==='veredas'?`${(O.veredas||[]).length} vereda${(O.veredas||[]).length===1?'':'s'}`:'Visita a obra / pedido particular'}${O.obs?' · con observaciones':''}</small></div>
         <div class="ed-ca"><button type="button" class="btn" data-oe="edit">Editar</button><button type="button" class="det-edicto" data-oe="word">Word</button><button type="button" class="btn ed-del" data-oe="del">Borrar</button></div></div>`).join('')
       :`<div class="ce-vacio" style="margin:12px 0">Todavía no hay órdenes de servicio del ${esc(plNom(OS_PL))}.<br>Tocá <b>Nueva orden de servicio</b> para armar la primera.</div>`}</div>
     <div class="ed-f"><button type="button" class="btn" data-os="x">Cerrar</button></div></div>`;
@@ -4540,12 +4540,12 @@ function abrirOrdenes(pl){ const dlg=edDlg(); dlg.__save=null; dlg.__lista=null;
     if(c.checked){ if(sel.size>=2){ c.checked=false; toast('Se pueden juntar 2 órdenes por hoja'); return; } sel.add(id); } else sel.delete(id); pintarSel(); };
   dlg.onclick=e=>{ if((e.target===dlg&&dlg.__bd)||e.target.closest('[data-os="x"]')){ dlg.close(); return; }
     const t=e.target.closest('[data-ospl]'); if(t){ abrirOrdenes(t.dataset.ospl); return; }
-    if(e.target.closest('[data-os="nueva"]')){ const O={id:osId(),pliego:OS_PL,n:osSig(OS_PL),fecha:osHoy(),ref:'',tipo:'veredas',...OS_TXT.veredas,veredas:[],obs:'',creado:Date.now()}; osGuardar(O); osEditar(O.id); return; }
+    if(e.target.closest('[data-os="nueva"]')){ const O={id:osId(),pliego:OS_PL,n:'',fecha:osHoy(),ref:'',tipo:'veredas',...OS_TXT.veredas,veredas:[],obs:'',creado:Date.now()}; osGuardar(O); osEditar(O.id); setTimeout(()=>{ const i=dlg.querySelector('[data-of="n"]'); if(i) i.focus(); },50); return; }
     if(e.target.closest('[data-os="dos"]')){ const os=[...sel].map(id=>osLista().find(x=>x.id===id)).filter(Boolean).sort((a,b)=>(+a.n)-(+b.n)); osDescargar(os); return; }
     const c=e.target.closest('[data-oe]'); if(!c) return; const id=c.closest('[data-id]').dataset.id, O=osLista().find(x=>x.id===id); if(!O) return;
     if(c.dataset.oe==='edit') osEditar(id);
     else if(c.dataset.oe==='word') osDescargar([O]);
-    else if(c.dataset.oe==='del'&&confirm(`¿Borrar la Orden de servicio N.º ${O.n} del ${plNom(O.pliego)}? (el Word que ya descargaste no se borra)`)){ osBorrar(id); abrirOrdenes(OS_PL); } };
+    else if(c.dataset.oe==='del'&&confirm(`¿Borrar la Orden de servicio ${O.n?"N.º "+O.n:"sin número"} del ${plNom(O.pliego)}? (el Word que ya descargaste no se borra)`)){ osBorrar(id); abrirOrdenes(OS_PL); } };
 }
 // ---- pantalla: editar una orden ----
 function osEditar(id){ const dlg=edDlg(); let O=osLista().find(x=>x.id===id); if(!O){ abrirOrdenes(); return; } O=JSON.parse(JSON.stringify(O)); O.veredas=O.veredas||[];
@@ -4553,9 +4553,9 @@ function osEditar(id){ const dlg=edDlg(); let O=osLista().find(x=>x.id===id); if
   const pintar=()=>{ const v=dlg.querySelector('[data-osv]'); if(!v) return; v.innerHTML=O.veredas.length?O.veredas.map((x,i)=>`<li><span>${esc(x.dom)}${x.cat?` <small>· Catastro ${esc(x.cat)}${x.ced?' · Cédula '+esc(x.ced):''}</small>`:''}</span><button type="button" class="ed-q-x" data-osq="${i}" aria-label="Quitar">✕</button></li>`).join(''):'<li class="muted">Todavía no agregaste veredas: buscalas en el registro o escribí una línea libre.</li>';
     dlg.querySelector('[data-osvn]').textContent=O.veredas.length; };
   dlg.__osLista=null;
-  dlg.innerHTML=`<div class="ed-box" role="dialog" aria-modal="true" aria-label="Orden de servicio" data-ost><div class="ed-h"><h3>Orden de servicio N.º ${esc(O.n)} <small class="os-pl">${esc(plNom(O.pliego))}</small></h3><button type="button" class="obra-x" data-os="volver" aria-label="Volver">✕</button></div>
+  dlg.innerHTML=`<div class="ed-box" role="dialog" aria-modal="true" aria-label="Orden de servicio" data-ost><div class="ed-h"><h3>Orden de servicio ${O.n?'N.º '+esc(O.n):'nueva'} <small class="os-pl">${esc(plNom(O.pliego))}</small></h3><button type="button" class="obra-x" data-os="volver" aria-label="Volver">✕</button></div>
    <div class="os-form">
-    <div class="os-g3"><label>N.º de orden<input type="number" min="1" data-of="n" value="${esc(O.n)}"></label><label>Fecha<input type="date" data-of="fecha" value="${esc(O.fecha||'')}"></label><label class="os-w">REF.<input data-of="ref" value="${esc(O.ref||'')}" placeholder="Ej.: DESTINO DE OBRA N.º 2"></label></div>
+    <div class="os-g3"><label>N.º de orden<input type="number" min="1" data-of="n" value="${esc(O.n)}" placeholder="Ej.: ${osSig(O.pliego)}"></label><label>Fecha<input type="date" data-of="fecha" value="${esc(O.fecha||'')}"></label><label class="os-w">REF.<input data-of="ref" value="${esc(O.ref||'')}" placeholder="Ej.: DESTINO DE OBRA N.º 2"></label></div>
     <div class="os-tipo"><span>Tipo:</span><button type="button" data-otipo="veredas" class="${O.tipo==='veredas'?'on':''}">Marcar veredas</button><button type="button" data-otipo="texto" class="${O.tipo!=='veredas'?'on':''}">Visita a obra / pedido particular</button></div>
     <label>Texto<textarea rows="3" data-of="intro" placeholder="Ej.: EN LA VISITA DE OBRA DEL DÍA DE LA FECHA SE CONSTATÓ…">${esc(O.intro||'')}</textarea></label>
     <div class="os-ver" ${O.tipo==='veredas'?'':'hidden'}>
@@ -4571,10 +4571,10 @@ function osEditar(id){ const dlg=edDlg(); let O=osLista().find(x=>x.id===id); if
    <div class="ed-f"><span class="ed-ok" data-osok></span><span data-ossync></span><button type="button" class="btn" data-os="volver">Volver</button><button type="button" class="btn ed-guardar" data-os="guardar">✓ Guardar</button><button type="button" class="det-edicto" data-os="word">Descargar Word</button></div></div>`;
   pintar(); setTimeout(osEstadoPintar,0);
   let tG=null; const okEl=dlg.querySelector('[data-osok]');
-  const leer=()=>{ dlg.querySelectorAll('[data-of]').forEach(el=>{ const k=el.dataset.of; let v=el.value; if(k==='n'){ v=parseInt(v,10); if(!(v>0)) return; } O[k]=v; }); };
+  const leer=()=>{ dlg.querySelectorAll('[data-of]').forEach(el=>{ const k=el.dataset.of; let v=el.value; if(k==='n'){ v=parseInt(v,10); if(!(v>0)) v=''; } O[k]=v; }); };
   const guardar=(aviso)=>{ clearTimeout(tG); leer();
-    if(osLista().some(x=>x.id!==O.id&&String(x.pliego)===String(O.pliego)&&+x.n===+O.n)){ okEl.textContent=`Ya existe la N.º ${O.n} en el ${plNom(O.pliego)}: cambiá el número`; return false; }
-    osGuardar(O); okEl.textContent='Guardado'; dlg.querySelector('.ed-h h3').firstChild.textContent=`Orden de servicio N.º ${O.n} `; if(aviso) toast(`Orden de servicio N.º ${O.n} guardada`); return true; };
+    if(O.n&&osLista().some(x=>x.id!==O.id&&String(x.pliego)===String(O.pliego)&&+x.n===+O.n)){ okEl.textContent=`Ya existe la N.º ${O.n} en el ${plNom(O.pliego)}: cambiá el número`; return false; }
+    osGuardar(O); okEl.textContent='Guardado'; dlg.querySelector('.ed-h h3').firstChild.textContent=`Orden de servicio ${O.n?'N.º '+O.n:'nueva'} `; if(aviso) toast(O.n?`Orden de servicio N.º ${O.n} guardada`:'Orden guardada: falta ponerle el número'); return true; };
   dlg.__save=()=>guardar();
   const buscar=q=>{ const r=dlg.querySelector('[data-osres]'); q=String(q||'').trim().toUpperCase(); if(q.length<2){ r.innerHTML=''; return; }
     const ya=new Set(O.veredas.map(x=>x.k)), m=regs.filter(d=>String(d.dom||'').toUpperCase().includes(q)||String(d.cat||'').includes(q)||String(d.ced??'')===q).slice(0,12);
@@ -4610,7 +4610,7 @@ function osDocx(lista){ const xe=t=>String(t==null?'':t).replace(/&/g,'&amp;').r
       +par(B('MONTO: '+c.monto),{jc:'left'})
       +par(B('PLAZO DE EJECUCIÓN: '+c.plazo),{jc:'left'})
       +linea({desp:160})
-      +par(run(`ORDEN DE SERVICIO N.º ${O.n}`,{b:1}),{jc:'center',desp:0,keep:1})
+      +par(run(`ORDEN DE SERVICIO N.º ${O.n||'____'}`,{b:1}),{jc:'center',desp:0,keep:1})
       +par(run('REF.: '+may(O.ref||'__________'),{b:1}),{jc:'center',desp:200,keep:1});
     if(String(O.intro||'').trim()) String(O.intro).split(/\n+/).filter(s=>s.trim()).forEach(s=>{ x+=par(run('__________ '+may(s.trim())),{relleno:1,desp:120}); });
     if(O.tipo==='veredas'&&(O.veredas||[]).length){ if(String(O.titulo||'').trim()) x+=par(run('__________'+may(O.titulo.trim())),{relleno:1,desp:80,keep:1});
@@ -4630,7 +4630,7 @@ function osDocx(lista){ const xe=t=>String(t==null?'':t).replace(/&/g,'&amp;').r
     ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/styles" Target="styles.xml"/></Relationships>`],
     ['word/document.xml',doc],['word/styles.xml',styles]]); }
 function osDescargar(lista){ if(!lista.length) return; const pl=lista[0].pliego;
-  const nom=`Orden de servicio N.º ${lista.map(o=>o.n).join(' y ')} - ${plNom(pl)}.docx`.replace(/[\\/:*?"<>|]/g,'-');
+  const nom=`Orden de servicio N.º ${lista.map(o=>o.n||'s-n').join(' y ')} - ${plNom(pl)}.docx`.replace(/[\\/:*?"<>|]/g,'-');
   download(nom,new Blob([osDocx(lista)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
   toast(lista.length>1?'Word con las 2 órdenes en una hoja A4':'Word de la orden de servicio (A4)'); }
 const EST_EDICTO=['No se encuentra, volver','Casa abandonada'];
