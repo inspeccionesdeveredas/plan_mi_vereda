@@ -1007,6 +1007,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .flag.gris{background:#eceef1;color:#4f545c;border-color:#b9bec7}.pop-aband{color:#4f545c;font-weight:700}
 .os-aviso{margin:0 18px 10px;padding:8px 12px;border-radius:10px;background:#fff4e0;border:1px solid #f0c987;color:#7a4b00;font-size:13px}.os-sel{display:grid;place-items:center;padding:0 4px;cursor:pointer}.os-sel input{width:18px;height:18px;accent-color:#0b5cbf}.os-card{grid-template-columns:auto auto 1fr auto!important}.os-pl{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}.os-form{display:flex;flex-direction:column;gap:12px;padding:4px 18px 12px;overflow:auto;flex:1}.os-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#10233f}.os-form input,.os-form textarea{font:inherit;font-size:14px;font-weight:400;padding:9px 11px;border-radius:10px;border:1px solid #c9d3df;background:#fff;color:#10233f}.os-form textarea{resize:vertical}.os-g3{display:grid;grid-template-columns:140px 180px 1fr;gap:10px}@media(max-width:640px){.os-g3{grid-template-columns:1fr 1fr}.os-g3 .os-w{grid-column:1/-1}}.os-tipo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.os-tipo span{font-size:13px;font-weight:700;color:#10233f}.os-tipo button{border:1.5px solid #0b5cbf;background:#fff;color:#0b5cbf;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.os-tipo button.on{background:#0b5cbf;color:#fff}.os-ver{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#f5f8fc;border:1px solid #dfe7f1}.os-ver input[type=search]{width:100%;box-sizing:border-box}.os-vh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.os-vh small{color:var(--muted)}.os-res{max-height:240px;overflow:auto}.os-ver .ed-fila input{flex:1;min-width:0}.os-res,.os-lst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.os-res button{width:100%;display:grid;grid-template-columns:1fr auto;gap:0 10px;text-align:left;padding:8px 10px;border-radius:9px;border:1px solid #d6dfea;background:#fff;font:inherit;cursor:pointer}.os-res button small{grid-column:1;color:var(--muted);font-size:12px}.os-res button em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:700;color:#1f7a45;font-size:13px}.os-res button:disabled{opacity:.55;cursor:default}.os-res button:disabled em{color:var(--muted)}.os-lst li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:#fff;border:1px solid #cfe3d6;font-weight:600;font-size:14px}.os-lst li small{font-weight:400;color:var(--muted)}.os-lst li.muted{border-style:dashed;border-color:#c9d3df;font-weight:400;color:var(--muted)}.os-lst .ed-q-x{border:0;background:none;color:#c62828;font-size:16px;cursor:pointer;padding:2px 6px}
 .os-cab{margin:0 18px 10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #dfe7f1;font-size:12.5px;line-height:1.5;color:#10233f}.os-cab b{font-size:13px}.os-cab small{color:var(--muted)}.os-cab em{display:block;margin-top:4px;font-style:normal;color:#9a5b00;font-weight:600}.os-cab.falta{background:#fff8ec;border-color:#f0c987}
+.os-form [hidden]{display:none!important}.os-mas{display:flex;flex-wrap:wrap;gap:8px}.os-add{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed #0b5cbf;background:#fff;color:#0b5cbf;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.os-add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.os-add:hover{background:#eef4fd}.os-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.os-quitar{border:0;background:none;color:#c62828;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.os-fot{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#f5f8fc;border:1px solid #dfe7f1}.os-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.os-ft{position:relative;margin:0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#e6ecf3}.os-ft img{width:100%;height:100%;object-fit:cover;display:block}.os-ft-x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;cursor:pointer}.os-ft-p{position:absolute;left:4px;bottom:4px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.9);color:#9a6700;border-radius:6px;padding:1px 6px}.os-ft-add{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed #0b5cbf;border-radius:10px;background:#fff;color:#0b5cbf;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.os-ft-add svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 </style>
 <style>/* required styles */
 
@@ -2054,7 +2055,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 15/12 21:50</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 15/12 22:28</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -4473,7 +4474,7 @@ const osJ=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k)||'null')??d; }
 const osJS=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
 const osLista=()=>osJ(OS_K,[]);
 const OS_TXT={
-  veredas:{intro:'LA INSPECCIÓN HACE ENTREGA A LA CONTRATISTA DEL LISTADO CORRESPONDIENTE PARA LA EJECUCIÓN DE TRABAJOS EN VEREDAS.',titulo:'LAS VEREDAS A INTERVENIR SON:',cierre:'SE AUTORIZA EL INICIO DE LOS TRABAJOS EN LAS VEREDAS MENCIONADAS, LAS CUALES SE ENCUENTRAN LIBRES DE OCUPANTES.'},
+  veredas:{intro:'',titulo:'',cierre:''},   // sin textos automáticos: los escribe el inspector
   texto:{intro:'',titulo:'',cierre:''} };
 const osHoy=()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const OS_MES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
@@ -4531,7 +4532,7 @@ function abrirOrdenes(pl){ const dlg=edDlg(); dlg.__save=null; dlg.__lista=null;
     <div class="ed-q"><button type="button" class="det-edicto" data-os="nueva"${OS_PL?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva orden de servicio</button>
       <button type="button" class="btn" data-os="dos" disabled>Word con 2 en una hoja</button></div>
     <div class="ed-l">${L.length?L.map(O=>`<div class="ed-card os-card" data-id="${esc(O.id)}"><label class="os-sel" title="Tildá dos para imprimirlas en la misma hoja"><input type="checkbox" data-ossel></label><div class="ed-cn">N.º ${O.n?esc(O.n):'—'}</div>
-        <div class="ed-cd"><b>Orden de servicio ${O.n?'N.º '+esc(O.n):'(sin número)'}${O.ref?' · REF.: '+esc(O.ref):''}</b><small>${osFechaCorta(O.fecha)||'sin fecha'} · ${O.tipo==='veredas'?`${(O.veredas||[]).length} vereda${(O.veredas||[]).length===1?'':'s'}`:'Visita a obra / pedido particular'}${O.obs?' · con observaciones':''}</small></div>
+        <div class="ed-cd"><b>Orden de servicio ${O.n?'N.º '+esc(O.n):'(sin número)'}${O.ref?' · REF.: '+esc(O.ref):''}</b><small>${osFechaCorta(O.fecha)||'sin fecha'} · ${(O.veredas||[]).length?`${O.veredas.length} vereda${O.veredas.length===1?'':'s'}`:'sin veredas'}${(O.fotos||[]).length?` · ${O.fotos.length} foto${O.fotos.length===1?'':'s'}`:''}${O.obs?' · con observaciones':''}</small></div>
         <div class="ed-ca"><button type="button" class="btn" data-oe="edit">Editar</button><button type="button" class="det-edicto" data-oe="word">Word</button><button type="button" class="btn ed-del" data-oe="del">Borrar</button></div></div>`).join('')
       :`<div class="ce-vacio" style="margin:12px 0">Todavía no hay órdenes de servicio del ${esc(plNom(OS_PL))}.<br>Tocá <b>Nueva orden de servicio</b> para armar la primera.</div>`}</div>
     <div class="ed-f"><button type="button" class="btn" data-os="x">Cerrar</button></div></div>`;
@@ -4548,22 +4549,50 @@ function abrirOrdenes(pl){ const dlg=edDlg(); dlg.__save=null; dlg.__lista=null;
     else if(c.dataset.oe==='del'&&confirm(`¿Borrar la Orden de servicio ${O.n?"N.º "+O.n:"sin número"} del ${plNom(O.pliego)}? (el Word que ya descargaste no se borra)`)){ osBorrar(id); abrirOrdenes(OS_PL); } };
 }
 // ---- pantalla: editar una orden ----
-function osEditar(id){ const dlg=edDlg(); let O=osLista().find(x=>x.id===id); if(!O){ abrirOrdenes(); return; } O=JSON.parse(JSON.stringify(O)); O.veredas=O.veredas||[];
+// fotos de las órdenes: se achican, quedan en este dispositivo (IndexedDB) y se suben a Drive (carpeta "Ordenes de servicio")
+function osFDb(acc,val){ return new Promise((ok,mal)=>{ let rq; try{ rq=indexedDB.open('pmv-os-fotos',1); }catch(e){ return mal(e); }
+  rq.onupgradeneeded=()=>rq.result.createObjectStore('f',{keyPath:'fid'}); rq.onerror=()=>mal(rq.error);
+  rq.onsuccess=()=>{ const db=rq.result, tx=db.transaction('f',acc==='get'?'readonly':'readwrite'), st=tx.objectStore('f'); const q=acc==='get'?st.get(val):acc==='put'?st.put(val):st.delete(val);
+    q.onsuccess=()=>ok(q.result); q.onerror=()=>mal(q.error); tx.oncomplete=()=>db.close(); }; }); }
+const osFotoSrc=f=>f._b64?'data:image/jpeg;base64,'+f._b64:f.archivo?'https://drive.google.com/thumbnail?id='+encodeURIComponent(f.archivo)+'&sz=w400':'';
+async function osFotoB64(f){ try{ const x=await osFDb('get',f.fid); if(x&&x.b64) return x.b64; }catch(e){}
+  if(f.archivo&&!window.PMV_DEMO&&typeof PW!=='undefined'&&PW.api){ try{ const r=await pwPost({action:'os_foto_get',adminKey:PW.admin||undefined,u:PW.u||undefined,archivo:f.archivo}); if(r&&r.ok&&r.b64){ osFDb('put',{fid:f.fid,b64:r.b64}).catch(()=>{}); return r.b64; } }catch(e){} }
+  return null; }
+const osDims=b64=>new Promise(ok=>{ const i=new Image(); i.onload=()=>ok({w:i.naturalWidth||1,h:i.naturalHeight||1}); i.onerror=()=>ok({w:4,h:3}); i.src='data:image/jpeg;base64,'+b64; });
+async function osSubirFotos(O,alListo){ if(window.PMV_DEMO||typeof PW==='undefined'||!PW.api) return;
+  for(const f of (O.fotos||[]).filter(x=>!x.archivo)){ try{ const x=await osFDb('get',f.fid); if(!x||!x.b64) continue;
+      const r=await pwPost({action:'os_foto',adminKey:PW.admin||undefined,u:PW.u||undefined,fid:f.fid,nombre:`Orden ${O.n||'s-n'} ${plNom(O.pliego)}`,b64:x.b64});
+      if(r&&r.ok&&r.archivo){ const L=osLista(), OO=L.find(o=>o.id===O.id); const ff=OO&&(OO.fotos||[]).find(z=>z.fid===f.fid); if(ff){ ff.archivo=r.archivo; osGuardar(OO); } f.archivo=r.archivo; alListo&&alListo(); }
+      else if(r&&r.error==='accion'){ toast('Falta actualizar el Code.gs: las fotos quedan solo en esta compu',6000); return; } }catch(e){ return; } } }
+function osEditar(id){ const dlg=edDlg(); let O=osLista().find(x=>x.id===id); if(!O){ abrirOrdenes(); return; } O=JSON.parse(JSON.stringify(O)); O.veredas=O.veredas||[]; O.fotos=O.fotos||[];
+  let verOn=O.veredas.length>0||!!String(O.titulo||'').trim(), fotOn=O.fotos.length>0;
   const regs=(DATA||[]).filter(d=>String(d.pliego)===String(O.pliego));
-  const pintar=()=>{ const v=dlg.querySelector('[data-osv]'); if(!v) return; v.innerHTML=O.veredas.length?O.veredas.map((x,i)=>`<li><span>${esc(x.dom)}${x.cat?` <small>· Catastro ${esc(x.cat)}${x.ced?' · Cédula '+esc(x.ced):''}</small>`:''}</span><button type="button" class="ed-q-x" data-osq="${i}" aria-label="Quitar">✕</button></li>`).join(''):'<li class="muted">Todavía no agregaste veredas: buscalas en el registro o escribí una línea libre.</li>';
-    dlg.querySelector('[data-osvn]').textContent=O.veredas.length; };
+  const pintar=()=>{ const v=dlg.querySelector('[data-osv]'); if(v){ v.innerHTML=O.veredas.length?O.veredas.map((x,i)=>`<li><span>${esc(x.dom)}${x.cat?` <small>· Catastro ${esc(x.cat)}${x.ced?' · Cédula '+esc(x.ced):''}</small>`:''}</span><button type="button" class="ed-q-x" data-osq="${i}" aria-label="Quitar">✕</button></li>`).join(''):'<li class="muted">Todavía no agregaste veredas: buscalas en el registro o escribí una línea libre.</li>';
+      dlg.querySelector('[data-osvn]').textContent=O.veredas.length; }
+    const g=dlg.querySelector('[data-osfg]'); if(g){ g.innerHTML=O.fotos.map((f,i)=>`<figure class="os-ft"><img src="${osFotoSrc(f)}" alt="Foto ${i+1}" loading="lazy"><button type="button" class="os-ft-x" data-osfq="${i}" aria-label="Quitar foto">✕</button>${f.archivo?'':'<span class="os-ft-p" title="Se sube a Drive cuando haya conexión">en esta compu</span>'}</figure>`).join('')+`<button type="button" class="os-ft-add" data-os="fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar fotos</button>`;
+      dlg.querySelector('[data-osfn]').textContent=O.fotos.length; }
+    dlg.querySelector('.os-ver').hidden=!verOn; dlg.querySelector('.os-fot').hidden=!fotOn;
+    dlg.querySelector('[data-os="ver"]').hidden=verOn; dlg.querySelector('[data-os="fotos1"]').hidden=fotOn;
+    dlg.querySelector('.os-mas').hidden=verOn&&fotOn; };
+  // las fotos guardadas en este dispositivo se muestran al instante
+  O.fotos.forEach(f=>{ osFDb('get',f.fid).then(x=>{ if(x&&x.b64){ f._b64=x.b64; const im=dlg.querySelectorAll('.os-ft img')[O.fotos.indexOf(f)]; if(im) im.src=osFotoSrc(f); } }).catch(()=>{}); });
   dlg.__osLista=null;
   dlg.innerHTML=`<div class="ed-box" role="dialog" aria-modal="true" aria-label="Orden de servicio" data-ost><div class="ed-h"><h3>Orden de servicio ${O.n?'N.º '+esc(O.n):'nueva'} <small class="os-pl">${esc(plNom(O.pliego))}</small></h3><button type="button" class="obra-x" data-os="volver" aria-label="Volver">✕</button></div>
    <div class="os-form">
     <div class="os-g3"><label>N.º de orden<input type="number" min="1" data-of="n" value="${esc(O.n)}" placeholder="Ej.: ${osSig(O.pliego)}"></label><label>Fecha<input type="date" data-of="fecha" value="${esc(O.fecha||'')}"></label><label class="os-w">REF.<input data-of="ref" value="${esc(O.ref||'')}" placeholder="Ej.: DESTINO DE OBRA N.º 2"></label></div>
-    <div class="os-tipo"><span>Tipo:</span><button type="button" data-otipo="veredas" class="${O.tipo==='veredas'?'on':''}">Marcar veredas</button><button type="button" data-otipo="texto" class="${O.tipo!=='veredas'?'on':''}">Visita a obra / pedido particular</button></div>
-    <label>Texto<textarea rows="3" data-of="intro" placeholder="Ej.: EN LA VISITA DE OBRA DEL DÍA DE LA FECHA SE CONSTATÓ…">${esc(O.intro||'')}</textarea></label>
-    <div class="os-ver" ${O.tipo==='veredas'?'':'hidden'}>
-      <label>Título del listado<input data-of="titulo" value="${esc(O.titulo||'')}" placeholder="LAS VEREDAS A INTERVENIR SON:"></label>
-      <div class="os-vh"><b>Veredas (<span data-osvn></span>)</b><small>Buscá en el registro del ${esc(plNom(O.pliego))} y tocá para agregar</small></div>
+    <label>Texto<textarea rows="3" data-of="intro" placeholder="Ej.: LA INSPECCIÓN HACE ENTREGA A LA CONTRATISTA DEL LISTADO… / EN LA VISITA DE OBRA DEL DÍA DE LA FECHA SE CONSTATÓ…">${esc(O.intro||'')}</textarea></label>
+    <div class="os-mas"><button type="button" class="os-add" data-os="ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar veredas</button><button type="button" class="os-add" data-os="fotos1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Agregar fotos</button></div>
+    <div class="os-ver" hidden>
+      <div class="os-sh"><b>Veredas (<span data-osvn></span>)</b><button type="button" class="os-quitar" data-os="verno">Quitar el listado</button></div>
+      <label>Título del listado<input data-of="titulo" value="${esc(O.titulo||'')}" placeholder="Ej.: LAS VEREDAS A INTERVENIR SON:"></label>
+      <small class="muted">Buscá en el registro del ${esc(plNom(O.pliego))} y tocá para agregar</small>
       <input type="search" data-osb placeholder="Buscar por domicilio, catastro o cédula" autocomplete="off"><ul class="os-res" data-osres></ul>
       <div class="ed-fila"><input data-oslibre placeholder="O escribí una línea libre, ej.: NECOCHEA 600 – 700 – 800" autocomplete="off"><button type="button" class="ed-rg" data-os="libre">Agregar</button></div>
       <ul class="os-lst" data-osv></ul>
+    </div>
+    <div class="os-fot" hidden>
+      <div class="os-sh"><b>Fotos (<span data-osfn></span>)</b><small class="muted">Salen en el Word, abajo de la orden</small></div>
+      <div class="os-fg" data-osfg></div>
     </div>
     <label>Texto final<textarea rows="2" data-of="cierre" placeholder="Ej.: SE AUTORIZA EL INICIO DE LOS TRABAJOS…">${esc(O.cierre||'')}</textarea></label>
     <label>Observaciones<textarea rows="3" data-of="obs" placeholder="Para visitas de obra o pedidos particulares: lo que se pide o se constató">${esc(O.obs||'')}</textarea></label>
@@ -4571,30 +4600,42 @@ function osEditar(id){ const dlg=edDlg(); let O=osLista().find(x=>x.id===id); if
    <div class="ed-f"><span class="ed-ok" data-osok></span><span data-ossync></span><button type="button" class="btn" data-os="volver">Volver</button><button type="button" class="btn ed-guardar" data-os="guardar">✓ Guardar</button><button type="button" class="det-edicto" data-os="word">Descargar Word</button></div></div>`;
   pintar(); setTimeout(osEstadoPintar,0);
   let tG=null; const okEl=dlg.querySelector('[data-osok]');
-  const leer=()=>{ dlg.querySelectorAll('[data-of]').forEach(el=>{ const k=el.dataset.of; let v=el.value; if(k==='n'){ v=parseInt(v,10); if(!(v>0)) v=''; } O[k]=v; }); };
+  const leer=()=>{ dlg.querySelectorAll('[data-of]').forEach(el=>{ const k=el.dataset.of; let v=el.value; if(k==='n'){ v=parseInt(v,10); if(!(v>0)) v=''; } O[k]=v; }); O.tipo=O.veredas.length?'veredas':'texto'; };
+  const limpio=()=>{ const c=JSON.parse(JSON.stringify(O)); (c.fotos||[]).forEach(f=>delete f._b64); return c; };
   const guardar=(aviso)=>{ clearTimeout(tG); leer();
     if(O.n&&osLista().some(x=>x.id!==O.id&&String(x.pliego)===String(O.pliego)&&+x.n===+O.n)){ okEl.textContent=`Ya existe la N.º ${O.n} en el ${plNom(O.pliego)}: cambiá el número`; return false; }
-    osGuardar(O); okEl.textContent='Guardado'; dlg.querySelector('.ed-h h3').firstChild.textContent=`Orden de servicio ${O.n?'N.º '+O.n:'nueva'} `; if(aviso) toast(O.n?`Orden de servicio N.º ${O.n} guardada`:'Orden guardada: falta ponerle el número'); return true; };
+    const prev=osLista().find(x=>x.id===O.id); if(prev) (prev.fotos||[]).forEach(pf=>{ const f=O.fotos.find(z=>z.fid===pf.fid); if(f&&pf.archivo&&!f.archivo) f.archivo=pf.archivo; });   // el archivo de Drive pudo llegar mientras editabas
+    osGuardar(limpio()); okEl.textContent='Guardado'; dlg.querySelector('.ed-h h3').firstChild.textContent=`Orden de servicio ${O.n?'N.º '+O.n:'nueva'} `; if(aviso) toast(O.n?`Orden de servicio N.º ${O.n} guardada`:'Orden guardada: falta ponerle el número'); return true; };
   dlg.__save=()=>guardar();
   const buscar=q=>{ const r=dlg.querySelector('[data-osres]'); q=String(q||'').trim().toUpperCase(); if(q.length<2){ r.innerHTML=''; return; }
     const ya=new Set(O.veredas.map(x=>x.k)), m=regs.filter(d=>String(d.dom||'').toUpperCase().includes(q)||String(d.cat||'').includes(q)||String(d.ced??'')===q).slice(0,12);
     r.innerHTML=m.length?m.map(d=>`<li><button type="button" data-osadd="${d.id}"${ya.has(edKey(d))?' disabled':''}><b>${esc(d.dom)}</b><small>Catastro ${esc(d.cat??'')}${d.ced!=null&&d.ced!==''?' · Cédula '+esc(d.ced):''} · ${esc(d.estado||'')}</small>${ya.has(edKey(d))?'<em>agregada</em>':'<em>＋ Agregar</em>'}</button></li>`).join(''):'<li class="muted">No hay veredas con eso en este pliego. Podés escribirla como línea libre.</li>'; };
+  const elegirFotos=()=>{ let inp=document.getElementById('osFotoIn'); if(inp) inp.remove(); inp=document.createElement('input'); inp.type='file'; inp.id='osFotoIn'; inp.accept='image/*'; inp.multiple=true; inp.hidden=true; document.body.appendChild(inp);
+    inp.onchange=async()=>{ const fs=[...(inp.files||[])]; inp.remove(); if(!fs.length) return; okEl.textContent='Agregando fotos…'; let n=0;
+      for(const file of fs){ try{ const b64=await achicarFoto(file), dm=await osDims(b64), fid='of'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+          await osFDb('put',{fid,b64}).catch(()=>{}); O.fotos.push({fid,w:dm.w,h:dm.h,_b64:b64}); n++; }catch(e){ toast('No se pudo leer una de las fotos',4000); } }
+      fotOn=true; pintar(); guardar(); okEl.textContent=n?`${n} foto${n===1?'':'s'} agregada${n===1?'':'s'}`:'';
+      osSubirFotos(O,()=>{ pintar(); }); };
+    inp.click(); };
   dlg.oninput=e=>{ if(e.target.matches('[data-osb]')) return buscar(e.target.value); if(e.target.matches('[data-of]')){ okEl.textContent=''; clearTimeout(tG); tG=setTimeout(()=>guardar(),800); } };
   dlg.onchange=null;
   dlg.onkeydown=e=>{ if(e.key==='Enter'&&e.target.matches('[data-oslibre]')){ e.preventDefault(); dlg.querySelector('[data-os="libre"]').click(); } };
   dlg.onclick=e=>{ if(e.target===dlg&&dlg.__bd){ guardar(); dlg.close(); return; }
     const a=e.target.closest('[data-osadd]'); if(a){ const d=regs.find(x=>x.id===+a.dataset.osadd); if(d&&!O.veredas.some(x=>x.k===edKey(d))){ O.veredas.push({k:edKey(d),dom:String(d.dom||'').toUpperCase(),cat:d.cat??'',ced:d.ced??''}); pintar(); buscar(dlg.querySelector('[data-osb]').value); guardar(); } return; }
     const q=e.target.closest('[data-osq]'); if(q){ O.veredas.splice(+q.dataset.osq,1); pintar(); buscar(dlg.querySelector('[data-osb]').value); guardar(); return; }
-    const tp=e.target.closest('[data-otipo]'); if(tp){ leer(); const nt=tp.dataset.otipo; if(nt===O.tipo) return; const viejo=OS_TXT[O.tipo]||OS_TXT.texto, nuevo=OS_TXT[nt];
-      ['intro','titulo','cierre'].forEach(k=>{ if(!String(O[k]||'').trim()||O[k]===viejo[k]) O[k]=nuevo[k]; }); O.tipo=nt; clearTimeout(tG); osGuardar(O); osEditar(O.id); return; }
+    const fq=e.target.closest('[data-osfq]'); if(fq){ if(!confirm('¿Quitar esta foto de la orden?')) return; const f=O.fotos.splice(+fq.dataset.osfq,1)[0]; if(f){ osFDb('del',f.fid).catch(()=>{}); if(f.archivo&&!window.PMV_DEMO&&PW.api) pwPost({action:'os_foto_del',adminKey:PW.admin||undefined,u:PW.u||undefined,archivo:f.archivo}).catch(()=>{}); } if(!O.fotos.length) fotOn=false; pintar(); guardar(); return; }
     const b=e.target.closest('[data-os]'); if(!b) return; const a2=b.dataset.os;
-    if(a2==='libre'){ const inp=dlg.querySelector('[data-oslibre]'), v=inp.value.trim().toUpperCase(); if(!v){ inp.focus(); return; } O.veredas.push({k:'libre:'+Date.now(),dom:v,cat:'',ced:''}); inp.value=''; pintar(); guardar(); inp.focus(); }
+    if(a2==='ver'){ verOn=true; pintar(); setTimeout(()=>dlg.querySelector('[data-osb]').focus(),30); }
+    else if(a2==='verno'){ if(O.veredas.length&&!confirm('¿Quitar el listado de veredas de esta orden?')) return; O.veredas=[]; O.titulo=''; dlg.querySelector('[data-of="titulo"]').value=''; verOn=false; pintar(); guardar(); }
+    else if(a2==='fotos'||a2==='fotos1') elegirFotos();
+    else if(a2==='libre'){ const inp=dlg.querySelector('[data-oslibre]'), v=inp.value.trim().toUpperCase(); if(!v){ inp.focus(); return; } O.veredas.push({k:'libre:'+Date.now(),dom:v,cat:'',ced:''}); inp.value=''; pintar(); guardar(); inp.focus(); }
     else if(a2==='guardar') guardar(true);
-    else if(a2==='word'){ if(guardar()) osDescargar([O]); }
+    else if(a2==='word'){ if(guardar()) osDescargar([osLista().find(x=>x.id===O.id)||O]); }
     else if(a2==='volver'){ if(guardar()!==false){ dlg.__save=null; abrirOrdenes(O.pliego); } } };
+  osSubirFotos(O,()=>pintar());
 }
 // ---- Word A4 (1 o 2 órdenes por hoja) ----
-function osDocx(lista){ const xe=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function osDocx(lista,FOT){ FOT=FOT||{}; const MED=[]; const xe=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const AN=9638, F='<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>';
   const run=(t,o={})=>`<w:r><w:rPr>${F}${o.b?'<w:b/>':''}${o.u?'<w:u w:val="single"/>':''}<w:sz w:val="${o.s||20}"/><w:szCs w:val="${o.s||20}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
   const tab='<w:r><w:rPr>'+F+'<w:sz w:val="20"/></w:rPr><w:tab/></w:r>';
@@ -4613,25 +4654,35 @@ function osDocx(lista){ const xe=t=>String(t==null?'':t).replace(/&/g,'&amp;').r
       +par(run(`ORDEN DE SERVICIO N.º ${O.n||'____'}`,{b:1}),{jc:'center',desp:0,keep:1})
       +par(run('REF.: '+may(O.ref||'__________'),{b:1}),{jc:'center',desp:200,keep:1});
     if(String(O.intro||'').trim()) String(O.intro).split(/\n+/).filter(s=>s.trim()).forEach(s=>{ x+=par(run('__________ '+may(s.trim())),{relleno:1,desp:120}); });
-    if(O.tipo==='veredas'&&(O.veredas||[]).length){ if(String(O.titulo||'').trim()) x+=par(run('__________'+may(O.titulo.trim())),{relleno:1,desp:80,keep:1});
+    if((O.veredas||[]).length){ if(String(O.titulo||'').trim()) x+=par(run('__________'+may(O.titulo.trim())),{relleno:1,desp:80,keep:1});
       O.veredas.forEach(v=>{ x+=par(run('•\t'+may(v.dom)+'.'+' '),{relleno:1,ind:720,desp:40,jc:'left'}); }); x+=par('',{desp:60}); }
     if(String(O.cierre||'').trim()) String(O.cierre).split(/\n+/).filter(s=>s.trim()).forEach(s=>{ x+=par(run(may(s.trim())+' '),{relleno:1,desp:120}); });
     if(String(O.obs||'').trim()){ x+=par(run('OBSERVACIONES:',{b:1,u:1}),{jc:'left',desp:40,keep:1}); String(O.obs).split(/\n+/).filter(s=>s.trim()).forEach(s=>{ x+=par(run(may(s.trim())+' '),{relleno:1,desp:80}); }); }
     x+=par(run(osFechaLarga(O.fecha)),{jc:'right',antes:160,desp:0});
+    const fts=(O.fotos||[]).filter(f=>FOT[f.fid]);
+    if(fts.length){ const E=914400, cel=fts.length===1?AN:Math.floor(AN/2), maxW=(fts.length===1?12:8.2)/2.54, maxH=(fts.length===1?9:6.2)/2.54;   // pulgadas
+      const im=f=>{ MED.push(FOT[f.fid]); const n=MED.length, rid='rIdF'+n, r=(f.w||4)/(f.h||3); let w=maxW, h=w/r; if(h>maxH){ h=maxH; w=h*r; } const cx=Math.round(w*E), cy=Math.round(h*E);
+        return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${200+n}" name="foto${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${200+n}" name="foto${n}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`; };
+      const celda=c=>`<w:tc><w:tcPr><w:tcW w:w="${cel}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="60" w:after="60"/></w:pPr>${c}</w:p></w:tc>`;
+      x+=par(run('FOTOS:',{b:1,u:1}),{jc:'left',antes:120,desp:60,keep:1});
+      let filas=''; for(let i=0;i<fts.length;i+=(fts.length===1?1:2)){ filas+='<w:tr><w:trPr><w:cantSplit/></w:trPr>'+celda(im(fts[i]))+(fts.length===1?'':celda(fts[i+1]?im(fts[i+1]):''))+'</w:tr>'; }
+      x+=`<w:tbl><w:tblPr><w:tblW w:w="${AN}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${fts.length===1?`<w:gridCol w:w="${AN}"/>`:`<w:gridCol w:w="${cel}"/><w:gridCol w:w="${cel}"/>`}</w:tblGrid>${filas}</w:tbl>`+par('',{desp:0}); }
     return x; };
   const corte=par(run('- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -',{s:14}),{jc:'center',antes:360,desp:360});
   const body=lista.map(bloque).join(corte);
-  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+  const b64u=x=>{ const s=atob(x), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; };
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="851" w:right="1134" w:bottom="851" w:left="1134" w:header="425" w:footer="425" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>${F}<w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="es-AR"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`;
   const REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-  return XZ([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+  return XZ([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
     ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="word/document.xml"/></Relationships>`],
-    ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/styles" Target="styles.xml"/></Relationships>`],
-    ['word/document.xml',doc],['word/styles.xml',styles]]); }
-function osDescargar(lista){ if(!lista.length) return; const pl=lista[0].pliego;
+    ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/styles" Target="styles.xml"/>${MED.map((_,i)=>`<Relationship Id="rIdF${i+1}" Type="${REL}/image" Target="media/foto${i+1}.jpg"/>`).join('')}</Relationships>`],
+    ['word/document.xml',doc],['word/styles.xml',styles],...MED.map((b,i)=>[`word/media/foto${i+1}.jpg`,b64u(b)])]); }
+async function osDescargar(lista){ if(!lista.length) return; const pl=lista[0].pliego;
+  const FOT={}, fs=lista.flatMap(o=>o.fotos||[]); if(fs.length){ toast('Preparando las fotos…',3000); for(const f of fs){ const b=await osFotoB64(f); if(b) FOT[f.fid]=b; } if(Object.keys(FOT).length<fs.length) toast('Algunas fotos no se pudieron traer (sin conexión o falta actualizar el Code.gs)',6000); }
   const nom=`Orden de servicio N.º ${lista.map(o=>o.n||'s-n').join(' y ')} - ${plNom(pl)}.docx`.replace(/[\\/:*?"<>|]/g,'-');
-  download(nom,new Blob([osDocx(lista)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+  download(nom,new Blob([osDocx(lista,FOT)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
   toast(lista.length>1?'Word con las 2 órdenes en una hoja A4':'Word de la orden de servicio (A4)'); }
 const EST_EDICTO=['No se encuentra, volver','Casa abandonada'];
 const edCand=d=>EST_EDICTO.includes(d.estado)||d.visita==='abandonada';   // las casas abandonadas van por edicto aunque ya estén en ejecución o ejecutadas
