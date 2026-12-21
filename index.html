@@ -1010,7 +1010,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .os-form [hidden]{display:none!important}.os-mas{display:flex;flex-wrap:wrap;gap:8px}.os-add{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed #0b5cbf;background:#fff;color:#0b5cbf;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.os-add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.os-add:hover{background:#eef4fd}.os-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.os-quitar{border:0;background:none;color:#c62828;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.os-fot{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#f5f8fc;border:1px solid #dfe7f1}.os-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.os-ft{position:relative;margin:0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#e6ecf3}.os-ft img{width:100%;height:100%;object-fit:cover;display:block}.os-ft-x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;cursor:pointer}.os-ft-p{position:absolute;left:4px;bottom:4px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.9);color:#9a6700;border-radius:6px;padding:1px 6px}.os-ft-add{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed #0b5cbf;border-radius:10px;background:#fff;color:#0b5cbf;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.os-ft-add svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 .os-tg{width:100%;justify-content:flex-start}.os-tg em{font-style:normal;font-weight:700;color:#1f7a45}.os-tg .os-chev{margin-left:auto;font-style:normal;transition:transform .15s}.os-tg.on{border-style:solid;background:#eef4fd;border-bottom-left-radius:4px;border-bottom-right-radius:4px}.os-tg.on .os-chev{transform:rotate(180deg)}.os-tg.on+.os-ver,.os-tg.on+.os-fot{margin-top:-10px;border-top-left-radius:4px;border-top-right-radius:4px}
 @media (max-width:820px){.tiles:not(.compact){grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));overflow:visible}}   /* celular: los botones bajan de renglón, no quedan escondidos a la derecha */
-.flag.rep{background:#fff1e0;color:#9a4d00;border:1px solid #f0b46b}.rep-aviso{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff6ea;border:1px solid #f0c987;color:#6d3f00;font-size:13.5px;line-height:1.5}.rep-aviso .btn{margin:6px 8px 0 0;display:inline-flex}.rep-aviso small{color:#8a5a1a}
+.flag.rep{background:#fff1e0;color:#9a4d00;border:1px solid #f0b46b}.rep-aviso{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff6ea;border:1px solid #f0c987;color:#6d3f00;font-size:13.5px;line-height:1.5}.rep-aviso .btn{margin:6px 8px 0 0;display:inline-flex}.rep-aviso small{color:#8a5a1a}.rep-l{margin:6px 0 2px;padding-left:18px}.rep-l li{margin:2px 0}
 </style>
 <style>/* required styles */
 
@@ -2059,7 +2059,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 21/12 12:13</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 21/12 12:52</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2476,8 +2476,8 @@ function render(){
   const qCat=($('tCatQ').value||'').replace(/\D/g,''), qCed=($('tCedQ').value||'').replace(/\D/g,''); const rowsC=(tCalle?rowsP.filter(d=>callesDe(d).includes(tCalle)):rowsP).filter(d=>!qCed||String(d.ced??'').startsWith(qCed)).filter(d=>!qCat||catNums(d).some(n=>String(n).startsWith(qCat))||String(d.cat??'').replace(/\D/g,'').startsWith(qCat));
   { const colE={}; ESTADOS.forEach(e=>colE[e.k]=e.c); const ests=EST_ORDEN.filter(k=>rowsC.some(d=>d.estado===k)||(k==='Pendiente de entrega'&&ESTADOS.some(e=>e.k===k))).reverse(); if(tEst&&!ests.includes(tEst)) tEst='';
     $('tEst').innerHTML=`<button type="button" class="chip${!tEst?' on':''}" data-e="">Todos <span>${rowsC.length}</span></button>`+ests.map(k=>`<button type="button" class="chip${tEst===k?' on':''}" data-e="${esc(k)}"><i class="sw" style="background:${colE[k]}"></i>${esc(k)} <span>${rowsC.filter(d=>d.estado===k).length}</span></button>`).join(''); }
-  const rowsT=tEst?rowsC.filter(d=>d.estado===tEst):rowsC; window.DET_ROWS=rowsT;
-  const sorted=[...rowsT].sort((a,b)=>{let x=a[sortK]??'',y=b[sortK]??'';
+  let rowsT=tEst?rowsC.filter(d=>d.estado===tEst):rowsC; if(window.REP_SOLO) rowsT=(window.DATA_ALL||DATA).filter(d=>d.rep).sort((a,b)=>repClave(a).localeCompare(repClave(b))||(a.src==='reg'?-1:1)); window.DET_ROWS=rowsT;
+  const sorted=window.REP_SOLO?[...rowsT]:[...rowsT].sort((a,b)=>{let x=a[sortK]??'',y=b[sortK]??'';
     if(typeof x==='number'&&typeof y==='number') return (x-y)*sortDir;
     if(x===''&&y!=='') return 1; if(y===''&&x!=='') return -1;
     return String(x).localeCompare(String(y),'es',{numeric:true})*sortDir;});
@@ -5073,25 +5073,33 @@ function repCombinarPlan(){ return repGrupos().map(g=>{ const ord=[...g].sort((a
 async function repCombinar(){ const P=repCombinarPlan(); if(!P.length) return;
   const nf=d=>((PW.fotos||[]).filter(f=>f.registro===regId(d)).length);
   if(!confirm(`Se van a combinar ${P.length} vereda${P.length===1?'':'s'} repetida${P.length===1?'':'s'}: queda un solo registro por vereda, con todos los datos de las copias (estado, año, medidas, observaciones) y todas las fotos.\n\n${P.slice(0,15).map(p=>'• '+p.keep.dom+' · catastro '+p.keep.cat+((p.otros.reduce((s,o)=>s+nf(o),0)+nf(p.keep))?` (${p.otros.reduce((s,o)=>s+nf(o),0)+nf(p.keep)} fotos)`:'')).join('\n')}${P.length>15?'\n…':''}\n\n¿Combinar?`)) return;
-  const pares=[];
-  P.forEach(({keep,otros})=>{ otros.forEach(o=>{
-      PW_FIELDS.forEach(f=>{ if(f==='por'||f==='t'||f==='obs') return; if(REP_SI.includes(f)){ if(o[f]) keep[f]=true; return; } if((keep[f]==null||keep[f]==='')&&o[f]!=null&&o[f]!=='') keep[f]=o[f]; });
-      const obs=[keep.obs,o.obs].map(x=>String(x||'').trim()).filter(Boolean); keep.obs=[...new Set(obs)].join(' - ');
-      if(!keep.por&&o.por) keep.por=o.por;
+  const pares=[], grupos=[], ref=d=>({src:d.src,key:d.key||'',k:d.k||''});
+  P.forEach(({keep,otros})=>{ const K={...keep};
+    otros.forEach(o=>{
+      PW_FIELDS.forEach(f=>{ if(f==='por'||f==='t'||f==='obs') return; if(REP_SI.includes(f)){ if(o[f]) K[f]=true; return; } if((K[f]==null||K[f]==='')&&o[f]!=null&&o[f]!=='') K[f]=o[f]; });
+      const obs=[K.obs,o.obs].map(x=>String(x||'').trim()).filter(Boolean); K.obs=[...new Set(obs)].join(' - ');
+      if(!K.por&&o.por) K.por=o.por;
       pares.push({de:regId(o),a:regId(keep)}); });
-    if(keep.eje) keep.enej=false; if(keep.eje||keep.pag||keep.enej) keep.ent=true; });
-  if(!window.PMV_DEMO&&PW.api){ try{ const r=await pwPost({action:'combinar',adminKey:PW.admin,u:PW.u||undefined,pares}); if(!r||!r.ok) throw new Error(r&&r.error==='accion'?'Falta actualizar el Code.gs para combinar':'No se pudo combinar en la planilla'); }
-    catch(e){ toast(e.message||'No se pudo combinar: probá de nuevo con internet',6000); return; } }
-  const M=new Map(pares.map(p=>[p.de,p.a]));
-  (PW.fotos||[]).forEach(f=>{ if(M.has(f.registro)) f.registro=M.get(f.registro); });
-  (PW.obraLog||[]).forEach(o=>{ if(M.has(o.registro)) o.registro=M.get(o.registro); });
-  (PW.prios||[]).forEach(o=>{ if(M.has(String(o.registro))) o.registro=M.get(String(o.registro)); });
-  const borrar=new Set(P.flatMap(p=>p.otros.map(o=>o.id))); DATA=DATA.filter(d=>!borrar.has(d.id));
-  P.forEach(({keep})=>{ const i=DATA.findIndex(d=>d.id===keep.id); if(i>=0) DATA[i]=enrich(keep); });
-  persist(`${P.length} vereda${P.length===1?'':'s'} combinada${P.length===1?'':'s'}: quedó un solo registro de cada una`); }
-function repBanner(){ const el=$('repAviso'); if(!el) return; const G=(PW&&PW.role==='admin')?repGrupos():[]; el.hidden=!G.length; if(!G.length) return;
-  const n=G.reduce((s,g)=>s+g.length-1,0); el.innerHTML=`<b>Hay ${n} registro${n===1?'':'s'} repetido${n===1?'':'s'}</b> (la misma vereda cargada dos veces: mismo pliego, catastro y domicilio). Están marcados con <span class="flag rep">Repetida</span>. <button type="button" class="btn primary" id="repComb">Combinar repetidas</button><small>Queda un registro por vereda con todos los datos y fotos de las copias.</small>`;
+    if(K.eje) K.enej=false; if(K.eje||K.pag||K.enej) K.ent=true;
+    grupos.push({keep:ref(keep),body:pwBody(K),quitar:otros.map(ref)}); });
+  if(window.PMV_DEMO||!PW.api){   // vista previa: se combina acá
+    const M=new Map(pares.map(p=>[p.de,p.a])); const qs=new Set(grupos.flatMap(g=>g.quitar.map(q=>q.src+':'+(q.src==='reg'?q.key:q.k))));
+    grupos.forEach(g=>{ const L=g.keep.src==='reg'?PW.regs:PW.altas, x=L.find(r=>g.keep.src==='reg'?r.key===g.keep.key:r.k===g.keep.k); if(x) Object.assign(x,g.body); });
+    PW.regs=PW.regs.filter(r=>!qs.has('reg:'+r.key)); PW.altas=PW.altas.filter(a=>!qs.has('alta:'+a.k));
+    [PW.fotos,PW.obraLog,PW.prios].forEach(L=>(L||[]).forEach(o=>{ if(M.has(String(o.registro))) o.registro=M.get(String(o.registro)); }));
+    pwRebuild(); toast(`${P.length} vereda${P.length===1?'':'s'} combinada${P.length===1?'':'s'}`); return; }
+  toast('Combinando…',3000);
+  try{ const r=await pwPost({action:'combinar',adminKey:PW.admin||undefined,u:PW.u||undefined,grupos,pares});
+    if(!r||!r.ok) throw new Error(r&&r.error==='accion'?'Falta actualizar el Code.gs para combinar':r&&r.error==='forbidden'?'Tu usuario no puede combinar registros':'No se pudo combinar en la planilla'); }
+  catch(e){ toast(e.message||'No se pudo combinar: probá de nuevo con internet',6000); return; }
+  toast(`${P.length} vereda${P.length===1?'':'s'} combinada${P.length===1?'':'s'}: quedó un solo registro de cada una`,5000);
+  pwSync(); }
+function repBanner(){ const el=$('repAviso'); if(!el) return; const G=(PW&&(PW.role==='admin'||PW.rol==='obra'||(PW.u&&PW.rol!=='secretario')))?repGrupos():[]; el.hidden=!G.length; if(!G.length){ if(window.REP_SOLO){ window.REP_SOLO=false; setTimeout(render,0); } return; }
+  const n=G.reduce((s,g)=>s+g.length-1,0); el.innerHTML=`<b>Hay ${n} registro${n===1?'':'s'} repetido${n===1?'':'s'}</b> (la misma vereda cargada dos veces: mismo pliego, catastro y domicilio). Están marcados con <span class="flag rep">Repetida</span>.
+    <ul class="rep-l">${G.map(g=>`<li><b>${esc(g[0].dom)}</b> · catastro ${esc(g[0].cat)} · pliego ${esc(g[0].pliego)} <small>(${g.length} veces)</small></li>`).join('')}</ul>
+    <button type="button" class="btn" id="repVer">${window.REP_SOLO?'Ver todos los registros':'Ver solo las repetidas'}</button><button type="button" class="btn primary" id="repComb">Combinar repetidas</button><small>Queda un registro por vereda con todos los datos y fotos de las copias.</small>`;
   $('repComb').onclick=()=>repCombinar();
+  $('repVer').onclick=()=>{ window.REP_SOLO=!window.REP_SOLO; render(); if(window.REP_SOLO) setTimeout(()=>{ const t=$('tbody').closest('.tbl'); t&&t.scrollIntoView({block:'start',behavior:'smooth'}); const lm=t&&t.querySelector('[data-limfilas],.lim-mas'); },50); };
 }
 function pwRebuild(){
   const s=pwState();
