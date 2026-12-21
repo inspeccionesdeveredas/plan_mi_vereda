@@ -1010,6 +1010,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .os-form [hidden]{display:none!important}.os-mas{display:flex;flex-wrap:wrap;gap:8px}.os-add{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed #0b5cbf;background:#fff;color:#0b5cbf;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.os-add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.os-add:hover{background:#eef4fd}.os-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.os-quitar{border:0;background:none;color:#c62828;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.os-fot{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:#f5f8fc;border:1px solid #dfe7f1}.os-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.os-ft{position:relative;margin:0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#e6ecf3}.os-ft img{width:100%;height:100%;object-fit:cover;display:block}.os-ft-x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;cursor:pointer}.os-ft-p{position:absolute;left:4px;bottom:4px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.9);color:#9a6700;border-radius:6px;padding:1px 6px}.os-ft-add{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed #0b5cbf;border-radius:10px;background:#fff;color:#0b5cbf;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.os-ft-add svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 .os-tg{width:100%;justify-content:flex-start}.os-tg em{font-style:normal;font-weight:700;color:#1f7a45}.os-tg .os-chev{margin-left:auto;font-style:normal;transition:transform .15s}.os-tg.on{border-style:solid;background:#eef4fd;border-bottom-left-radius:4px;border-bottom-right-radius:4px}.os-tg.on .os-chev{transform:rotate(180deg)}.os-tg.on+.os-ver,.os-tg.on+.os-fot{margin-top:-10px;border-top-left-radius:4px;border-top-right-radius:4px}
 @media (max-width:820px){.tiles:not(.compact){grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));overflow:visible}}   /* celular: los botones bajan de renglón, no quedan escondidos a la derecha */
+.flag.rep{background:#fff1e0;color:#9a4d00;border:1px solid #f0b46b}.rep-aviso{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff6ea;border:1px solid #f0c987;color:#6d3f00;font-size:13.5px;line-height:1.5}.rep-aviso .btn{margin:6px 0 0;display:inline-flex}
 </style>
 <style>/* required styles */
 
@@ -2015,6 +2016,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
       <div class="det-fil"><label class="det-calle">Pliego <select id="tPlSel" aria-label="Filtrar el detalle por pliego"></select></label>
         <label class="det-calle">Calle <select id="tCalleSel" aria-label="Filtrar el detalle por calle"></select></label><label class="det-calle">Cédula <input id="tCedQ" type="search" inputmode="numeric" autocomplete="off" placeholder="Ej: 669" aria-label="Buscar por número de cédula en el detalle"></label><label class="det-calle">Catastro <input id="tCatQ" type="search" inputmode="numeric" autocomplete="off" placeholder="Ej: 3062" aria-label="Buscar por catastro en el detalle"></label><button type="button" class="det-xlsx" id="detXlsx" title="Descargar Excel (lo que se ve, separado por calle)" aria-label="Descargar Excel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 15v4h14v-4"/></svg></button><button type="button" class="det-edicto solo-admin" id="detEdicto" title="Edicto en Word con las veredas “No se encuentra, volver” y “Casa abandonada” de lo que se ve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Edicto (Word)</button></div>
       <div class="chips est-chips" id="tEst" role="group" aria-label="Filtrar el detalle por estado"></div>
+      <div class="rep-aviso" id="repAviso" hidden></div>
       <div class="tbl"><table>
         <thead><tr>
           <th data-k="pliego" class="c-pliego">Pliego</th><th data-k="ced">Cédula</th><th data-k="dom">Domicilio</th><th data-k="cat">Catastro</th>
@@ -2057,7 +2059,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 16/12 09:04</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 21/12 11:37</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2479,8 +2481,8 @@ function render(){
     if(typeof x==='number'&&typeof y==='number') return (x-y)*sortDir;
     if(x===''&&y!=='') return 1; if(y===''&&x!=='') return -1;
     return String(x).localeCompare(String(y),'es',{numeric:true})*sortDir;});
-  setTimeout(()=>limFilas($('tbody').closest('.tbl'),'tbody tr',$('vistaDet').hidden?4:10,2),0);
-  $('tbody').innerHTML=sorted.map(d=>`<tr data-id="${d.id}"><td class="n c-pliego">${esc(d.pliego)}</td><td class="n">${d.ced??'<span style="color:var(--muted)">s/d</span>'}</td><td>${esc(d.dom)}<button type="button" class="a-mapa" data-mapa="${d.id}" title="Ver en el mapa" aria-label="Ver en el mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></button>${d.visita==='abandonada'&&d.estado!=='Casa abandonada'?'<span class="flag gris">Casa abandonada</span>':''}${prioMini(d)}${(d.por||d.porId)?`<span class="por">${d.mine&&CARGA?'Cargado por vos':'Cargado por '+esc(ONLINE?porName(d):d.por)}${(ONLINE||PWA)&&d.src==='alta'?' · nuevo':''}${PWA&&d.pend?' · sin enviar':''}</span>`:''}</td><td class="n">${esc(d.cat)}</td>
+  setTimeout(()=>limFilas($('tbody').closest('.tbl'),'tbody tr',$('vistaDet').hidden?4:10,2),0); try{ repBanner(); }catch(e){}
+  $('tbody').innerHTML=sorted.map(d=>`<tr data-id="${d.id}"><td class="n c-pliego">${esc(d.pliego)}</td><td class="n">${d.ced??'<span style="color:var(--muted)">s/d</span>'}</td><td>${esc(d.dom)}<button type="button" class="a-mapa" data-mapa="${d.id}" title="Ver en el mapa" aria-label="Ver en el mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></button>${d.rep?'<span class="flag rep" title="Hay otro registro con el mismo pliego, catastro y domicilio">Repetida</span>':''}${d.visita==='abandonada'&&d.estado!=='Casa abandonada'?'<span class="flag gris">Casa abandonada</span>':''}${prioMini(d)}${(d.por||d.porId)?`<span class="por">${d.mine&&CARGA?'Cargado por vos':'Cargado por '+esc(ONLINE?porName(d):d.por)}${(ONLINE||PWA)&&d.src==='alta'?' · nuevo':''}${PWA&&d.pend?' · sin enviar':''}</span>`:''}</td><td class="n">${esc(d.cat)}</td>
     <td class="c-estado">${fotoMini(d)}<span class="est"><span class="sw" style="background:${col[d.estado]}"></span><select data-est="${d.id}" aria-label="Estado de ${esc(d.dom)}"${canEdit(d)?'':' disabled title="En la versión solo carga no se pueden cambiar registros existentes"'}>${EST_ORDEN.map(k=>`<option${k===d.estado?' selected':''}>${k}</option>`).join('')}</select></span>${CARGA?obraBtns(d):''}</td><td class="n c-anio">${d.anio??''}</td><td class="c-obs">${esc(d.obs||'')}</td></tr>`).join('')
     || '<tr><td colspan="10" class="empty">Sin registros para estos filtros.</td></tr>';
   document.querySelectorAll('th').forEach(th=>th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===sortK?(sortDir>0?' ▲':' ▼'):''));
@@ -3489,7 +3491,7 @@ $('ceGuard').addEventListener('click',e=>{ const gi=e.target.closest('.ce-gi'); 
 // --- vista de administración: solo veredas ejecutadas, con Excel y PDF ---
 function ceaLista(){ const all=window.DATA_ALL||DATA; return all.filter(d=>d.eje&&(!ceaPl||d.pliego===ceaPl)).sort((a,b)=>pliegoSort(a.pliego,b.pliego)||a.calle.localeCompare(b.calle,'es')||a.dom.localeCompare(b.dom,'es',{numeric:true})); }
 function ceaEje(d){ const h=((typeof PW!=='undefined'&&PW.obraLog)||[]).filter(o=>o.registro===regId(d)&&String(o.estado||'').toLowerCase().startsWith('ejecutada')).sort((a,b)=>(+b.fecha||0)-(+a.fecha||0))[0]; return h?{f:+h.fecha||0,por:h.por||''}:{f:0,por:''}; }
-const CEA_COLS=[['N°',d=>d._i,'n'],['Pliego',d=>d.pliego],['Calle',d=>callesDe(d).join(' y ')],['Domicilio',d=>d.dom],['Catastro',d=>d.cat||''],['Cédula',d=>d.ced??'s/d'],['Ejecutada el',d=>d._e.f?new Date(d._e.f).toLocaleDateString('es-AR'):''],['Marcada por',d=>d._e.por],
+const CEA_COLS=[['N°',d=>d._i,'n'],['Pliego',d=>d.pliego],['Calle',d=>callesDe(d).join(' y ')],['Domicilio',d=>d.dom+(d.rep?' (REPETIDA)':'')],['Catastro',d=>d.cat||''],['Cédula',d=>d.ced??'s/d'],['Ejecutada el',d=>d._e.f?new Date(d._e.f).toLocaleDateString('es-AR'):''],['Marcada por',d=>d._e.por],
   ['Nivelación (m²)',d=>d.niv,'q'],['Provisión (m²)',d=>d.prov,'q'],['Contrapiso (m²)',d=>d.contra,'q'],['Juntas (ml)',d=>d.juntas,'q'],['Cazuelas (u.)',d=>d.caz,'q'],['Monto pagado',d=>typeof d.monto==='number'?d.monto:null,'$'],['Observación',d=>d.obs||'']];
 function ceaDatos(){ return ceaLista().map((d,i)=>Object.assign(Object.create(d),{_i:i+1,_e:ceaEje(d)})); }
 // para descargar: el inspector de obra baja solo las veredas seleccionadas o cargadas en un certificado; el administrador, todas
@@ -4964,7 +4966,7 @@ function onlineBanner(){
 }
 function aprobarTodos(){
   const n=DATA.filter(d=>d.src==='alta'); if(!n.length) return;
-  n.forEach(d=>{ d.src='reg'; d.key=null; });
+  n.forEach(d=>{ d.src='reg'; d.key=d.k?'ak'+d.k:null; });
   persist(`${n.length} registro${n.length>1?'s':''} pasado${n.length>1?'s':''} al registro`);
 }
 
@@ -5058,14 +5060,27 @@ function pwState(){
   });
   return {regs:[...regs.values()],altas:[...altas.values()]};
 }
+
+// ---------- registros repetidos: misma vereda (pliego + catastro + domicilio) cargada dos veces ----------
+const repClave=d=>{ const c=String(d.cat||'').replace(/\D/g,''); return c?`${String(d.pliego||'').trim()}|${c}|${String(d.dom||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}`:''; };
+function repGrupos(){ const G=new Map(); (window.DATA_ALL||DATA).forEach(d=>{ const k=repClave(d); if(!k) return; if(!G.has(k)) G.set(k,[]); G.get(k).push(d); }); return [...G.values()].filter(g=>g.length>1); }
+function repMarcar(){ const s=new Set(); repGrupos().forEach(g=>g.forEach(d=>s.add(d.id))); (window.DATA_ALL||DATA).forEach(d=>{ d.rep=s.has(d.id); }); }
+const repPuntaje=d=>(d.src==='reg'?100:0)+(d.eje?8:0)+(d.enej?6:0)+(d.pag?4:0)+(d.ent?2:0)+['niv','prov','contra','juntas','caz','monto','fp','anio','obs','ced'].filter(k=>d[k]!=null&&d[k]!=='').length;
+function repBanner(){ const el=$('repAviso'); if(!el) return; const G=(PW&&PW.role==='admin')?repGrupos():[]; el.hidden=!G.length; if(!G.length) return;
+  const n=G.reduce((s,g)=>s+g.length-1,0); el.innerHTML=`<b>Hay ${n} registro${n===1?'':'s'} repetido${n===1?'':'s'}</b> (la misma vereda cargada dos veces: mismo pliego, catastro y domicilio). Están marcados con <span class="flag rep">Repetida</span>. <button type="button" class="btn" id="repQuitar">Quitar las copias</button>`;
+  $('repQuitar').onclick=()=>{ const borrar=[]; G.forEach(g=>{ const ord=[...g].sort((a,b)=>repPuntaje(b)-repPuntaje(a)); borrar.push(...ord.slice(1)); });
+    if(!confirm(`Se va a dejar una sola de cada vereda repetida (la que tiene más datos) y se borran ${borrar.length} copia${borrar.length===1?'':'s'}:\n\n${borrar.slice(0,15).map(d=>'• '+d.dom+' · catastro '+d.cat).join('\n')}${borrar.length>15?'\n…':''}\n\n¿Seguir?`)) return;
+    const ids=new Set(borrar.map(d=>d.id)); DATA=DATA.filter(d=>!ids.has(d.id)); persist(`${borrar.length} copia${borrar.length===1?'':'s'} repetida${borrar.length===1?'':'s'} quitada${borrar.length===1?'':'s'}`); };
+}
 function pwRebuild(){
   const s=pwState();
-  const all=[...s.regs.map(r=>({...r,src:'reg'})),...s.altas.map(a=>({...a,src:'alta'}))];
+  const yaReg=new Set(s.regs.map(r=>String(r.key)));
+  const all=[...s.regs.map(r=>({...r,src:'reg'})),...s.altas.filter(a=>!yaReg.has('ak'+a.k)).map(a=>({...a,src:'alta'}))];
   const SEC_EST=['Pagada, sin ejecutar','En ejecución','Ejecutada'];
   if(!window.ESTADOS_ALL) window.ESTADOS_ALL=[...ESTADOS]; ESTADOS.splice(0,ESTADOS.length,...window.ESTADOS_ALL);
   DATA=all.map(r=>{ const lk=r.src==='reg'?'r:'+r.key:'a:'+r.k; let id=PW.keyOf.get(lk); if(!id){ id=nextId++; PW.keyOf.set(lk,id); } return enrich({...r,id}); });
   { const ps=new Set((PW.prios||[]).map(x=>String(x.registro))); DATA.forEach(d=>{ if(ps.has(regId(d))) d.prio=true; }); }
-  window.DATA_ALL=DATA;
+  window.DATA_ALL=DATA; repMarcar();
   if(PW.role!=='admin'&&PW.rol==='secretario'){ DATA=DATA.filter(d=>SEC_EST.includes(d.estado)); for(let k=ESTADOS.length-1;k>=0;k--) if(!SEC_EST.includes(ESTADOS[k].k)) ESTADOS.splice(k,1); }
   PW.synced=new Map(DATA.map(d=>[d.id,{src:d.src,key:d.key,k:d.k,body:JSON.stringify(pwBody(d))}]));
   render();
@@ -5159,7 +5174,7 @@ function pwaBanner(){
   }
   $('fuente').textContent=`Fuente: planilla compartida del Plan Mi Vereda (${DATA.length} registros).${hace}`;
 }
-function pwAprobarTodos(){ const n=DATA.filter(d=>d.src==='alta'); if(!n.length) return; n.forEach(d=>{ d.src='reg'; d.key=null; }); persist(`${n.length} registro${n.length>1?'s':''} pasado${n.length>1?'s':''} al registro`); }
+function pwAprobarTodos(){ const n=DATA.filter(d=>d.src==='alta'); if(!n.length) return; n.forEach(d=>{ d.src='reg'; d.key=d.k?'ak'+d.k:null; }); persist(`${n.length} registro${n.length>1?'s':''} pasado${n.length>1?'s':''} al registro`); }
 
 async function pwUsarCodigo(){
   const usu=$('usrUsu').value.trim().toLowerCase(), cel=$('usrCod').value.trim();
