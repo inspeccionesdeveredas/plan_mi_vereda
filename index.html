@@ -1011,6 +1011,7 @@ body.ver-tablero .wrap>.home{display:none!important}   /* el tablero se ve como 
 .os-tg{width:100%;justify-content:flex-start}.os-tg em{font-style:normal;font-weight:700;color:#1f7a45}.os-tg .os-chev{margin-left:auto;font-style:normal;transition:transform .15s}.os-tg.on{border-style:solid;background:#eef4fd;border-bottom-left-radius:4px;border-bottom-right-radius:4px}.os-tg.on .os-chev{transform:rotate(180deg)}.os-tg.on+.os-ver,.os-tg.on+.os-fot{margin-top:-10px;border-top-left-radius:4px;border-top-right-radius:4px}
 @media (max-width:820px){.tiles:not(.compact){grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));overflow:visible}}   /* celular: los botones bajan de renglón, no quedan escondidos a la derecha */
 .flag.rep{background:#fff1e0;color:#9a4d00;border:1px solid #f0b46b}.rep-aviso{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff6ea;border:1px solid #f0c987;color:#6d3f00;font-size:13.5px;line-height:1.5}.rep-aviso .btn{margin:6px 8px 0 0;display:inline-flex}.rep-aviso small{color:#8a5a1a}.rep-l{margin:6px 0 2px;padding-left:18px}.rep-l li{margin:2px 0}
+.rv-fotos{display:flex;flex-direction:column;gap:4px}.rv-fotos small{color:var(--muted)}.rv-g{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.rv-f{position:relative;width:92px;height:92px;padding:0;border:1px solid var(--line,#d9dee6);border-radius:10px;overflow:hidden;background:#eef2f6;cursor:pointer}.rv-f img{width:100%;height:100%;object-fit:cover;display:block}.rv-f i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);padding:1px 4px}
 </style>
 <style>/* required styles */
 
@@ -2059,7 +2060,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 21/12 12:52</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 29/12 08:31</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2168,6 +2169,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
             <input type="file" id="rfFile" accept="image/*" hidden>
           </div>
           <div class="full prio-fila" id="regPrioFila" hidden></div>
+          <div class="full rv-fotos" id="regFotosVer" hidden></div>
           <label class="full">Observación<textarea name="obs" rows="2" placeholder="Otros detalles"></textarea></label>
           <div class="err full" id="regErr"></div>
           <div class="btnrow full">
@@ -3788,7 +3790,9 @@ function abrirFotoDe(btn){
   if(d){ try{ l=fotosDe(d); }catch(e){} }
   const ordT=x=>x==='antes'?0:x==='durante'?1:x==='despues'?2:3; l=l.map((f,k)=>({...f,k})).sort((a,b)=>(ordT(a.tipo)-ordT(b.tipo))||((+a.fecha||0)-(+b.fecha||0))||a.k-b.k);
   let i=l.findIndex(f=>f.full===btn.dataset.full); if(i<0){ l=[{full:btn.dataset.full,tipo:''}]; i=0; }
-  FV={l,i,dom:d?d.dom:''}; mostrarFoto(); $('fotoVer').hidden=false;
+  FV={l,i,dom:d?d.dom:''}; mostrarFoto();
+  { const fv=$('fotoVer'), dl=[...document.querySelectorAll('dialog[open]')].pop(); if(dl){ if(fv.parentElement!==dl) dl.appendChild(fv); } else if(fv.parentElement&&fv.parentElement.tagName==='DIALOG') document.body.appendChild(fv); }   // encima del registro abierto
+  $('fotoVer').hidden=false;
 }
 function mostrarFoto(){ const f=FV.l[FV.i]; if(!f) return; const fv=$('fotoVer');
   fv.querySelector('img').src=f.full;
@@ -3966,7 +3970,7 @@ function mbResaltar(rings,titulo){ if(!MAP.map) return; if(mbMarca) mbMarca.remo
   MAP.map.fitBounds(mbMarca.getBounds(),{padding:[60,60],maxZoom:19}); if(titulo) toast(titulo); }
 function mbIrA(d){ const loc=locate(d); if(loc.parc.length) mbResaltar(loc.parc.map(p=>p.rings[0]),`${d.dom} · ${d.estado}`);
   else if(loc.approx){ MAP.map.setView(loc.approx,18); toast(`${d.dom}: ubicación aproximada`); } else toast(`${d.dom}: no está ubicado en el parcelario`); }
-$('mbPliego').onchange=e=>{ F.pliego=e.target.value; syncControls(); render(); setTimeout(()=>fitMap(),80); };
+$('mbPliego').onchange=e=>{ F.pliego=e.target.value; syncControls(); render(); try{ zonasPintar(); }catch(x){} setTimeout(()=>{ fitMap(); try{ zonasPintar(); }catch(x){} },80); };
 $('mapBusca').onsubmit=e=>{ e.preventDefault(); $('mbRes').innerHTML='';
   const cat=+$('mbCat').value.replace(/\D/g,''), ced=$('mbCed').value.replace(/\D/g,''), dom=$('mbDom').value.trim().toLowerCase();
   if(cat){ const reg=DATA.filter(d=>catNums(d).includes(cat)); if(reg.length){ mbIrA(reg[0]); return; }
@@ -4073,6 +4077,7 @@ function fillForm(id){
   $('regHelp').textContent=d?`Editando: ${d.dom}`:'Completá los datos para agregar un registro nuevo.';
   $('tabReg').textContent=d?'Editar registro':'Cargar registro';
   if(typeof prioPintarForm==='function') setTimeout(prioPintarForm,0);
+  if(typeof regFotosVerPintar==='function') setTimeout(regFotosVerPintar,0);
   if(typeof renderSess==='function') renderSess();
 }
 form.pliego.onchange=()=>{ $('pliegoOtroWrap').hidden=form.pliego.value!=='__otro'; if(form.pliego.value==='__otro') form.pliegoOtro.focus(); };
@@ -5044,6 +5049,7 @@ async function pwLogin(){
 function setRole(){
   CARGA = PW.role!=='admin';
   document.body.classList.toggle('modo-carga',CARGA);
+  if($('appUpd')){ if(CARGA||PW.ver) $('appUpd').hidden=true; else if(pmvUpdV) mostrarActualizar(); }
   $('admLink').textContent = PW.role==='admin' ? 'Salir del modo administrador' : 'Acceso administrador';
   document.body.classList.toggle('modo-prueba',!!PW.ver);
 }
@@ -5325,7 +5331,13 @@ let pwVerT=0;
 async function pwBuscarVersion(){ if(!navigator.onLine||Date.now()-pwVerT<60000) return; pwVerT=Date.now();
   try{ const r=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}); if(!r.ok) return; const txt=await r.text();
     const m=txt.match(/id="appVer">· Versión (\d\d\/\d\d \d\d:\d\d)/); const yo=verActual(); if(m&&yo&&m[1]!==yo) mostrarActualizar(m[1]); }catch(e){} }
-function mostrarActualizar(v){ const b=$('appUpd'); if(!b) return; b.hidden=false; if(v) b.title='Versión '+v;
+async function pmvLimpiarIndex(){ try{ const reg=await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); }catch(e){}
+  try{ const ks=await caches.keys(); for(const k of ks.filter(k=>k.startsWith('pmv-app'))){ const c=await caches.open(k); await c.delete('./',{ignoreSearch:true}); await c.delete('./index.html',{ignoreSearch:true}); } }catch(e){} }
+let pmvUpdV='';
+// el aviso "Actualizar" solo lo ve el administrador; a los demás la versión nueva les entra sola la próxima vez que abren la app
+function mostrarActualizar(v){ const b=$('appUpd'); if(!b) return; pmvUpdV=v||pmvUpdV||'1';
+  if(PW.role!=='admin'||PW.ver){ b.hidden=true; if(!mostrarActualizar.callado){ mostrarActualizar.callado=1; pmvLimpiarIndex(); } return; }
+  b.hidden=false; if(v) b.title='Versión '+v;
   b.onclick=async()=>{ b.querySelector('b').textContent='Actualizando…'; b.disabled=true;
     try{ const reg=await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); }catch(e){}
     try{ const ks=await caches.keys(); for(const k of ks.filter(k=>k.startsWith('pmv-app'))){ const c=await caches.open(k); await c.delete('./',{ignoreSearch:true}); await c.delete('./index.html',{ignoreSearch:true}); } }catch(e){}   // el parcelario guardado no se vuelve a bajar
@@ -5751,7 +5763,7 @@ function drawMap(){
     } else sinUbicar.push(d);
   });
   if(PIDX.ready) visible.filter(d=>prioDe(d)).forEach(d=>{ const loc=locate(d), c=loc.parc.length?loc.parc[0].c:loc.approx; if(c) L.marker(c,{icon:L.divIcon({className:'prio-pin',html:'<span>Prioridad</span>',iconSize:[70,20],iconAnchor:[35,10]}),zIndexOffset:900}).bindTooltip('Prioridad · '+esc(d.dom)).bindPopup(()=>popupHtml(d,!loc.parc.length)).addTo(MAP.layer); });   // banderita roja en las prioridades
-  solPintar();
+  solPintar(); try{ zonasPintar(); }catch(e){}
   const key=visible.map(d=>d.id).join(',')+'|'+nParc+'|'+nApprox;
   if(key!==MAP.fitKey && (nParc+nApprox)){ MAP.fitKey=key; fitMap(); }
   if(!PIDX.ready){ $('mapStatus').textContent='Cargando parcelario…'; return; }
@@ -5779,6 +5791,10 @@ const prioDe=d=>d?((typeof PW!=='undefined'&&PW.prios)||[]).find(p=>p.registro==
 const esPrio=d=>!!(d&&(d.prio||prioDe(d)));
 function prioBtn(d){ if(!esAdmApp()||!d) return ''; const on=!!prioDe(d); return `<button type="button" class="prio-tg${on?' on':''}" data-prio="${d.id}" title="${on?'Es prioridad: tocá para sacarla':'Tocá para marcarla como prioridad'}">Prioridad</button>`; }
 function prioMini(d){ const on=!!prioDe(d); if(!esAdmApp()) return esPrio(d)?'<span class="flag">Prioridad</span>':''; return (d.prio&&!on?'<span class="flag">Prioridad</span>':'')+`<button type="button" class="prio-mini${on?' on':''}" data-prio="${d.id}" title="${on?'Es prioridad: tocá para sacarla':'Marcar como prioridad'}">${on?'Prioridad ✕':'+ Prioridad'}</button>`; }
+function regFotosVerPintar(){ const w=$('regFotosVer'); if(!w) return; const d=editId!=null?(window.DATA_ALL||DATA).find(x=>x.id===editId):null; let l=[]; if(d&&PWA){ try{ l=fotosDe(d); }catch(e){} }
+  w.hidden=!l.length; if(!l.length){ w.innerHTML=''; return; } const ord=x=>x==='antes'?0:x==='durante'?1:x==='despues'?2:3; l=[...l].sort((a,b)=>ord(a.tipo)-ord(b.tipo)||((+a.fecha||0)-(+b.fecha||0)));
+  w.innerHTML=`<b>Fotos de la obra (${l.length})</b><small>Se cargan en Avance de obra. Tocá una para verla grande.</small><div class="rv-g">${l.map(x=>`<button type="button" class="rv-f" data-id="${d.id}" data-full="${esc(x.full)}"><img src="${esc(x.src)}" alt="Foto" loading="lazy"><i>${x.tipo==='despues'?'Después':x.tipo==='durante'?'Durante':'Antes'}</i></button>`).join('')}</div>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#regFotosVer .rv-f'); if(!b) return; e.preventDefault(); abrirFotoDe(b); });
 function prioPintarForm(){ const w=$('regPrioFila'); if(!w) return; const d=editId!=null?(window.DATA_ALL||DATA).find(x=>x.id===editId):null; w.hidden=!(d&&esAdmApp()); if(!w.hidden) w.innerHTML=prioBtn(d)+'<small>La ven el inspector de obra y la administración en Prioridades.</small>'; }
 async function prioToggle(d){
   if(!esAdmApp()){ toast('Las prioridades las marca la administración'); return; }
@@ -6150,7 +6166,8 @@ function zonaDe(la,lo){ if(la==null||lo==null) return null; for(const z of PW.zo
 function zonasGuardarLocal(){ try{ localStorage.setItem('pmv-zonas',JSON.stringify(PW.zonas||[])); }catch(e){} }
 function zonasPintar(){ if(!MAP.map) return; if(!MAP.zonas){ MAP.map.createPane('zonaPane').style.zIndex=430; MAP.map.getPane('zonaPane').style.pointerEvents='none'; MAP.zonas=L.layerGroup().addTo(MAP.map); }
   MAP.zonas.clearLayers(); if($('mapZonas')&&!$('mapZonas').checked) return;
-  (PW.zonas||[]).forEach((z,i)=>{ const p=zonaPts(z); if(p.length<3) return; const c=z.color||ZONA_COLS[i%ZONA_COLS.length];
+  const nz=x=>String(x??'').trim().toLowerCase().replace(/^pliego\s*/,''), sel=(typeof F!=='undefined'&&F.pliego)?nz(F.pliego):'';   // con un pliego elegido, solo su zona
+  (PW.zonas||[]).forEach((z,i)=>{ const p=zonaPts(z); if(p.length<3) return; if(sel&&nz(z.pliego)!==sel) return; const c=z.color||ZONA_COLS[i%ZONA_COLS.length];
     L.polygon(p,{pane:'zonaPane',color:c,weight:3,opacity:.95,fill:true,fillOpacity:.04,interactive:false}).addTo(MAP.zonas);
     let la=0,lo=0; p.forEach(q=>{ la+=q[0]; lo+=q[1]; });   // etiqueta en el borde de arriba (como en el plano)
     const top=p.reduce((a,b)=>b[0]>a[0]?b:a); L.marker([top[0],lo/p.length],{pane:'zonaPane',interactive:false,icon:L.divIcon({className:'zona-lbl',html:`<span style="background:${c}">${esc(plNom(z.pliego))}</span>`,iconSize:null})}).addTo(MAP.zonas); }); }
