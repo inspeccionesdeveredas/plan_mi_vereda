@@ -2075,7 +2075,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 30/12 12:45</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 30/12 12:55</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -6059,7 +6059,7 @@ ${comp}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:16px;border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:18px}
 header .lg{color:var(--brand);line-height:0}header .lg svg{height:46px;width:auto}
 header .sep{width:1px;height:38px;background:var(--line)}
-h1{font-size:22px;margin:0;color:#004174}header p{margin:2px 0 0;color:var(--ink2)}
+h1{font-size:22px;margin:0;color:#004174}header p.h-area{margin:3px 0 0;font-size:13.5px;font-weight:700;color:#004174}header p{margin:2px 0 0;color:var(--ink2)}
 h2{font-size:15px;margin:26px 0 8px;color:var(--navy);border-bottom:1px solid var(--line);padding-bottom:4px;break-after:avoid}
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.k{border:1px solid var(--line);border-radius:8px;padding:10px}
 .k b{display:block;font-size:24px}.k span{color:var(--ink2);font-size:12px}
@@ -6079,7 +6079,7 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);color:v
 </style></head><body>
 ${embebido?'':'<div class="tool"><button onclick="window.print()" class="p">Imprimir / Guardar PDF</button></div>'}
 <div class="hoja">
-<header>${logo?`<span class="lg">${logo}</span><span class="sep"></span>`:''}<div><h1>Plan Mi Vereda · ${esc(titulo)}</h1><p>${pl?`${esc(plNom(pl))} · `:''}Generado el ${fecha}</p></div></header>
+<header>${logo?`<span class="lg">${logo}</span><span class="sep"></span>`:''}<div><h1>Plan Mi Vereda · ${esc(titulo)}</h1><p class="h-area">Control de obras complementarias</p><p>${pl?`${esc(plNom(pl))} · `:''}Generado el ${fecha}</p></div></header>
 
 ${SEC?secCuerpo:`${secDatos}
 <h2>Totales por pliego</h2>
