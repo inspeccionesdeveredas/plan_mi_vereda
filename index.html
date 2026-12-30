@@ -584,7 +584,8 @@ body.con-informe{overflow:hidden}
 .vi-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--brand-bar);border-bottom:1px solid var(--brand-line)}
 .vi-tit{font-size:18px;color:var(--brand-ink)}
 .vi-pl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink2)}
-.pl-multi{position:relative}.pl-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 12px;border-radius:8px;border:1.5px solid var(--ink,#1d2430);background:var(--surface,#fff);color:var(--ink,#1d2430);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;max-width:260px}.pl-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl-btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2}.pl-menu{position:absolute;top:calc(100% + 6px);left:44px;z-index:30;min-width:230px;max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--line,#dbe2ec);border-radius:12px;box-shadow:0 10px 28px rgba(16,35,63,.18);padding:6px}.pl-menu label{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink,#1d2430);cursor:pointer}.pl-menu label:hover{background:var(--brand-soft,#eef4fc)}.pl-menu input{width:18px;height:18px;accent-color:var(--brand,#0b5cbf);margin:0}.pl-menu .pl-tod{border-bottom:1px solid var(--line,#dbe2ec);border-radius:8px 8px 0 0;margin-bottom:4px}
+.pl-multi{position:relative}
+#infDatDlg{position:fixed;inset:0;margin:auto;height:fit-content;border:0;border-radius:16px;padding:0;width:min(760px,96vw);max-height:90vh;background:var(--surface,#fff);color:var(--ink,#1d2430);box-shadow:0 20px 50px rgba(16,35,63,.3)}#infDatDlg::backdrop{background:rgba(16,35,63,.45)}.idd{display:flex;flex-direction:column;max-height:90vh}.idd-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 6px}.idd-h b{font-size:18px;color:var(--brand,#0b5cbf)}.idd-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--ink2,#566070)}.idd-n{margin:0 20px 10px;font-size:13px;color:var(--ink2,#566070)}.idd-l{overflow:auto;padding:0 20px;display:flex;flex-direction:column;gap:10px}.idd-p{border:1px solid var(--line,#dbe2ec);border-radius:12px;padding:12px 14px}.idd-p>b{display:block;margin-bottom:8px;font-size:14.5px}.idd-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr);gap:10px}.idd *{box-sizing:border-box}.idd-g input{width:100%}.idd-g label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--ink2,#566070)}.idd-g input{font:inherit;font-size:14px;font-weight:500;color:var(--ink,#1d2430);padding:8px 10px;border:1px solid var(--line,#c9d3df);border-radius:8px;background:var(--surface,#fff);min-width:0}@media (max-width:640px){.idd-g{grid-template-columns:1fr 1fr}}.idd-b{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px 18px}.pl-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 12px;border-radius:8px;border:1.5px solid var(--ink,#1d2430);background:var(--surface,#fff);color:var(--ink,#1d2430);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;max-width:260px}.pl-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl-btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2}.pl-menu{position:absolute;top:calc(100% + 6px);left:44px;z-index:30;min-width:230px;max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--line,#dbe2ec);border-radius:12px;box-shadow:0 10px 28px rgba(16,35,63,.18);padding:6px}.pl-menu label{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink,#1d2430);cursor:pointer}.pl-menu label:hover{background:var(--brand-soft,#eef4fc)}.pl-menu input{width:18px;height:18px;accent-color:var(--brand,#0b5cbf);margin:0}.pl-menu .pl-tod{border-bottom:1px solid var(--line,#dbe2ec);border-radius:8px 8px 0 0;margin-bottom:4px}
 .vi-sp{flex:1}
 .inf-host{flex:1;overflow:auto;background:#eef2f7;-webkit-overflow-scrolling:touch}
 @media print{
@@ -2073,7 +2074,7 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
 
   <footer>
     <div class="solo-pwa" style="margin-bottom:8px"><a href="#" class="salir-ses" id="salirSesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="salirTxt">Cerrar sesión</span></a> <a href="#" id="admLink" style="color:var(--ink2)">Acceso administrador</a> <a href="#" id="usrSalir" hidden style="color:var(--ink2);margin-left:10px">Cambiar de usuario</a> <span id="admBox" hidden><input type="password" id="admKey" placeholder="Clave" style="min-width:0;width:140px"> <button class="btn" id="admGo">Entrar</button></span></div>
-    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 30/12 11:45</span>
+    <span id="fuente"></span> <span class="solo-pwa" style="opacity:.6" id="appVer">· Versión 30/12 11:58</span>
     <ul>
       <li>La “calle” corresponde al encabezado de sección de la planilla (una esquina puede figurar bajo la calle transversal).</li>
       <li>Cada fila de la planilla es un registro (un catastro); <span id="sinced"></span></li>
@@ -2090,6 +2091,8 @@ window.addEventListener('error',function(e){ try{ var b=document.getElementById(
     <b class="vi-tit">Informe</b>
     <div class="vi-pl pl-multi"><span>Pliego</span><button type="button" class="pl-btn" id="infPlBtn" aria-haspopup="true" aria-expanded="false"><span id="infPlTxt">Todos los pliegos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pl-menu" id="infPlMenu" hidden></div></div>
     <button class="btn inf-monto" id="infMonto" type="button" aria-pressed="false">$ Monto total</button>
+    <button class="btn" id="infDatos" type="button">Datos de cada pliego</button>
+  <dialog id="infDatDlg" aria-labelledby="infDatTit"><form method="dialog" class="idd"><div class="idd-h"><b id="infDatTit">Datos de cada pliego</b><button type="button" class="idd-x" id="infDatX" aria-label="Cerrar">×</button></div><p class="idd-n">Lo que cargues acá se guarda en Datos de obra de cada pliego y sale en el informe.</p><div class="idd-l" id="infDatL"></div><div class="idd-b"><button type="button" class="btn" id="infDatCanc">Cancelar</button><button type="button" class="btn primary" id="infDatOk">Guardar</button></div></form></dialog>
     <span class="vi-sp"></span>
     <button class="btn" id="infDesc" type="button">Descargar (.html)</button>
     <button class="btn primary" id="infPrint" type="button">Imprimir / Guardar PDF</button>
@@ -4013,11 +4016,33 @@ $('infPlMenu').addEventListener('click',e=>e.stopPropagation());
 $('infPlMenu').addEventListener('change',e=>{ const c=e.target; if(c.hasAttribute('data-todos')) INF_SEL=[];
   else { INF_SEL=c.checked?[...new Set([...INF_SEL,c.value])]:INF_SEL.filter(x=>x!==c.value); INF_SEL=INF_PL.filter(p=>INF_SEL.includes(p)); if(INF_SEL.length===INF_PL.length) INF_SEL=[]; }
   infPlPintar(); pintarInforme(); });
+// cargar inspector a cargo, área y fechas de cada pliego desde el informe (se guardan en Datos de obra)
+const INF_DK=[['inspector','Inspector a cargo','text'],['area','Área','text'],['inicio','Inicio','date'],['fin','Terminación','date']];
+function infDatAbrir(){ const pls=INF_SEL.length?INF_SEL:INF_PL; if(!pls.length){ toast('No hay pliegos para cargar'); return; }
+  $('infDatL').innerHTML=pls.map(p=>{ const o=ceObraDe(p)||{}; return `<div class="idd-p" data-pl="${esc(p)}"><b>${esc(plNom(p))}</b><div class="idd-g">${INF_DK.map(([k,l,t])=>`<label>${l}<input type="${t}" data-k="${k}" value="${esc(o[k]||'')}"${t==='text'?` placeholder="${k==='area'?'Ej: Zona Centro':'Ej: Arq. Nombre Apellido'}"`:''}></label>`).join('')}</div></div>`; }).join('');
+  $('infDatDlg').showModal(); }
+$('infDatos').onclick=infDatAbrir;
+$('infDatX').onclick=$('infDatCanc').onclick=()=>$('infDatDlg').close();
+$('infDatOk').onclick=async()=>{ const b=$('infDatOk'); const cambios=[];
+  $('infDatL').querySelectorAll('.idd-p').forEach(c=>{ const pl=c.dataset.pl, o=ceObraDe(pl)||{}, d=Object.assign({},o); let mod=false;
+    c.querySelectorAll('input[data-k]').forEach(i=>{ const k=i.dataset.k, v=i.value.trim(); if(String(o[k]||'')!==v){ mod=true; if(v) d[k]=v; else delete d[k]; } });
+    if(mod) cambios.push([pl,d]); });
+  if(!cambios.length){ $('infDatDlg').close(); return; }
+  const poner=(pl,d)=>{ PW.obras=((PW.obras||[]).filter(o=>ceNormPl(o.pliego)!==ceNormPl(pl))).concat([{pliego:pl,datos:JSON.stringify(d)}]); };
+  if(window.PMV_DEMO){ cambios.forEach(([pl,d])=>poner(pl,d)); try{ pwCertCache(); }catch(e){} $('infDatDlg').close(); pintarInforme(); toast('Vista de ejemplo: datos guardados solo en esta pantalla'); return; }
+  if(!navigator.onLine){ toast('Sin conexión: guardá los datos cuando tengas internet'); return; }
+  b.disabled=true; b.textContent='Guardando…'; let ok=0;
+  try{ for(const [pl,d] of cambios){ const r=await pwPost({action:'obra_datos',adminKey:PW.admin||undefined,u:PW.u||undefined,t:PW.t||undefined,pliego:pl,datos:d});
+      if(!r||!r.ok) throw new Error(r&&r.error==='forbidden'?'No tenés permiso para guardar los datos de obra':'No se pudieron guardar los datos del pliego '+pl);
+      if(r.obras) PW.obras=r.obras; else poner(pl,d); ok++; }
+    try{ pwCertCache(); }catch(e){} $('infDatDlg').close(); toast(ok===1?'Datos del pliego guardados':`Datos de ${ok} pliegos guardados`); }
+  catch(e){ toast(e.message||'No se pudo guardar'); try{ pwCertCache(); }catch(_){} }
+  finally{ b.disabled=false; b.textContent='Guardar'; pintarInforme(); } };
 document.addEventListener('click',()=>{ const m=$('infPlMenu'); if(m&&!m.hidden){ m.hidden=true; $('infPlBtn').setAttribute('aria-expanded','false'); } });
 function abrirInforme(){
   if(!PIDX.ready){ toast('Esperá un segundo: se está cargando el parcelario'); return; }
   const PL=pliegosList().filter(p=>DATA.some(d=>d.pliego===p));
-  INF_PL=PL; INF_SEL=PL.includes(F.pliego)?[F.pliego]:[]; infPlPintar();
+  INF_PL=PL; INF_SEL=PL.includes(F.pliego)?[F.pliego]:[]; infPlPintar(); $('infDatos').hidden=esSec();
   $('vistaInforme').hidden=false; document.body.classList.add('con-informe'); window.scrollTo(0,0);
   pintarInforme();
 }
@@ -5961,7 +5986,7 @@ function informeHtml(pl,embebido,conMonto){
   // datos de cada pliego (se cargan en Datos de obra): inspector a cargo, área, inicio y terminación
   const fDia=v=>{ v=String(v||'').trim(); const m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/); return m?`${m[3]}/${m[2]}/${m[1]}`:(v?esc(v):'—'); };
   const datosPl=pls.map(p=>{ const o=(typeof ceObraDe==='function'&&ceObraDe(p))||{}; return [`<b>${esc(plNom(p))}</b>`,o.inspector?esc(o.inspector):'—',o.area?esc(o.area):'—',fDia(o.inicio),fDia(o.fin)]; });
-  const secDatos=`<h2>Datos de ${pls.length===1?'la obra':'cada pliego'}</h2>${tabla(['Pliego','Inspector a cargo','Área','Inicio','Terminación'],datosPl,null,[0,1,2,3,4])}${datosPl.some(f=>f.slice(1).some(v=>v==='—'))?'<p class="nota">Los datos que faltan se completan en Datos de obra.</p>':''}`;
+  const secDatos=`<h2>Datos de ${pls.length===1?'la obra':'cada pliego'}</h2>${tabla(['Pliego','Inspector a cargo','Área','Inicio','Terminación'],datosPl,null,[0,1,2,3,4])}${datosPl.some(f=>f.slice(1).some(v=>v==='—'))?'<p class="nota">Los datos que faltan se cargan con el botón “Datos de cada pliego”, arriba del informe.</p>':''}`;
   // informe del secretario: solo gráficos con porcentajes por pliego y el mapa (también en el PDF)
   let secCuerpo='';
   if(SEC){
